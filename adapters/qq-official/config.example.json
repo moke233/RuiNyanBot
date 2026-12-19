@@ -1,1 +1,17 @@
-{"app_id":"YOUR_QQ_BOT_APP_ID","app_secret":"YOUR_QQ_BOT_APP_SECRET","core_path":"","group_whitelist":[],"keywords":["运势","签到","菜单","海龟汤","抽卡"],"listen_host":"127.0.0.1","listen_port":5703}
+{
+  "app_id": "YOUR_QQ_BOT_APP_ID",
+  "app_secret": "YOUR_QQ_BOT_APP_SECRET",
+  "core_path": "",
+  "group_whitelist": [],
+  "keywords": [
+    "运势",
+    "签到",
+    "菜单",
+    "海龟汤",
+    "抽卡"
+  ],
+  "listen_host": "127.0.0.1",
+  "listen_port": 5703,
+  "owner_openid": "",
+  "owner_name": "主人"
+}

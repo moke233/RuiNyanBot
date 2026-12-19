@@ -1,0 +1,7 @@
+config.json
+queue/
+*.jsonl
+*.log
+session.json
+reminders.json
+well.json
