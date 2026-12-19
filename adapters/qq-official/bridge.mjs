@@ -341,7 +341,24 @@ setInterval(async () => {
   for (const pend of [...well.pending]) {
     if (pend.due > now) continue;
     well.pending = well.pending.filter((x) => x !== pend); saveWell();
-    const pool = pend.speakers.filter((sp) => sp.uid !== pend.thief);
+    let pool = pend.speakers.filter((sp) => sp.uid !== pend.thief);
+    if (!pool.length) {
+      // Reconnect replay may arrive after the window closed; recover
+      // speakers from the local record by original message time.
+      try {
+        const seen = new Set();
+        for (const line of readFileSync(RECENT, "utf8").trim().split("\n")) {
+          const r = JSON.parse(line);
+          const t = Date.parse(r.ts || "");
+          if (r.group_openid === pend.group && t > pend.due - 120_000
+            && t <= pend.due && r.user_openid !== pend.thief
+            && !seen.has(r.user_openid)) {
+            seen.add(r.user_openid);
+            pool.push({ uid: r.user_openid, name: r.name || "群友" });
+          }
+        }
+      } catch {}
+    }
     if (!pool.length) {
       try { await sendText(cfg, "group", pend.group,
         `🕳️ ${pend.thiefName} 偷的井盖白偷了：2分钟里没人说话，没人掉进井里。`, null); } catch {}
@@ -429,9 +446,11 @@ async function handleMessage(type, ev, atBotHint = true) {
     nameById.set(userId, name);
     if (hist[hist.length - 1]?.uid !== userId) hist.push({ uid: userId, name });
     speakerHist.set(groupOpenid, hist.slice(-10));
+    const evTs = Date.parse(ev.timestamp || "") || Date.now();
     let wellDirty = false;
     for (const pend of well.pending) {
-      if (pend.group === groupOpenid && pend.due > Date.now()
+      if (pend.group === groupOpenid
+        && evTs > pend.due - 120_000 && evTs <= pend.due
         && !pend.speakers.some((sp) => sp.uid === userId)) {
         pend.speakers.push({ uid: userId, name }); wellDirty = true;
       }
@@ -439,7 +458,7 @@ async function handleMessage(type, ev, atBotHint = true) {
     if (wellDirty) saveWell();
     // Local context ring so the agent can see what the group just said
     // when the owner refers to it. Private file, never sent out.
-    logRecent({ ts: new Date().toISOString(), group_openid: groupOpenid,
+    logRecent({ ts: ev.timestamp || new Date().toISOString(), group_openid: groupOpenid,
       user_openid: userId, name, content, at_bot: atBot, msg_id: ev.id });
   }
 
@@ -544,10 +563,20 @@ async function connectOnce() {
   let identified = false;
 
   await new Promise((resolve, reject) => {
-    const fail = (e) => { clearInterval(heartbeat); reject(e); };
+    let lastMsg = Date.now();
+    const watchdog = setInterval(() => {
+      const limit = identified ? 100_000 : 20_000;
+      if (Date.now() - lastMsg > limit) {
+        clearInterval(watchdog);
+        try { ws.close(); } catch {}
+        fail(new Error(`websocket watchdog ${identified ? "silent" : "connect"} timeout`));
+      }
+    }, 5_000);
+    const fail = (e) => { clearInterval(heartbeat); clearInterval(watchdog); reject(e); };
+    ws.addEventListener("message", () => { lastMsg = Date.now(); });
     ws.addEventListener("error", () => fail(new Error("websocket error")));
     ws.addEventListener("close", (ev) => {
-      clearInterval(heartbeat);
+      clearInterval(heartbeat); clearInterval(watchdog);
       if (ev.code === 4009 || ev.code === 4006 || ev.code === 4007) {
         session = { session_id: "", seq: null }; saveSession();
       }
