@@ -294,7 +294,7 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
       due: Date.now() + 120_000, speakers: [] });
     saveWell();
     await sendText(cfg, type, target,
-      `🕳️ ${name} 把井盖偷走了！2分钟内在群里说话的人都有可能掉进井里，2分钟后随机挑一个禁言（1秒~10分钟）。`, msgId);
+      `🕳️ ${name} 把井盖偷走了！2分钟内在群里说话的人都有可能掉进井里，2分钟后随机挑一个禁言（1秒~5分钟）。`, msgId);
     log("well pending", name);
     return true;
   }
@@ -311,13 +311,28 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
     }
     const isOwner = userId === cfg.owner_openid;
     const isThief = rec && rec.thief === userId;
-    if (!isOwner && !isThief) {
-      await sendText(cfg, type, target, `解禁只有${OWNER_NAME}和偷井盖的人能操作，井里的人先待着吧。`, msgId);
-      return true;
-    }
     if (!rec) {
       await sendText(cfg, type, target, "现在井里没人，不用救。", msgId);
       return true;
+    }
+    // 别人解禁 @某人 也生效, 每人每天3次, 凌晨4点重置;
+    // 主人和偷井盖的人(还井盖)不限次。
+    if (!isOwner && !isThief) {
+      if (!mentionIds[0]) {
+        await sendText(cfg, type, target, "救人要 @ 到具体的人：解禁 @某人（每人每天3次，凌晨4点重置）。", msgId);
+        return true;
+      }
+      const day = new Date(Date.now() + 8 * 3600_000 - 4 * 3600_000)
+        .toISOString().slice(0, 10);
+      well.rescueQuota = well.rescueQuota || {};
+      const quotaKey = `${groupOpenid}:${userId}`;
+      const q = well.rescueQuota[quotaKey];
+      if (q && q.day === day && q.count >= 3) {
+        await sendText(cfg, type, target, `${name} 今天的3次解禁机会用完了，凌晨4点重置。`, msgId);
+        return true;
+      }
+      well.rescueQuota[quotaKey] = { day, count: (q && q.day === day ? q.count : 0) + 1 };
+      saveWell();
     }
     try {
       await unmuteMember(cfg, groupOpenid, rec.victim);
@@ -365,7 +380,7 @@ setInterval(async () => {
       log("well settle empty", pend.thiefName);
       continue;
     }
-    const secs = 1 + Math.floor(Math.random() * 600);
+    const secs = 1 + Math.floor(Math.random() * 300); // 上限5分钟
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     let done = false;
     for (const victim of shuffled) {
@@ -392,6 +407,30 @@ setInterval(async () => {
     }
   }
 }, 5_000);
+
+
+// ---- 精致睡眠: 单独发「精致睡眠」把自己禁言固定 8 小时。
+// 只认整条消息就是这四个字(可带标点), 聊天提到不触发, 防误伤。
+async function handleSleep(type, target, groupOpenid, userId, name, content, msgId) {
+  if (type !== "group") return false;
+  if (!/^精致睡眠[。！!~～]*$/.test(content.trim())) return false;
+  try {
+    await muteMember(cfg, groupOpenid, userId, 8 * 3600);
+  } catch (e) {
+    log("sleep mute FAILED", name, String(e.message || e).slice(0, 120));
+    await sendText(cfg, type, target,
+      `${name} 是管理员/群主，免疫精致睡眠，睡不了。`, msgId);
+    return true;
+  }
+  well.active = well.active.filter((a) => a.until > Date.now());
+  well.active.push({ group: groupOpenid, victim: userId, victimName: name,
+    thief: userId, thiefName: name, until: Date.now() + 8 * 3600_000 });
+  saveWell();
+  await sendMarkdown(cfg, type, target,
+    `<qqbot-at-user id="${userId}" /> 精致睡眠了🌙 禁言8小时，晚安，明天见。`, msgId);
+  log("sleep", name);
+  return true;
+}
 
 const BARE_CMDS = new Set(["菜单", "帮助", "运势", "今日运势", "吃什么",
   "今天吃什么", "塔罗", "算卦", "海龟汤", "签到", "余额", "打工", "排行",
@@ -461,6 +500,11 @@ async function handleMessage(type, ev, atBotHint = true) {
     logRecent({ ts: ev.timestamp || new Date().toISOString(), group_openid: groupOpenid,
       user_openid: userId, name, content, at_bot: atBot, msg_id: ev.id });
   }
+
+  try {
+    if (await handleSleep(type, target, groupOpenid, userId, name,
+      content, ev.id)) return;
+  } catch (e) { log("sleep error", String(e.message || e).slice(0, 160)); }
 
   try {
     if (await handleWell(type, target, groupOpenid, userId, name,
