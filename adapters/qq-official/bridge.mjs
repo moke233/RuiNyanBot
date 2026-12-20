@@ -465,7 +465,35 @@ async function handleMessage(type, ev, atBotHint = true) {
     && !mentions.some((m) => (m.is_you || m.bot) && (m.id === id || m.member_openid === id)));
   for (const m of mentions) {
     const mid = m.id || m.member_openid;
-    if (mid && m.username) nameById.set(mid, m.username);
+    if (mid && m.username) {
+      log("mention name:", m.username);
+      // Mentions carry the QQ nickname only (verified 2026-12-20:
+      // numeric for users whose nickname is their QQ number, never
+      // the group card). Resolve through names.json first so a
+      // manual card mapping is not overwritten by the raw number
+      // when this person is the @ target of a command.
+      let overrides = {};
+      try {
+        overrides = JSON.parse(readFileSync(join(HERE, "names.json"), "utf8"));
+      } catch {}
+      const display = overrides[mid] || overrides[m.username] || m.username;
+      const known = nameById.get(mid);
+      if (!/^\d+$/.test(display) || !known || /^\d+$/.test(known)) {
+        nameById.set(mid, display);
+      }
+      // Self-learn display names: if a mention carries a non-numeric
+      // name, persist it so numeric usernames resolve. Never shadow
+      // a manual mapping keyed by the raw username.
+      if (!/^\d+$/.test(m.username) && !overrides[m.username]) {
+        try {
+          const f = join(HERE, "names.json");
+          if (overrides[mid] !== m.username) {
+            overrides[mid] = m.username;
+            writeFileSync(f, JSON.stringify(overrides, null, 1), { mode: 0o600 });
+          }
+        } catch {}
+      }
+    }
   }
   const content = rawContent.replace(/<@!?\w+>/g, "").trim();
   const attachments = (ev.attachments || []).map((a) => ({
