@@ -1,6 +1,6 @@
 // Shared QQ official bot API helpers. Config (with secret) lives in
 // config.json next to this file, mode 0600, never committed.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,12 +48,25 @@ export async function api(cfg, method, path, body) {
 
 const msgSeq = () => Math.floor(Math.random() * 1_000_000_000);
 
+// Possession event log: bot outbound messages, for the OneBot backend.
+export function logOutbound(type, target, content) {
+  if (process.env.POSSESSION_SEND) return; // client-sent: no echo
+  try {
+    mkdirSync(join(HERE, "possession"), { recursive: true });
+    appendFileSync(join(HERE, "possession", "outbound.jsonl"),
+      JSON.stringify({ ts: new Date().toISOString(), type, target,
+        content: String(content).slice(0, 2000) }) + "\n", { mode: 0o600 });
+  } catch {}
+}
+
 // Send a text message. type: "group" | "c2c". Pass msgId for passive reply.
 export async function sendText(cfg, type, target, content, msgId) {
   const path = type === "group" ? `/v2/groups/${target}/messages` : `/v2/users/${target}/messages`;
   const body = { content: String(content).slice(0, 4000), msg_type: 0, msg_seq: msgSeq() };
   if (msgId) body.msg_id = msgId;
-  return api(cfg, "POST", path, body);
+  const r = await api(cfg, "POST", path, body);
+  logOutbound(type, target, body.content);
+  return r;
 }
 
 // Markdown message (msg_type 2). In group chat, @user tags
@@ -63,7 +76,9 @@ export async function sendMarkdown(cfg, type, target, content, msgId) {
   const body = { markdown: { content: String(content).slice(0, 4000) },
     msg_type: 2, msg_seq: msgSeq() };
   if (msgId) body.msg_id = msgId;
-  return api(cfg, "POST", path, body);
+  const r = await api(cfg, "POST", path, body);
+  logOutbound(type, target, body.markdown.content);
+  return r;
 }
 
 // Mute a group member. Bot must be a group admin; only ordinary

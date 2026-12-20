@@ -12,6 +12,9 @@ import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { HERE, loadConfig, accessToken, api, sendText, sendMarkdown, sendImage, muteMember, unmuteMember } from "./qq.mjs";
 
+const CORE = process.env.RUI_CORE_PATH || cfg.core_path
+  || join(HERE, "..", "..", "core", "ruimiao_plugin.py");
+const OWNER_NAME = cfg.owner_name || "主人";
 const QUEUE = join(HERE, "queue", "pending");
 const LOG = join(HERE, "bridge.log");
 const SESSION_F = join(HERE, "session.json");
@@ -21,9 +24,6 @@ mkdirSync(join(HERE, "queue", "done"), { recursive: true });
 mkdirSync(join(HERE, "queue", "failed"), { recursive: true });
 
 const cfg = loadConfig();
-const CORE = process.env.RUI_CORE_PATH || cfg.core_path
-  || join(HERE, "..", "..", "core", "ruimiao_plugin.py");
-const OWNER_NAME = cfg.owner_name || "主人";
 const keywords = new Set(cfg.keywords || []);
 const whitelist = new Set(cfg.group_whitelist || []);
 
@@ -263,7 +263,7 @@ setInterval(async () => {
   }
 }, 10_000);
 
-// ---- 偷井盖: 每人 10 分钟 CD 偷一次, 从最近正常
+// ---- 偷井盖 (主人要求): 每人 10 分钟 CD 偷一次, 从最近正常
 // 聊天的人里随机挑一个掉进井里 (真禁言 1 秒~10 分钟随机)。
 // 紧急解禁: 主人发「解禁 @某人」, 或偷井盖的人发「还井盖」。
 const WELL_F = join(HERE, "well.json");
@@ -317,6 +317,7 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
     }
     // 别人解禁 @某人 也生效, 每人每天3次, 凌晨4点重置;
     // 主人和偷井盖的人(还井盖)不限次。
+    let quotaKey = null;
     if (!isOwner && !isThief) {
       if (!mentionIds[0]) {
         await sendText(cfg, type, target, "救人要 @ 到具体的人：解禁 @某人（每人每天3次，凌晨4点重置）。", msgId);
@@ -325,7 +326,7 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
       const day = new Date(Date.now() + 8 * 3600_000 - 4 * 3600_000)
         .toISOString().slice(0, 10);
       well.rescueQuota = well.rescueQuota || {};
-      const quotaKey = `${groupOpenid}:${userId}`;
+      quotaKey = `${groupOpenid}:${userId}`;
       const q = well.rescueQuota[quotaKey];
       if (q && q.day === day && q.count >= 3) {
         await sendText(cfg, type, target, `${name} 今天的3次解禁机会用完了，凌晨4点重置。`, msgId);
@@ -358,8 +359,6 @@ setInterval(async () => {
     well.pending = well.pending.filter((x) => x !== pend); saveWell();
     let pool = pend.speakers.filter((sp) => sp.uid !== pend.thief);
     if (!pool.length) {
-      // Reconnect replay may arrive after the window closed; recover
-      // speakers from the local record by original message time.
       try {
         const seen = new Set();
         for (const line of readFileSync(RECENT, "utf8").trim().split("\n")) {
@@ -380,7 +379,7 @@ setInterval(async () => {
       log("well settle empty", pend.thiefName);
       continue;
     }
-    const secs = 1 + Math.floor(Math.random() * 300); // 上限5分钟
+    const secs = 1 + Math.floor(Math.random() * 300); // 上限5分钟(主人定)
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     let done = false;
     for (const victim of shuffled) {
@@ -409,8 +408,9 @@ setInterval(async () => {
 }, 5_000);
 
 
-// ---- 精致睡眠: 单独发「精致睡眠」把自己禁言固定 8 小时。
-// 只认整条消息就是这四个字(可带标点), 聊天提到不触发, 防误伤。
+// ---- 精致睡眠 (主人要求, 固定8小时): 单独发「精致睡眠」
+// 就把自己禁言 8 小时。只认整条消息就是这四个字(可带标点),
+// 聊天里提到这个词不触发, 防误伤。主人可「解禁 @某人」叫醒。
 async function handleSleep(type, target, groupOpenid, userId, name, content, msgId) {
   if (type !== "group") return false;
   if (!/^精致睡眠[。！!~～]*$/.test(content.trim())) return false;
@@ -478,7 +478,23 @@ async function handleMessage(type, ev, atBotHint = true) {
   const isCommand = head.startsWith("/") || head.startsWith("#")
     || keywords.has(head) || isBrick || BARE_CMDS.has(bareHead);
   const agentOnly = ["/专属功能", "/怼人设置", "/唱歌"].some((c) => content.startsWith(c));
-  const name = author.username || (type === "group" ? "群友" : "私聊用户");
+  let name = author.username || (type === "group" ? "群友" : "私聊用户");
+  // Official API sometimes returns the QQ number as username (no
+  // nickname/card). Prefer a learned mention name or manual override.
+  try {
+    const overrides = JSON.parse(readFileSync(join(HERE, "names.json"), "utf8"));
+    name = overrides[userId] || overrides[name] || name;
+  } catch {}
+  if (/^\d+$/.test(name) && nameById.get(userId) && !/^\d+$/.test(nameById.get(userId))) {
+    name = nameById.get(userId);
+  }
+  if (type === "c2c" && userId === cfg.owner_openid && /^\/?夺舍\s+token\s+\S+$/.test(content)) {
+    const { writeFileSync: wf } = await import("node:fs");
+    wf(join(HERE, "possession", "ngrok-token.txt"),
+      content.split(/\s+/).pop() + "\n", { mode: 0o600 });
+    await sendText(cfg, "c2c", userId, "ngrok token 已保存（不记日志）。发 /夺舍 开 打开隧道。", ev.id);
+    return;
+  }
   const hist = type === "group" ? (speakerHist.get(groupOpenid) || []) : [];
   const prev = [...hist].reverse().find((s) => s.uid !== userId) || null;
   if (type === "group") {
@@ -499,6 +515,21 @@ async function handleMessage(type, ev, atBotHint = true) {
     // when the owner refers to it. Private file, never sent out.
     logRecent({ ts: ev.timestamp || new Date().toISOString(), group_openid: groupOpenid,
       user_openid: userId, name, content, at_bot: atBot, msg_id: ev.id });
+  } else {
+    logRecent({ ts: ev.timestamp || new Date().toISOString(), group_openid: "",
+      user_openid: userId, name, content, at_bot: true, msg_id: ev.id });
+  }
+  // Possession tunnel control: owner private chat only.
+  if (type === "c2c" && userId === cfg.owner_openid && /^\/?夺舍(\s|$)/.test(content)) {
+    const arg = content.replace(/^\/?夺舍\s*/, "").trim();
+    try {
+      const { execFile } = await import("node:child_process");
+      const out = await new Promise((res) => execFile("bash",
+        [join(HERE, "possession", "tunnel.sh"), arg || "状态"],
+        { timeout: 60_000 }, (e, stdout) => res(String(stdout || e?.message || ""))));
+      await sendText(cfg, "c2c", userId, out.trim() || "夺舍：无输出", ev.id);
+    } catch (e) { log("possession cmd error", String(e.message || e).slice(0, 160)); }
+    return;
   }
 
   try {
@@ -601,7 +632,7 @@ async function connectOnce() {
   const gw = await api(cfg, "GET", "/gateway");
   const url = gw.url;
   if (!url) throw new Error(`gateway returned no url: ${JSON.stringify(gw).slice(0, 200)}`);
-  log("connecting gateway");
+  log("connecting gateway"); // alive heartbeat logged by interval below
   const ws = new WebSocket(url);
   let heartbeat = null;
   let identified = false;
@@ -620,7 +651,7 @@ async function connectOnce() {
     ws.addEventListener("message", () => { lastMsg = Date.now(); });
     ws.addEventListener("error", () => fail(new Error("websocket error")));
     ws.addEventListener("close", (ev) => {
-      clearInterval(heartbeat); clearInterval(watchdog);
+      clearInterval(heartbeat);
       if (ev.code === 4009 || ev.code === 4006 || ev.code === 4007) {
         session = { session_id: "", seq: null }; saveSession();
       }
@@ -705,6 +736,9 @@ async function check() {
 if (process.argv.includes("--check")) {
   check().catch((e) => { console.error("CHECK FAILED:", e.message); process.exit(1); });
 } else {
+  // Liveness heartbeat: hook restarts bridge if log goes stale >3min.
+  // Must be registered before the infinite reconnect loop below.
+  setInterval(() => log("alive"), 60_000);
   let backoff = 2000;
   for (;;) {
     try {
@@ -718,3 +752,4 @@ if (process.argv.includes("--check")) {
     }
   }
 }
+

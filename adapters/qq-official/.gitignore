@@ -5,3 +5,14 @@ queue/
 session.json
 reminders.json
 well.json
+names.json
+possession/token.txt
+possession/ngrok-token.txt
+possession/idmap.json
+possession/state.json
+possession/tunnel.addr
+possession/tunnel.log
+possession/tunnel.pid
+possession/tunnel.mode
+watchdog/watchdog_config.json
+watchdog/state/

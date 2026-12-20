@@ -78,3 +78,18 @@
 权限说明：涉及群管禁言/解禁、主动发言、定时推送，均为
 按群开启的官方权限；机器人没管理员或目标是管理员时如实
 提示失败原因，不冒充已执行。
+
+## 夺舍（锐喵CQ）与看门狗
+
+- `possession/server.mjs`：最小 OneBot v11 HTTP 后端（127.0.0.1:5700，
+  token 放 `possession/token.txt`，0600），供锐喵CQ 以机器人身份收发；
+  虚拟联系人「<机器人名>管理」支持 菜单/状态/日志。规格见
+  `adapters/onebot/POSSESSION.md`。
+- `possession/tunnel.sh`：pinggy 免费 ssh 隧道穿 HTTP CONNECT 代理
+  （`connect_proxy.py` 取自 `adapters/onebot/tunnel/`，需拷到同目录），
+  主人私聊 `/夺舍 开|开 持续|关|状态` 控制，地址与口令只回主人私聊。
+  单次约 60 分钟过期。
+- `health.py` + `watchdog/wake.sh`：配合 `tools/watchdog/` 主/备巡检，
+  health 看网关真实连接状态；报警经 WATCHDOG_WAKE_CMD 发主人 QQ 私聊。
+- `names.json`（可选，照 `names.example.json`）：官方接口 username
+  为纯 QQ 号时的人工名字对照，不入库。
