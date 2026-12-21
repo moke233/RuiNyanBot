@@ -267,8 +267,8 @@ setInterval(async () => {
 // 聊天的人里随机挑一个掉进井里 (真禁言 1 秒~10 分钟随机)。
 // 紧急解禁: 主人发「解禁 @某人」, 或偷井盖的人发「还井盖」。
 const WELL_F = join(HERE, "well.json");
-let well = { cd: {}, active: [], pending: [] };
-try { well = { cd: {}, active: [], pending: [], ...JSON.parse(readFileSync(WELL_F, "utf8")) }; } catch {}
+let well = { cd: {}, active: [], pending: [], alarms: [] };
+try { well = { cd: {}, active: [], pending: [], alarms: [], ...JSON.parse(readFileSync(WELL_F, "utf8")) }; } catch {}
 function saveWell() {
   try { writeFileSync(WELL_F, JSON.stringify(well), { mode: 0o600 }); } catch {}
 }
@@ -276,7 +276,45 @@ function fmtSecs(s) {
   return s < 60 ? `${s}秒` : `${Math.floor(s / 60)}分${s % 60 ? (s % 60) + "秒" : ""}`;
 }
 async function handleWell(type, target, groupOpenid, userId, name, content, mentionIds, msgId) {
-  const cmd = content.replace(/^\//, "");
+  const cmd = content.replace(/^\//, "").replace(/[。！!~～]+$/, "");
+  if ((cmd === "报警" || cmd === "不报") && type === "group") {
+    const i = (well.alarms || []).findIndex((a) => a.group === groupOpenid
+      && a.victim === userId && a.asked && a.expire > Date.now());
+    if (i >= 0) {
+      const [a] = well.alarms.splice(i, 1);
+      if (cmd === "不报") {
+        saveWell();
+        await sendText(cfg, type, target, "好，不报警，井盖的事就这么算了。", msgId);
+        return true;
+      }
+      const secs = 1 + Math.floor(Math.random() * 300);
+      const roll = Math.random();
+      let alarm = "报警了，但无事发生。";
+      if (roll < 0.40) {
+        try {
+          await muteMember(cfg, groupOpenid, a.thief, secs);
+          well.active.push({ group: groupOpenid, victim: a.thief,
+            victimName: a.thiefName, thief: a.victim, thiefName: a.victimName,
+            until: Date.now() + secs * 1000 });
+          alarm = `报警成功，偷井盖的 ${a.thiefName} 被抓到了，禁言${fmtSecs(secs)}！`;
+        } catch { alarm = `报警了，但偷井盖的 ${a.thiefName} 是管理员/群主，抓不了。`; }
+      } else if (roll < 0.70) {
+        try {
+          await muteMember(cfg, groupOpenid, a.victim, secs);
+          well.active.push({ group: groupOpenid, victim: a.victim,
+            victimName: a.victimName, thief: a.thief, thiefName: a.thiefName,
+            until: Date.now() + secs * 1000 });
+          alarm = `报警反被污蔑是自己偷的，禁言${fmtSecs(secs)}。`;
+        } catch { alarm = "报警反被污蔑是自己偷的，但禁言没执行成功。"; }
+      }
+      saveWell();
+      await sendMarkdown(cfg, "group", groupOpenid,
+        `<qqbot-at-user id="${a.victim}" /> ${alarm}`, msgId);
+      log("well alarm", a.victimName, alarm);
+      return true;
+    }
+    return false;
+  }
   if (cmd === "偷井盖") {
     if (type !== "group") {
       await sendText(cfg, type, target, "偷井盖得在群里偷，私聊没井。", msgId);
@@ -294,7 +332,7 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
       due: Date.now() + 120_000, speakers: [] });
     saveWell();
     await sendText(cfg, type, target,
-      `🕳️ ${name} 把井盖偷走了！2分钟内在群里说话的人都有可能掉进井里，2分钟后随机挑一个禁言（1秒~5分钟）。`, msgId);
+      `🕳️ ${name} 把井盖偷走了！2分钟内在群里说话的人都有可能掉进井里，2分钟后随机挑一个掉进井里（禁言1秒~5分钟），井里可能有梯子！`, msgId);
     log("well pending", name);
     return true;
   }
@@ -337,7 +375,13 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
     }
     try {
       await unmuteMember(cfg, groupOpenid, rec.victim);
-      well.active = well.active.filter((a) => a !== rec); saveWell();
+      well.active = well.active.filter((a) => a !== rec);
+      // 提前被捞上来也算禁言结束: 报警询问改到现在, 不等原到期时间。
+      for (const a of well.alarms || []) {
+        if (!a.asked && a.group === groupOpenid && a.victim === rec.victim
+          && a.thief === rec.thief) a.askAt = Math.min(a.askAt, Date.now());
+      }
+      saveWell();
       await sendMarkdown(cfg, type, target,
         `<qqbot-at-user id="${rec.victim}" /> 你被拉上来了，井盖盖好。`, msgId);
       log("well rescue", rec.victimName, "by", name);
@@ -354,6 +398,18 @@ async function handleWell(type, target, groupOpenid, userId, name, content, ment
 // 偷井盖结算: 2 分钟后从窗口内说过话的人里随机挑一个掉井。
 setInterval(async () => {
   const now = Date.now();
+  // 报警询问: 禁言结束后 @ 掉井的人, 1分钟内回复「报警/不报」
+  well.alarms = (well.alarms || []).filter((a) => !a.asked || a.expire > now);
+  for (const a of well.alarms) {
+    if (!a.asked && a.askAt <= now) {
+      try {
+        await sendMarkdown(cfg, "group", a.group,
+          `<qqbot-at-user id="${a.victim}" /> 禁言结束了，要报警抓偷井盖的 ${a.thiefName} 吗？回复「报警」或「不报」，1分钟内有效。报警结果：偷的人40%被抓禁言、你30%被污蔑禁言、30%无事发生。`, null);
+        a.asked = true; a.expire = Date.now() + 60_000;
+      } catch { a.askAt = now + 15_000; } // 没发出去就15秒后重试, 不白白耗掉1分钟窗口
+      saveWell();
+    }
+  }
   for (const pend of [...well.pending]) {
     if (pend.due > now) continue;
     well.pending = well.pending.filter((x) => x !== pend); saveWell();
@@ -380,23 +436,39 @@ setInterval(async () => {
       continue;
     }
     const secs = 1 + Math.floor(Math.random() * 300); // 上限5分钟(主人定)
+    // 梯子概率: 1人发言90%, 每多1人-15%, 最低10%
+    const ladderProb = Math.max(0.10, 0.90 - 0.15 * (pool.length - 1));
+    const hasLadder = Math.random() < ladderProb;
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     let done = false;
     for (const victim of shuffled) {
       try {
-        await muteMember(cfg, pend.group, victim.uid, secs);
+        await muteMember(cfg, pend.group, victim.uid, hasLadder ? 5 : secs);
       } catch (e) {
         log("well mute FAILED", victim.name, String(e.message || e).slice(0, 120));
         continue;
       }
       well.active = well.active.filter((a) => a.until > Date.now());
-      well.active.push({ group: pend.group, victim: victim.uid,
-        victimName: victim.name, thief: pend.thief, thiefName: pend.thiefName,
-        until: Date.now() + secs * 1000 });
-      saveWell();
-      try { await sendMarkdown(cfg, "group", pend.group,
-        `<qqbot-at-user id="${victim.uid}" /> 你掉进井里了🕳️（${pend.thiefName} 偷了井盖，禁言${fmtSecs(secs)}）`, null); } catch {}
-      log("well steal", pend.thiefName, "->", victim.name, secs + "s");
+      if (!hasLadder) {
+        well.active.push({ group: pend.group, victim: victim.uid,
+          victimName: victim.name, thief: pend.thief, thiefName: pend.thiefName,
+          until: Date.now() + secs * 1000 });
+        well.alarms.push({ group: pend.group, victim: victim.uid,
+          victimName: victim.name, thief: pend.thief, thiefName: pend.thiefName,
+          askAt: Date.now() + secs * 1000, asked: false, expire: 0 });
+        saveWell();
+        try { await sendMarkdown(cfg, "group", pend.group,
+          `<qqbot-at-user id="${victim.uid}" /> 你掉进井里了🕳️（${pend.thiefName} 偷了井盖，禁言${fmtSecs(secs)}）没有梯子，遗憾离场。禁言结束后可以报警。`, null); } catch {}
+        log("well steal no-ladder", pend.thiefName, "->", victim.name, secs + "s");
+      } else {
+        well.alarms.push({ group: pend.group, victim: victim.uid,
+          victimName: victim.name, thief: pend.thief, thiefName: pend.thiefName,
+          askAt: Date.now() + 5_000, asked: false, expire: 0 });
+        saveWell();
+        try { await sendMarkdown(cfg, "group", pend.group,
+          `<qqbot-at-user id="${victim.uid}" /> 你掉进井里了🕳️（${pend.thiefName} 偷了井盖）发现梯子，爬起来了！`, null); } catch {}
+        log("well steal ladder", pend.thiefName, "->", victim.name);
+      }
       done = true;
       break;
     }
