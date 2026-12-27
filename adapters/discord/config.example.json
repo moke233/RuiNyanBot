@@ -1,1 +1,13 @@
-{"bot_token":"YOUR_DISCORD_BOT_TOKEN","channel_whitelist":[],"core_path":"","keywords":["运势","签到","菜单","海龟汤","抽卡"]}
+{
+  "bot_token": "YOUR_DISCORD_BOT_TOKEN",
+  "core_path": "",
+  "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
+  "channel_whitelist": [0],
+  "guild_whitelist": [],
+  "admin_ids": [0],
+  "default_language": "ja",
+  "enable_slash_commands": false,
+  "bilibili_auto_parse": false,
+  "bilibili_switch_file": "bilibili_switches.json",
+  "delivery_log": "delivery_log.jsonl"
+}

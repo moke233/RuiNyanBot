@@ -1,0 +1,1 @@
+{"_说明":"复制为同目录 config.json 改占位符。兼容层按需加装、默认不带、默认关；规格见 README.md。","approved_groups":["YOUR_GROUP_ID"],"builtin_commands":["运势","签到","菜单"],"enabled":false,"override_commands":[],"plugins_dir":"plugins","proactive_enabled":false,"reply_min_interval_seconds":3,"venv_dir":".venv"}

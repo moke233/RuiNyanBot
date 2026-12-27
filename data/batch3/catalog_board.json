@@ -1,0 +1,217 @@
+[
+ {
+  "cmd": "五子棋",
+  "aliases": [
+   "五目",
+   "gomoku"
+  ],
+  "ja": "五目並べ",
+  "en": "gomoku",
+  "tw": "五子棋",
+  "category": "棋类桌游",
+  "desc": "15×15五子棋约局对弈，步时180秒",
+  "desc_ja": "五目並べ対局",
+  "desc_en": "Gomoku duel",
+  "example": "/五子棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "黑白棋",
+  "aliases": [
+   "翻转棋",
+   "reversi",
+   "othello"
+  ],
+  "ja": "オセロ",
+  "en": "reversi",
+  "tw": "黑白棋",
+  "category": "棋类桌游",
+  "desc": "8×8黑白棋夹翻对弈，无处可落自动跳过",
+  "desc_ja": "オセロ対局",
+  "desc_en": "Reversi duel",
+  "example": "/黑白棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "四子棋",
+  "aliases": [
+   "四连棋",
+   "connect4"
+  ],
+  "ja": "四目並べ",
+  "en": "connect4",
+  "tw": "四子棋",
+  "category": "棋类桌游",
+  "desc": "7列四子棋，先连四者胜",
+  "desc_ja": "四目並べ対局",
+  "desc_en": "Connect Four duel",
+  "example": "/四子棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "井字棋",
+  "aliases": [
+   "三子棋",
+   "tictactoe"
+  ],
+  "ja": "三目並べ",
+  "en": "tictactoe",
+  "tw": "井字棋",
+  "category": "棋类桌游",
+  "desc": "3×3井字棋快速对弈",
+  "desc_ja": "三目並べ対局",
+  "desc_en": "Tic-tac-toe duel",
+  "example": "/井字棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "记忆翻牌",
+  "aliases": [
+   "翻牌",
+   "memory"
+  ],
+  "ja": "神経衰弱",
+  "en": "memory",
+  "tw": "記憶翻牌",
+  "category": "棋类桌游",
+  "desc": "4×4记忆翻牌，单人或双人配对",
+  "desc_ja": "神経衰弱",
+  "desc_en": "Memory matching game",
+  "example": "/记忆翻牌 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "围棋",
+  "aliases": [
+   "go"
+  ],
+  "ja": "囲碁",
+  "en": "go",
+  "tw": "圍棋",
+  "category": "棋类桌游",
+  "desc": "9路简化围棋，提子禁着劫争，简化数目",
+  "desc_ja": "9路盤囲碁（簡易計算）",
+  "desc_en": "9x9 Go, simplified scoring",
+  "example": "/围棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "国际象棋",
+  "aliases": [
+   "国象",
+   "chess"
+  ],
+  "ja": "チェス",
+  "en": "chess",
+  "tw": "國際象棋",
+  "category": "棋类桌游",
+  "desc": "完整国际象棋：易位吃过路兵升变将死判定",
+  "desc_ja": "チェス対局",
+  "desc_en": "Chess duel with full rules",
+  "example": "/国际象棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "飞行棋",
+  "aliases": [
+   "ludo"
+  ],
+  "ja": "飛行棋",
+  "en": "ludo",
+  "tw": "飛行棋",
+  "category": "棋类桌游",
+  "desc": "简化飞行棋2-4人，掷6起飞踩子打回",
+  "desc_ja": "飛行棋（簡易版）",
+  "desc_en": "Simplified Ludo 2-4 players",
+  "example": "/飞行棋 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "狼人杀",
+  "aliases": [
+   "人狼",
+   "werewolf"
+  ],
+  "ja": "人狼",
+  "en": "werewolf",
+  "tw": "狼人殺",
+  "category": "棋类桌游",
+  "desc": "6-12人狼人杀平衡/混沌模式，身份私聊发送，QQ只开大厅",
+  "desc_ja": "人狼ゲーム（役職はDM）",
+  "desc_en": "Werewolf 6-12 players, roles via DM",
+  "example": "/狼人杀 开局 平衡",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ }
+]

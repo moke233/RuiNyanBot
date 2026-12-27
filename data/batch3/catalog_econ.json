@@ -1,0 +1,412 @@
+[
+ {
+  "cmd": "房产",
+  "aliases": [
+   "买房",
+   "收租",
+   "装修",
+   "资料卡"
+  ],
+  "ja": "不動産",
+  "en": "house",
+  "category": "经济",
+  "desc": "买房收租挂机封顶/家具装修/资料卡图片",
+  "desc_ja": "家を買って家賃放置・家具・プロフィールカード",
+  "desc_en": "Buy a house, collect idle rent, decorate, profile card",
+  "example": "/房产 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "房產",
+  "script": "batch3_econ.py",
+  "sub": "house"
+ },
+ {
+  "cmd": "等级",
+  "aliases": [
+   "赛季",
+   "周榜",
+   "经验"
+  ],
+  "ja": "レベル",
+  "en": "level",
+  "category": "经济",
+  "desc": "等级XP与周月赛季/周榜/榜首限时称号",
+  "desc_ja": "レベルXPと週間・月間シーズン/ランキング",
+  "desc_en": "Level XP, weekly/monthly seasons and ranks",
+  "example": "/等级",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "等級",
+  "script": "batch3_econ.py",
+  "sub": "level"
+ },
+ {
+  "cmd": "库存手册",
+  "aliases": [
+   "道具手册",
+   "手册"
+  ],
+  "ja": "所持品手帳",
+  "en": "handbook",
+  "category": "经济",
+  "desc": "统一库存查看/道具说明/使用入口",
+  "desc_ja": "所持品の一覧・説明・使用入口",
+  "desc_en": "Unified inventory, item info and use entry",
+  "example": "/库存手册",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "庫存手冊",
+  "script": "batch3_econ.py",
+  "sub": "handbook"
+ },
+ {
+  "cmd": "身份组",
+  "aliases": [
+   "兴趣标签",
+   "标签"
+  ],
+  "ja": "ロール",
+  "en": "tags",
+  "category": "群功能",
+  "desc": "自选兴趣/通知标签，订阅才@，DC真角色组action",
+  "desc_ja": "興味タグ選択、購読者だけ通知、DCロール連携",
+  "desc_en": "Interest tags, notify subscribers only",
+  "example": "/身份组 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "身份組",
+  "script": "batch3_econ.py",
+  "sub": "tags"
+ },
+ {
+  "cmd": "绑定账号",
+  "aliases": [
+   "跨平台绑定",
+   "账号绑定"
+  ],
+  "ja": "アカウント連携",
+  "en": "bind",
+  "category": "群功能",
+  "desc": "一次性绑定码跨QQ/TG/DC共用游戏数据",
+  "desc_ja": "ワンタイムコードでQQ/TG/DCのゲームデータを共有",
+  "desc_en": "One-time code to link QQ/TG/DC game data",
+  "example": "/绑定账号 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "綁定賬號",
+  "script": "batch3_econ.py",
+  "sub": "bind"
+ },
+ {
+  "cmd": "提醒",
+  "aliases": [
+   "闹钟"
+  ],
+  "ja": "リマインダー",
+  "en": "remind",
+  "category": "群功能",
+  "desc": "自然语言提醒：明晚八点提醒我打熊坑",
+  "desc_ja": "自然言語リマインダー（明日の夜8時など）",
+  "desc_en": "Natural-language reminders in Chinese",
+  "example": "/提醒 明晚八点打熊坑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "提醒",
+  "script": "batch3_econ.py",
+  "sub": "remind"
+ },
+ {
+  "cmd": "日程",
+  "aliases": [
+   "群日程"
+  ],
+  "ja": "スケジュール",
+  "en": "schedule",
+  "category": "群功能",
+  "desc": "群日程列表/管理员添加群提醒",
+  "desc_ja": "グループのスケジュール一覧・追加",
+  "desc_en": "Group schedule list and admin additions",
+  "example": "/日程 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "日程",
+  "script": "batch3_econ.py",
+  "sub": "schedule"
+ },
+ {
+  "cmd": "AFK",
+  "aliases": [
+   "离开状态",
+   "暂离"
+  ],
+  "ja": "離席",
+  "en": "afk",
+  "category": "群功能",
+  "desc": "AFK状态留言，有人@时自动代答(冷却)",
+  "desc_ja": "離席メッセージ、メンション時に自動返信",
+  "desc_en": "AFK status with auto-reply on mention",
+  "example": "/AFK 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "AFK",
+  "script": "batch3_econ.py",
+  "sub": "afk"
+ },
+ {
+  "cmd": "关键词提醒",
+  "aliases": [
+   "关键词"
+  ],
+  "ja": "キーワード通知",
+  "en": "keywords",
+  "category": "群功能",
+  "desc": "关键词命中私聊提醒(TG/DC)",
+  "desc_ja": "キーワードヒット時にDM通知",
+  "desc_en": "DM alert when your keyword is mentioned",
+  "example": "/关键词提醒 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "關鍵詞提醒",
+  "script": "batch3_econ.py",
+  "sub": "keywords"
+ },
+ {
+  "cmd": "投票",
+  "aliases": [
+   "表决"
+  ],
+  "ja": "投票",
+  "en": "vote",
+  "category": "群功能",
+  "desc": "投票创建/计票，TG原生poll、DC按钮、QQ文本",
+  "desc_ja": "投票作成・集計（TGネイティブ/DCボタン/QQテキスト）",
+  "desc_en": "Polls: TG native, DC buttons, QQ text tally",
+  "example": "/投票 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "投票",
+  "script": "batch3_econ.py",
+  "sub": "vote"
+ },
+ {
+  "cmd": "测验",
+  "aliases": [
+   "小测验"
+  ],
+  "ja": "小テスト",
+  "en": "popquiz",
+  "category": "游戏",
+  "desc": "测验创建/答题/揭晓，TG原生quiz",
+  "desc_ja": "クイズ作成・回答・発表（TGネイティブ対応）",
+  "desc_en": "Quizzes with hidden answers until reveal",
+  "example": "/测验 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "測驗",
+  "script": "batch3_econ.py",
+  "sub": "quiz"
+ },
+ {
+  "cmd": "动画骰子",
+  "aliases": [
+   "原生骰子"
+  ],
+  "ja": "アニメサイコロ",
+  "en": "dice",
+  "category": "游戏",
+  "desc": "骰子动画GIF/TG原生骰子，支持2d6",
+  "desc_ja": "サイコロGIF/TGネイティブ、2d6対応",
+  "desc_en": "Animated dice GIF / TG native dice, 2d6 supported",
+  "example": "/动画骰子",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "動畫骰子",
+  "script": "batch3_econ.py",
+  "sub": "dice"
+ },
+ {
+  "cmd": "锐喵在干嘛",
+  "aliases": [
+   "心情",
+   "锐喵心情"
+  ],
+  "ja": "何してる",
+  "en": "mood",
+  "category": "整活",
+  "desc": "锐喵生活状态/心情/今日小事(当天稳定)",
+  "desc_ja": "今何してる・気分・今日の小ネタ",
+  "desc_en": "What RuiMiao is doing, mood and daily bit",
+  "example": "/锐喵在干嘛",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "銳喵在幹嘛",
+  "script": "batch3_econ.py",
+  "sub": "mood"
+ },
+ {
+  "cmd": "地雷",
+  "aliases": [
+   "禁词地雷"
+  ],
+  "ja": "地雷",
+  "en": "mine",
+  "category": "游戏",
+  "desc": "禁词地雷自愿参加限时限量，踩词爆炸",
+  "desc_ja": "禁止ワード地雷（任意参加・時間制限）",
+  "desc_en": "Forbidden-word mine, voluntary and time-limited",
+  "example": "/地雷 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "地雷",
+  "script": "batch3_econ.py",
+  "sub": "mine"
+ },
+ {
+  "cmd": "暗号胶囊",
+  "aliases": [
+   "胶囊"
+  ],
+  "ja": "暗号カプセル",
+  "en": "capsule",
+  "category": "整活",
+  "desc": "暗号胶囊私聊存取，限时过期",
+  "desc_ja": "暗号カプセルをDMで保存・取得",
+  "desc_en": "Code capsule stored and opened via DM",
+  "example": "/暗号胶囊 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "暗号膠囊",
+  "script": "batch3_econ.py",
+  "sub": "capsule"
+ },
+ {
+  "cmd": "默契盲答",
+  "aliases": [
+   "盲答"
+  ],
+  "ja": "以心伝心",
+  "en": "blind",
+  "category": "游戏",
+  "desc": "默契盲答私聊答题揭晓看默契",
+  "desc_ja": "ブラインド回答、発表で以心伝心チェック",
+  "desc_en": "Blind answers revealed together for matches",
+  "example": "/默契盲答 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "默契盲答",
+  "script": "batch3_econ.py",
+  "sub": "blind"
+ }
+]

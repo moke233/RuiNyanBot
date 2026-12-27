@@ -20,7 +20,7 @@ Output: one JSON object {ok, text, image_path?, characters?, source}
 import json, os, sys, time, urllib.request, urllib.error
 from collections import Counter, defaultdict
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 CACHE = os.path.join(BASE, "data", "starrail")
 os.makedirs(CACHE, exist_ok=True)
 UA = {"User-Agent": "RuiMiaoQQBot/1.0 (personal QQ bot; starrail panel lookup)"}
@@ -250,6 +250,21 @@ def parse_character(av, avatars, weapons, relics_ref, names):
             "icon_url": f"https://enka.network{icon_path}" if icon_path else None}
 
 
+def player_avatar_url(player, parsed):
+    """玩家头像(2026-12-24): Enka detailInfo.headIcon -> 头像图;
+    拿不到退展柜首角色图标, 再拿不到回空(渲染层退锐喵头像)。"""
+    head = player.get("headIcon")
+    if head:
+        return ("https://enka.network/ui/hsr/SpriteOutput/"
+                f"AvatarRoundIcon/{head}.png")
+    return ""
+
+
+def showcase_avatar_url(parsed):
+    """展柜首角色图标: 优先级最低一档(锐喵之前), 不抢米游社/QQ头像。"""
+    return parsed[0].get("icon_url") or "" if parsed else ""
+
+
 def overview_text(uid, player, parsed):
     lines = [f"UID {uid} · {player.get('nickname', '')}（开拓等级{player.get('level', '?')}，"
              f"均衡等级{player.get('worldLevel', '?')}，成就{(player.get('recordInfo') or {}).get('achievementCount', '?')}）"]
@@ -262,7 +277,7 @@ def overview_text(uid, player, parsed):
         lc = c["light_cone"]["name"] if c["light_cone"] else "无光锥"
         lines.append(f"· {c['name']} Lv{c['level']} {c['rank']}魂 行迹{'/'.join(map(str, c['skills']))}"
                      f" {lc} 双爆{c['stats']['暴击率']}/{c['stats']['暴击伤害']}")
-    lines.append("想看谁的详细面板，@我 发「UID 角色名」就行。")
+    lines.append("想看谁的详细面板，发 /面板 角色名 就行。")
     return "\n".join(lines)
 
 
@@ -430,11 +445,15 @@ def main():
         except Exception:
             image = None
         print(json.dumps({"ok": True, "text": character_text(uid, player, c),
-                          "image_path": image, "character": c["name"], "source": source},
+                          "image_path": image, "character": c["name"], "source": source,
+                          "avatar_url": player_avatar_url(player, parsed),
+                          "showcase_avatar_url": showcase_avatar_url(parsed)},
                          ensure_ascii=False))
     else:
         print(json.dumps({"ok": True, "text": overview_text(uid, player, parsed),
-                          "characters": [c["name"] for c in parsed], "source": source},
+                          "characters": [c["name"] for c in parsed], "source": source,
+                          "avatar_url": player_avatar_url(player, parsed),
+                          "showcase_avatar_url": showcase_avatar_url(parsed)},
                          ensure_ascii=False))
 
 

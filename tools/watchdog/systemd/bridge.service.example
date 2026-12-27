@@ -1,0 +1,20 @@
+# 桥接服务 unit 模板：每个桥一份，改 Description/ExecStart/日志路径。
+# 关键：unit 文件本体放在 workspace 里跟着仓库走，看门狗重启前
+# 会把它 cp 到 /etc/systemd/system，机器更换丢了 unit 也能自愈。
+[Unit]
+Description=QQ official-bot bridge daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# 代理等环境变量按需放 /etc/environment，没有就删这一行
+EnvironmentFile=/etc/environment
+Type=simple
+ExecStart=/usr/bin/node /path/to/your/workspace/qq-bridge/qq.mjs daemon
+Restart=always
+RestartSec=5
+StandardOutput=append:/path/to/your/workspace/qq-bridge/data/daemon.log
+StandardError=append:/path/to/your/workspace/qq-bridge/data/daemon.log
+
+[Install]
+WantedBy=default.target

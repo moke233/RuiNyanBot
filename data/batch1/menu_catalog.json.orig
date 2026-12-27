@@ -1,0 +1,7310 @@
+[
+ {
+  "cmd": "菜单",
+  "aliases": [
+   "功能",
+   "帮助",
+   "help"
+  ],
+  "ja": "メニュー",
+  "en": "menu",
+  "category": "查询",
+  "desc": "看功能菜单，可按分类展开或搜索",
+  "desc_ja": "メニューを見る（カテゴリ別・検索可）",
+  "desc_en": "Show the menu (by category / search)",
+  "example": "/菜单",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "菜單"
+ },
+ {
+  "cmd": "兑换码",
+  "aliases": [
+   "礼包码",
+   "cdk"
+  ],
+  "ja": "ギフトコード",
+  "en": "redeem",
+  "category": "查询",
+  "desc": "查当前可用兑换码（按群自动对应游戏）",
+  "desc_ja": "使えるギフトコードを確認",
+  "desc_en": "Check current redeem codes",
+  "example": "/兑换码",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "兌換碼"
+ },
+ {
+  "cmd": "面板",
+  "aliases": [
+   "角色面板"
+  ],
+  "ja": "パネル",
+  "en": "panel",
+  "category": "攻略",
+  "desc": "查原神/星铁角色面板与双爆分",
+  "desc_ja": "キャラのステータスを確認",
+  "desc_en": "Character stats panel",
+  "example": "/面板 123456789",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "面板"
+ },
+ {
+  "cmd": "全部角色",
+  "aliases": [
+   "角色总览",
+   "角色"
+  ],
+  "ja": "全キャラ",
+  "en": "characters",
+  "category": "攻略",
+  "desc": "看账号全部角色总览",
+  "desc_ja": "所持キャラ一覧",
+  "desc_en": "All characters overview",
+  "example": "/全部角色 123456789",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "全部角色"
+ },
+ {
+  "cmd": "深渊",
+  "aliases": [],
+  "ja": "深淵",
+  "en": "abyss",
+  "category": "攻略",
+  "desc": "查深渊/幻想真境剧诗战绩",
+  "desc_ja": "深淵の戦績を確認",
+  "desc_en": "Abyss / theater results",
+  "example": "/深渊 123456789",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "深淵"
+ },
+ {
+  "cmd": "攻略",
+  "aliases": [
+   "培养"
+  ],
+  "ja": "攻略",
+  "en": "guide",
+  "category": "攻略",
+  "desc": "查角色培养攻略（配图）",
+  "desc_ja": "キャラ育成攻略",
+  "desc_en": "Character build guide",
+  "example": "/攻略 芙宁娜",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "攻略",
+  "example_ja": "/攻略 フリーナ"
+ },
+ {
+  "cmd": "材料",
+  "aliases": [
+   "突破材料"
+  ],
+  "ja": "素材",
+  "en": "materials",
+  "category": "攻略",
+  "desc": "查角色突破/天赋材料",
+  "desc_ja": "育成素材を確認",
+  "desc_en": "Ascension / talent materials",
+  "example": "/材料 芙宁娜",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "材料",
+  "example_ja": "/素材 フリーナ"
+ },
+ {
+  "cmd": "抽卡",
+  "aliases": [
+   "模拟抽卡",
+   "十连"
+  ],
+  "ja": "ガチャ",
+  "en": "gacha",
+  "category": "游戏",
+  "desc": "抽卡期望计算与模拟十连",
+  "desc_ja": "ガチャ期待値・10連シミュレーション",
+  "desc_en": "Gacha odds & 10-pull sim",
+  "example": "/抽卡",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "抽卡",
+  "subcategory": "博弈"
+ },
+ {
+  "cmd": "图片",
+  "aliases": [
+   "发图",
+   "来张图"
+  ],
+  "ja": "画像",
+  "en": "image",
+  "category": "收集",
+  "desc": "发一张好看的二次元图",
+  "desc_ja": "二次元画像を送る",
+  "desc_en": "Send an anime image",
+  "example": "/图片 芙宁娜",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "圖片",
+  "example_ja": "/画像 フリーナ"
+ },
+ {
+  "cmd": "涩图",
+  "aliases": [
+   "色图"
+  ],
+  "ja": "イラスト",
+  "en": "pic",
+  "category": "收集",
+  "desc": "发一张好看的二次元图（普通向）",
+  "desc_ja": "二次元画像を送る",
+  "desc_en": "Send an anime image",
+  "example": "/涩图",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "澀圖"
+ },
+ {
+  "cmd": "运势",
+  "aliases": [
+   "今日运势"
+  ],
+  "ja": "運勢",
+  "en": "fortune",
+  "category": "整活",
+  "desc": "今日运势",
+  "desc_ja": "今日の運勢",
+  "desc_en": "Today's fortune",
+  "example": "/运势",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "運勢",
+  "subcategory": "运势占卜"
+ },
+ {
+  "cmd": "塔罗",
+  "aliases": [
+   "塔罗牌"
+  ],
+  "ja": "タロット",
+  "en": "tarot",
+  "category": "整活",
+  "desc": "抽一张塔罗牌解读",
+  "desc_ja": "タロットを引く",
+  "desc_en": "Draw a tarot card",
+  "example": "/塔罗",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "塔羅",
+  "subcategory": "运势占卜"
+ },
+ {
+  "cmd": "算卦",
+  "aliases": [
+   "占卜"
+  ],
+  "ja": "占い",
+  "en": "divine",
+  "category": "整活",
+  "desc": "起一卦看看",
+  "desc_ja": "占いをする",
+  "desc_en": "Fortune telling",
+  "example": "/算卦",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "算卦",
+  "subcategory": "运势占卜"
+ },
+ {
+  "cmd": "海龟汤",
+  "aliases": [
+   "汤"
+  ],
+  "ja": "ウミガメスープ",
+  "en": "soup",
+  "category": "游戏",
+  "desc": "海龟汤推理小游戏",
+  "desc_ja": "ウミガメのスープ",
+  "desc_en": "Lateral-thinking puzzle",
+  "example": "/海龟汤",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "海龜湯",
+  "subcategory": "小游戏"
+ },
+ {
+  "cmd": "吃什么",
+  "aliases": [
+   "吃啥"
+  ],
+  "ja": "何食べる",
+  "en": "eat",
+  "category": "整活",
+  "desc": "纠结吃啥时帮你选",
+  "desc_ja": "何を食べるか決める",
+  "desc_en": "Help pick what to eat",
+  "example": "/吃什么",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "吃什麼",
+  "subcategory": "工具"
+ },
+ {
+  "cmd": "签到",
+  "aliases": [
+   "打卡"
+  ],
+  "ja": "サインイン",
+  "en": "signin",
+  "category": "经济",
+  "desc": "每日签到领金币",
+  "desc_ja": "毎日サインインしてコイン獲得",
+  "desc_en": "Daily sign-in for coins",
+  "example": "/签到",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "簽到"
+ },
+ {
+  "cmd": "余额",
+  "aliases": [
+   "金币"
+  ],
+  "ja": "残高",
+  "en": "balance",
+  "category": "经济",
+  "desc": "查金币余额",
+  "desc_ja": "コイン残高を確認",
+  "desc_en": "Check coin balance",
+  "example": "/余额",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "餘額"
+ },
+ {
+  "cmd": "打工",
+  "aliases": [
+   "搬砖"
+  ],
+  "ja": "バイト",
+  "en": "work",
+  "category": "经济",
+  "desc": "打工赚金币（每日有限次）",
+  "desc_ja": "バイトでコイン稼ぎ",
+  "desc_en": "Work for coins",
+  "example": "/打工",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "打工"
+ },
+ {
+  "cmd": "排行",
+  "aliases": [
+   "排行榜"
+  ],
+  "ja": "ランキング",
+  "en": "rank",
+  "category": "经济",
+  "desc": "金币排行榜",
+  "desc_ja": "コインランキング",
+  "desc_en": "Coin leaderboard",
+  "example": "/排行",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "排行"
+ },
+ {
+  "cmd": "轮盘",
+  "aliases": [
+   "俄罗斯轮盘"
+  ],
+  "ja": "ルーレット",
+  "en": "roulette",
+  "category": "游戏",
+  "desc": "俄罗斯轮盘小游戏",
+  "desc_ja": "ロシアンルーレット",
+  "desc_en": "Russian roulette",
+  "example": "/轮盘 100",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "輪盤",
+  "subcategory": "博弈"
+ },
+ {
+  "cmd": "21点",
+  "aliases": [
+   "二十一点"
+  ],
+  "ja": "ブラックジャック",
+  "en": "blackjack",
+  "category": "游戏",
+  "desc": "21点扑克小游戏",
+  "desc_ja": "ブラックジャック",
+  "desc_en": "Blackjack",
+  "example": "/21点 100",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "博弈"
+ },
+ {
+  "cmd": "闷砖",
+  "aliases": [
+   "萌砖",
+   "闷砖帮助",
+   "萌砖帮助"
+  ],
+  "ja": "レンガ",
+  "en": "brick",
+  "tw": "悶磚",
+  "desc": "闷砖帮助：全部指令+档位表",
+  "desc_ja": "レンガヘルプ：コマンド一覧+ランク表",
+  "desc_en": "Brick help: commands and tiers",
+  "example": "/闷砖",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "抽闷砖",
+  "aliases": [
+   "抽砖"
+  ],
+  "ja": "レンガ引き",
+  "en": "drawbrick",
+  "category": "整活",
+  "desc": "抽闷砖（每日3次）",
+  "desc_ja": "レンガ引き（1日3回）",
+  "desc_en": "Draw a brick (3/day)",
+  "example": "/抽闷砖",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "抽悶磚",
+  "needs": "mute",
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "敲闷砖",
+  "aliases": [
+   "敲砖"
+  ],
+  "ja": "レンガ投げ",
+  "en": "knock",
+  "category": "整活",
+  "desc": "敲群友一闷砖",
+  "desc_ja": "レンガ投げ",
+  "desc_en": "Bonk with a brick",
+  "example": "/敲闷砖 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "敲悶磚",
+  "needs": "mute",
+  "subcategory": "闷砖",
+  "example_ja": "/レンガ投げ @メンバー"
+ },
+ {
+  "cmd": "抽萌砖",
+  "aliases": [
+   "抽萌"
+  ],
+  "ja": "萌えレンガ引き",
+  "en": "moebrick",
+  "category": "整活",
+  "desc": "抽萌砖（每日3次）",
+  "desc_ja": "萌えレンガ引き",
+  "desc_en": "Draw a moe brick",
+  "example": "/抽萌砖",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "抽萌磚",
+  "needs": "mute",
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "敲萌砖",
+  "aliases": [
+   "敲萌"
+  ],
+  "ja": "萌えレンガ投げ",
+  "en": "moeknock",
+  "category": "整活",
+  "desc": "敲群友一萌砖",
+  "desc_ja": "萌えレンガ投げ",
+  "desc_en": "Bonk with a moe brick",
+  "example": "/敲萌砖 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "敲萌磚",
+  "needs": "mute",
+  "subcategory": "闷砖",
+  "example_ja": "/萌えレンガ投げ @メンバー"
+ },
+ {
+  "cmd": "天气",
+  "aliases": [],
+  "ja": "天気",
+  "en": "weather",
+  "category": "查询",
+  "desc": "查城市天气",
+  "desc_ja": "天気を確認",
+  "desc_en": "Check weather",
+  "example": "/天气 上海",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "天氣",
+  "example_ja": "/天気 東京"
+ },
+ {
+  "cmd": "翻译",
+  "aliases": [],
+  "ja": "翻訳",
+  "en": "translate",
+  "category": "查询",
+  "desc": "翻译文本",
+  "desc_ja": "翻訳する",
+  "desc_en": "Translate text",
+  "example": "/翻译 hello",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "翻譯"
+ },
+ {
+  "cmd": "天选之人",
+  "aliases": [
+   "天选"
+  ],
+  "ja": "選ばれし者",
+  "en": "chosen",
+  "category": "活动",
+  "desc": "随机抽一位天选之人",
+  "desc_ja": "選ばれし者を抽選",
+  "desc_en": "Pick a chosen one",
+  "example": "/天选之人",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "天選之人",
+  "needs": "mute",
+  "subcategory": "群活动"
+ },
+ {
+  "cmd": "我要自闭",
+  "aliases": [
+   "自闭"
+  ],
+  "ja": "引きこもり",
+  "en": "hermit",
+  "category": "整活",
+  "desc": "自闭状态整活（免打扰标记）",
+  "desc_ja": "引きこもり宣言",
+  "desc_en": "Hermit mode",
+  "example": "/我要自闭",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "我要自閉",
+  "needs": "mute",
+  "subcategory": "互动关系"
+ },
+ {
+  "cmd": "猜拳",
+  "aliases": [
+   "石头剪刀布"
+  ],
+  "ja": "じゃんけん",
+  "en": "rps",
+  "category": "游戏",
+  "desc": "和锐喵猜拳",
+  "desc_ja": "じゃんけん",
+  "desc_en": "Rock-paper-scissors",
+  "example": "/猜拳 石头",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "猜拳",
+  "subcategory": "小游戏",
+  "example_ja": "/じゃんけん グー"
+ },
+ {
+  "cmd": "猜数字",
+  "aliases": [],
+  "ja": "数当て",
+  "en": "guess",
+  "category": "游戏",
+  "desc": "猜数字小游戏",
+  "desc_ja": "数当てゲーム",
+  "desc_en": "Guess the number",
+  "example": "/猜数字 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "猜數字",
+  "subcategory": "小游戏",
+  "example_ja": "/数当て 開始"
+ },
+ {
+  "cmd": "押大小",
+  "aliases": [
+   "大小"
+  ],
+  "ja": "大小当て",
+  "en": "bigsmall",
+  "category": "游戏",
+  "desc": "押大小博金币",
+  "desc_ja": "大小当て",
+  "desc_en": "Bet big or small",
+  "example": "/押大小 大 100",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "押大小",
+  "subcategory": "博弈",
+  "example_ja": "/大小当て 大 100"
+ },
+ {
+  "cmd": "掷骰子",
+  "aliases": [
+   "骰子",
+   "roll"
+  ],
+  "ja": "サイコロ",
+  "en": "roll",
+  "category": "游戏",
+  "desc": "掷骰子（可带面数）",
+  "desc_ja": "サイコロを振る",
+  "desc_en": "Roll dice",
+  "example": "/掷骰子 2d6",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "擲骰子",
+  "subcategory": "博弈"
+ },
+ {
+  "cmd": "检定",
+  "aliases": [],
+  "ja": "判定",
+  "en": "check",
+  "category": "游戏",
+  "desc": "跑团式检定掷骰",
+  "desc_ja": "判定ダイス",
+  "desc_en": "Skill check roll",
+  "example": "/检定 力量 60",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "博弈",
+  "example_ja": "/判定 筋力 60"
+ },
+ {
+  "cmd": "24点",
+  "aliases": [],
+  "ja": "24ゲーム",
+  "en": "24",
+  "category": "游戏",
+  "desc": "24点算术小游戏",
+  "desc_ja": "24ゲーム",
+  "desc_en": "24-point math game",
+  "example": "/24点 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "小游戏",
+  "example_ja": "/24ゲーム 開始"
+ },
+ {
+  "cmd": "汉兜",
+  "aliases": [],
+  "ja": "漢兜",
+  "en": "handle",
+  "category": "游戏",
+  "desc": "汉兜猜词小游戏",
+  "desc_ja": "漢字当てゲーム",
+  "desc_en": "Hanzi guessing game",
+  "example": "/汉兜 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "漢兜",
+  "subcategory": "小游戏",
+  "example_ja": "/漢兜 状態"
+ },
+ {
+  "cmd": "抢答",
+  "aliases": [],
+  "ja": "早押し",
+  "en": "quizrush",
+  "category": "游戏",
+  "desc": "群抢答小游戏",
+  "desc_ja": "早押しクイズ",
+  "desc_en": "Buzzer quiz",
+  "example": "/抢答 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "搶答",
+  "subcategory": "小游戏",
+  "example_ja": "/早押し 開始"
+ },
+ {
+  "cmd": "答题",
+  "aliases": [],
+  "ja": "クイズ",
+  "en": "quiz",
+  "category": "游戏",
+  "desc": "答题小游戏",
+  "desc_ja": "クイズ",
+  "desc_en": "Quiz game",
+  "example": "/答题 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "小游戏",
+  "example_ja": "/クイズ 開始"
+ },
+ {
+  "cmd": "二选一",
+  "aliases": [],
+  "ja": "二択",
+  "en": "either",
+  "category": "整活",
+  "desc": "二选一帮你纠结",
+  "desc_ja": "二択で迷ったら",
+  "desc_en": "Pick between two",
+  "example": "/二选一",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "二選一",
+  "subcategory": "互动关系"
+ },
+ {
+  "cmd": "呆毛比拼",
+  "aliases": [],
+  "ja": "アホ毛勝負",
+  "en": "ahogevs",
+  "category": "整活",
+  "desc": "呆毛对弹，比弹力不比长度",
+  "desc_ja": "アホ毛同士を弾き合う",
+  "desc_en": "Ahoge bounce duel",
+  "example": "/呆毛比拼 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "呆毛",
+  "example_ja": "/アホ毛勝負 @メンバー"
+ },
+ {
+  "cmd": "比划",
+  "aliases": [],
+  "ja": "勝負",
+  "en": "duel",
+  "category": "整活",
+  "desc": "呆毛对弹",
+  "desc_ja": "アホ毛勝負",
+  "desc_en": "Ahoge bounce duel",
+  "example": "/比划 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "比劃",
+  "subcategory": "呆毛",
+  "example_ja": "/勝負 @メンバー"
+ },
+ {
+  "cmd": "我的呆毛",
+  "aliases": [
+   "呆毛"
+  ],
+  "ja": "アホ毛",
+  "en": "ahoge",
+  "category": "收集",
+  "desc": "看呆毛长度/弹力/状态",
+  "desc_ja": "アホ毛の長さ・弾力・状態",
+  "desc_en": "Ahoge length/elasticity/state",
+  "example": "/我的呆毛",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "我的呆毛"
+ },
+ {
+  "cmd": "拔呆毛",
+  "aliases": [],
+  "ja": "アホ毛抜き",
+  "en": "pluck",
+  "category": "整活",
+  "desc": "拔群友呆毛，小心黑化",
+  "desc_ja": "アホ毛を抜く、黒化注意",
+  "desc_en": "Pluck an ahoge, mind the darkening",
+  "example": "/拔呆毛 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "拔呆毛",
+  "subcategory": "呆毛",
+  "example_ja": "/アホ毛抜き @メンバー"
+ },
+ {
+  "cmd": "呆毛排行",
+  "aliases": [],
+  "ja": "アホ毛ランキング",
+  "en": "ahogerank",
+  "category": "整活",
+  "desc": "呆毛弹力/长度/战绩榜",
+  "desc_ja": "アホ毛ランキング",
+  "desc_en": "Ahoge rankings",
+  "example": "/呆毛排行",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "呆毛排行",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "护理液",
+  "aliases": [],
+  "ja": "ケア剤",
+  "en": "ahogecare",
+  "category": "整活",
+  "desc": "护理液养毛加速生长",
+  "desc_ja": "ケア剤で育毛",
+  "desc_en": "Ahoge care solution",
+  "example": "/护理液",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "護理液",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "定型",
+  "aliases": [],
+  "ja": "整髪スプレー",
+  "en": "ahogespray",
+  "category": "整活",
+  "desc": "定型喷雾挺拔2小时",
+  "desc_ja": "2時間ピンと固定",
+  "desc_en": "Ahoge styling spray",
+  "example": "/定型",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "定型",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "修剪",
+  "aliases": [],
+  "ja": "アホ毛カット",
+  "en": "trimahoge",
+  "category": "整活",
+  "desc": "修剪呆毛长度",
+  "desc_ja": "アホ毛を切る",
+  "desc_en": "Trim your ahoge",
+  "example": "/修剪",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "修剪",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "梳理",
+  "aliases": [],
+  "ja": "アホ毛を梳く",
+  "en": "combahoge",
+  "category": "整活",
+  "desc": "梳理呆毛扶正顺毛",
+  "desc_ja": "アホ毛を梳いて整える",
+  "desc_en": "Comb your ahoge",
+  "example": "/梳理",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "梳理",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "摸呆毛",
+  "aliases": [],
+  "ja": "アホ毛タッチ",
+  "en": "touchahoge",
+  "category": "整活",
+  "desc": "摸群友呆毛看反应",
+  "desc_ja": "アホ毛を触る",
+  "desc_en": "Touch an ahoge",
+  "example": "/摸呆毛",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "摸呆毛",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "粘回去",
+  "aliases": [],
+  "ja": "アホ毛戻し",
+  "en": "stickback",
+  "category": "整活",
+  "desc": "把呆毛粘回去",
+  "desc_ja": "アホ毛を戻す",
+  "desc_en": "Stick the ahoge back",
+  "example": "/粘回去",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "黏回去",
+  "subcategory": "呆毛"
+ },
+ {
+  "cmd": "代码",
+  "aliases": [],
+  "ja": "コード",
+  "en": "code",
+  "category": "查询",
+  "desc": "代码助手（只写不执行）",
+  "desc_ja": "コード作成（実行なし）",
+  "desc_en": "Code helper (write only)",
+  "example": "/代码 写个快排",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "代碼",
+  "example_ja": "/コード クイックソートを書いて"
+ },
+ {
+  "cmd": "笑话",
+  "aliases": [],
+  "ja": "ジョーク",
+  "en": "joke",
+  "category": "整活",
+  "desc": "讲个笑话",
+  "desc_ja": "ジョークを言う",
+  "desc_en": "Tell a joke",
+  "example": "/笑话",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "笑話",
+  "subcategory": "文案"
+ },
+ {
+  "cmd": "毒鸡汤",
+  "aliases": [],
+  "ja": "毒スープ",
+  "en": "toxicsoup",
+  "category": "整活",
+  "desc": "来一碗毒鸡汤",
+  "desc_ja": "毒舌スープ",
+  "desc_en": "Toxic motivational quote",
+  "example": "/毒鸡汤",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "毒雞湯",
+  "subcategory": "文案"
+ },
+ {
+  "cmd": "彩虹屁",
+  "aliases": [],
+  "ja": "褒めて",
+  "en": "praise",
+  "category": "整活",
+  "desc": "夸夸你",
+  "desc_ja": "褒めまくる",
+  "desc_en": "Compliment me",
+  "example": "/彩虹屁",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "彩虹屁",
+  "subcategory": "文案"
+ },
+ {
+  "cmd": "人品",
+  "aliases": [],
+  "ja": "人品",
+  "en": "luck",
+  "category": "整活",
+  "desc": "测今日人品值",
+  "desc_ja": "今日の人品値",
+  "desc_en": "Today's luck value",
+  "example": "/人品",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "人品",
+  "subcategory": "运势占卜"
+ },
+ {
+  "cmd": "藏头诗",
+  "aliases": [],
+  "ja": "折句",
+  "en": "acrostic",
+  "category": "整活",
+  "desc": "按关键词作藏头诗",
+  "desc_ja": "折句を作る",
+  "desc_en": "Acrostic poem",
+  "example": "/藏头诗 锐喵最棒",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "藏頭詩",
+  "subcategory": "文案",
+  "example_ja": "/折句 さくらさく"
+ },
+ {
+  "cmd": "二维码",
+  "aliases": [
+   "qr"
+  ],
+  "ja": "QRコード",
+  "en": "qr",
+  "category": "查询",
+  "desc": "把文本/链接生成二维码（识别带图发 /二维码识别）",
+  "desc_ja": "QRコード生成",
+  "desc_en": "Make a QR code",
+  "example": "/二维码 https://example.com",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "二維碼",
+  "desc_tw": "把文本/連結生成二維碼（識別帶圖發 /二維碼識別）"
+ },
+ {
+  "cmd": "摸鱼",
+  "aliases": [],
+  "ja": "サボり",
+  "en": "slack",
+  "category": "整活",
+  "desc": "摸鱼打卡整活",
+  "desc_ja": "サボり宣言",
+  "desc_en": "Slacking-off check-in",
+  "example": "/摸鱼",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "摸魚",
+  "subcategory": "工具"
+ },
+ {
+  "cmd": "切噜语",
+  "aliases": [],
+  "ja": "チェル語",
+  "en": "cheru",
+  "category": "整活",
+  "desc": "切噜语翻译整活",
+  "desc_ja": "チェル語翻訳",
+  "desc_en": "Cheru language translator",
+  "example": "/切噜语 你好",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "",
+  "subcategory": "文案",
+  "example_ja": "/チェル語 こんにちは"
+ },
+ {
+  "cmd": "漂流瓶",
+  "aliases": [],
+  "ja": "ボトルメール",
+  "en": "bottle",
+  "category": "收集",
+  "desc": "扔/捞漂流瓶",
+  "desc_ja": "ボトルメール",
+  "desc_en": "Drift bottle",
+  "example": "/漂流瓶 扔 你好",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "漂流瓶",
+  "example_ja": "/ボトルメール 投げる こんにちは"
+ },
+ {
+  "cmd": "语录",
+  "aliases": [],
+  "ja": "名言",
+  "en": "quotes",
+  "category": "收集",
+  "desc": "群语录收集与随机回放",
+  "desc_ja": "名言コレクション",
+  "desc_en": "Group quotes",
+  "example": "/语录",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "語錄"
+ },
+ {
+  "cmd": "精华",
+  "aliases": [],
+  "ja": "ベスト",
+  "en": "best",
+  "category": "收集",
+  "desc": "群精华消息收集",
+  "desc_ja": "ベストメッセージ",
+  "desc_en": "Best messages",
+  "example": "/精华",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "精華"
+ },
+ {
+  "cmd": "建议",
+  "aliases": [],
+  "ja": "提案",
+  "en": "suggest",
+  "category": "活动",
+  "desc": "给锐喵提建议",
+  "desc_ja": "提案する",
+  "desc_en": "Send a suggestion",
+  "example": "/建议 加个功能",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "建議",
+  "subcategory": "群活动",
+  "example_ja": "/提案 機能を追加して"
+ },
+ {
+  "cmd": "生日",
+  "aliases": [],
+  "ja": "誕生日",
+  "en": "birthday",
+  "category": "收集",
+  "desc": "登记/查群友生日",
+  "desc_ja": "誕生日を登録・確認",
+  "desc_en": "Register / check birthdays",
+  "example": "/生日 01-01",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "生日"
+ },
+ {
+  "cmd": "作诗",
+  "aliases": [],
+  "ja": "詩",
+  "en": "poem",
+  "category": "整活",
+  "desc": "按主题作诗",
+  "desc_ja": "詩を作る",
+  "desc_en": "Write a poem",
+  "example": "/作诗 春天",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "作詩",
+  "subcategory": "文案",
+  "example_ja": "/詩 春"
+ },
+ {
+  "cmd": "唱歌",
+  "aliases": [
+   "唱首歌",
+   "点歌"
+  ],
+  "ja": "歌う",
+  "en": "sing",
+  "tw": "唱歌",
+  "category": "创作",
+  "desc": "本地音源点歌（默认绮萱可商用、署名绮萱(DiffSinger)AI合成；换音源/风格、可带伴奏，点已有歌曲用原旋律；工程/MIDI/音频文件按需发（带伴奏问干声/伴奏/混音），中日跨语种工程可导出）；旋律/歌词模板库每周补新",
+  "desc_ja": "ローカル音源でリクエスト（デフォルト绮萱Qixuan商用可・绮萱(DiffSinger)AI合成表記；音源/スタイル/伴奏指定可、既存曲は原曲メロディ；プロジェクト/MIDI/音声ファイル希望時（伴奏付きはボーカル/伴奏/ミックス確認）、中日クロス言語プロジェクト出力可）",
+  "desc_en": "Request a song with local voicebank (default Qixuan, commercial use, credit Qixuan (DiffSinger) AI-synthesized; voice/style/accompaniment; known songs with original melody; project/MIDI/audio file on request (vocal/instrumental/mix if accompanied), zh-ja cross-language export)",
+  "desc_tw": "本地音源點歌（預設綺萱可商用、署名綺萱(DiffSinger)AI合成；換音源/風格、可帶伴奏，點已有歌曲用原旋律；工程/MIDI/音頻檔案按需發（帶伴奏問乾聲/伴奏/混音），中日跨語種工程可匯出）",
+  "example": "/唱歌 怼某群友",
+  "example_ja": "/歌う 某群友をからかう",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "icon": "🎤",
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "编曲",
+  "aliases": [
+   "作曲",
+   "编首曲"
+  ],
+  "ja": "編曲",
+  "en": "arrange",
+  "tw": "編曲",
+  "icon": "🎹",
+  "category": "创作",
+  "desc": "现编纯音乐（可选风格/主音色，渲染好发语音，MIDI按需发；也能给唱歌配伴奏）；风格模板库每周补新",
+  "desc_ja": "インスト曲を作るよ（スタイル/音色指定可、ボイスで送信、MIDI希望時；歌の伴奏も可）",
+  "desc_en": "Compose instrumental music (style/lead, voice + MIDI on request; can accompany singing)",
+  "desc_tw": "現編純音樂（可選風格/主音色，渲染好發語音，MIDI按需發；也能給唱歌配伴奏）",
+  "example": "/编曲 电子 夜店",
+  "example_ja": "/編曲 エレクトロ クラブ",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "音效",
+  "aliases": [
+   "音效合成",
+   "梗音效"
+  ],
+  "ja": "効果音",
+  "en": "sfx",
+  "tw": "音效",
+  "icon": "🔊",
+  "category": "创作",
+  "desc": "本地合成音效（8bit跳跃/金币/升级/失败/激光、叮/心跳/爆炸/警报/恐怖/滑哨/敲门，可随机，纯合成无素材）",
+  "desc_ja": "ローカル合成の効果音（8bitジャンプ/コイン/レベルアップ/失敗/レーザー、チーン/心音/爆発/警報/ホラー等、ランダム可、素材なし）",
+  "desc_en": "Locally synthesized sound effects (8bit jump/coin/levelup/fail/laser, ding/heartbeat/explosion/alarm/horror, random ok, no samples)",
+  "desc_tw": "本地合成音效（8bit跳躍/金幣/升級/失敗/雷射、叮/心跳/爆炸/警報/恐怖/滑哨/敲門，可隨機，純合成無素材）",
+  "example": "/音效 跳跃",
+  "example_ja": "/効果音 ジャンプ",
+  "example_en": "/sfx jump",
+  "example_tw": "/音效 跳躍",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "环境音",
+  "aliases": [
+   "环境声",
+   "氛围音"
+  ],
+  "ja": "環境音",
+  "en": "ambience",
+  "tw": "環境音",
+  "icon": "🎧",
+  "category": "创作",
+  "desc": "本地合成环境音（雨声/雷雨/海浪/篝火/溪流/森林/虫鸣/风声/深夜电台，默认30秒可带10-60秒，纯合成无素材）",
+  "desc_ja": "ローカル合成の環境音（雨/雷雨/波/焚き火/小川/森/虫の声/風/深夜ラジオ、既定30秒・10〜60秒指定可、素材なし）",
+  "desc_en": "Locally synthesized ambience (rain/thunderstorm/ocean/campfire/stream/forest/crickets/wind/late-night radio, 30s default, 10-60s, no samples)",
+  "desc_tw": "本地合成環境音（雨聲/雷雨/海浪/篝火/溪流/森林/蟲鳴/風聲/深夜電台，預設30秒可帶10-60秒，純合成無素材）",
+  "example": "/环境音 雨声",
+  "example_ja": "/環境音 雨",
+  "example_en": "/ambience rain",
+  "example_tw": "/環境音 雨聲",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "转文字",
+  "aliases": [
+   "语音转文字",
+   "转录",
+   "听写"
+  ],
+  "ja": "文字起こし",
+  "en": "transcribe",
+  "tw": "轉文字",
+  "icon": "📝",
+  "category": "创作",
+  "desc": "语音/音频/视频本地转文字（Whisper小模型CPU跑不上传，可带语言中文/日语/英语/自动；先发指令再发文件，或带附件/引用发，最长10分钟）",
+  "desc_ja": "ボイス/音声/動画をローカル文字起こし（Whisper小モデル、アップロードなし、言語指定可；先にコマンドしてからファイル送信、最大10分）",
+  "desc_en": "Transcribe voice/audio/video locally (Whisper small model on CPU, nothing uploaded; language optional; send command then file, max 10 min)",
+  "desc_tw": "語音/音訊/影片本地轉文字（Whisper小模型CPU跑不上傳，可帶語言中文/日語/英語/自動；先發指令再發檔案，或帶附件/引用發，最長10分鐘）",
+  "example": "/转文字",
+  "example_ja": "/文字起こし",
+  "example_en": "/transcribe",
+  "example_tw": "/轉文字",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "处理工具"
+ },
+ {
+  "cmd": "字幕",
+  "aliases": [
+   "字幕生成",
+   "生成字幕",
+   "出字幕"
+  ],
+  "ja": "字幕作成",
+  "en": "subtitle",
+  "tw": "字幕",
+  "icon": "🎬",
+  "category": "创作",
+  "desc": "视频/音频自动出字幕文件（默认srt，可vtt/txt；/字幕 硬字幕 另烧带字幕mp4；可带语言，最长10分钟）",
+  "desc_ja": "動画/音声から字幕ファイル自動生成（既定srt、vtt/txt可；焼き付けで字幕入りmp4も；言語指定可、最大10分）",
+  "desc_en": "Auto subtitle file from video/audio (srt default, vtt/txt; /subtitle burn also renders burned-in mp4; language optional, max 10 min)",
+  "desc_tw": "影片/音訊自動出字幕檔（預設srt，可vtt/txt；/字幕 硬字幕 另燒帶字幕mp4；可帶語言，最長10分鐘）",
+  "example": "/字幕",
+  "example_ja": "/字幕作成",
+  "example_en": "/subtitle",
+  "example_tw": "/字幕",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "处理工具"
+ },
+ {
+  "cmd": "压缩视频",
+  "aliases": [
+   "压视频",
+   "视频压缩",
+   "截GIF",
+   "转GIF",
+   "compress_video"
+  ],
+  "ja": "動画圧縮",
+  "en": "compress-video",
+  "tw": "壓縮影片",
+  "icon": "🗜️",
+  "category": "创作",
+  "desc": "ffmpeg本地压视频大小/截GIF（/压缩视频 10MB 指定大小、720p/480p按分辨率、GIF 0 5截5秒动图；先发指令再发视频，或先发视频再喊）",
+  "desc_ja": "ffmpegでローカル動画圧縮/GIF切り出し（/動画圧縮 10MB、720p/480p、GIF 0 5で5秒GIF）",
+  "desc_en": "Compress video / cut GIF locally with ffmpeg (/compress-video 10MB, 720p/480p, GIF 0 5 for a 5s GIF)",
+  "desc_tw": "ffmpeg本地壓影片大小/截GIF（/壓縮影片 10MB 指定大小、720p/480p按解析度、GIF 0 5截5秒動圖；先發指令再發影片，或先發影片再喊）",
+  "example": "/压缩视频 10MB",
+  "example_ja": "/動画圧縮 10MB",
+  "example_en": "/compress-video 10MB",
+  "example_tw": "/壓縮影片 10MB",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "处理工具"
+ },
+ {
+  "cmd": "像素画",
+  "aliases": [
+   "像素风",
+   "字符画",
+   "ascii"
+  ],
+  "ja": "ドット絵",
+  "en": "pixel",
+  "tw": "像素畫",
+  "icon": "🎨",
+  "category": "创作",
+  "desc": "头像/图片转像素风（带图或引用图发，存过头像的群友可带名字，TG/DC可@人；粗/细可选，ascii出字符画，本地Pillow秒回）",
+  "desc_ja": "アイコン/画像をドット絵に（画像付き・引用・保存済み名前・@指定可、粗い/細かい、asciiで文字絵、ローカルPillow）",
+  "desc_en": "Pixelate an avatar/image (attach/quote it, stored name, or @ someone; coarse/fine, ascii for ASCII art, local Pillow)",
+  "desc_tw": "頭像/圖片轉像素風（帶圖或引用圖發，存過頭像的群友可帶名字，TG/DC可@人；粗/細可選，ascii出字符畫，本地Pillow秒回）",
+  "example": "/像素画",
+  "example_ja": "/ドット絵",
+  "example_en": "/pixel",
+  "example_tw": "/像素畫",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "滤镜",
+  "aliases": [
+   "图片滤镜"
+  ],
+  "ja": "フィルター",
+  "en": "filter",
+  "tw": "濾鏡",
+  "icon": "🎞️",
+  "category": "创作",
+  "desc": "图片滤镜：胶片/漫画网点/故障/老照片/随机（带图发，或先发指令再发图，本地Pillow秒回）",
+  "desc_ja": "画像フィルター：フィルム/漫画ドット/グリッチ/古い写真/ランダム（画像付き、または先にコマンドしてから画像送信、ローカルPillow）",
+  "desc_en": "Image filters: film/halftone/glitch/old photo/random (attach image, or command first then image, local Pillow)",
+  "desc_tw": "圖片濾鏡：膠片/漫畫網點/故障/老照片/隨機（帶圖發，或先發指令再發圖，本地Pillow秒回）",
+  "example": "/滤镜 胶片",
+  "example_ja": "/フィルター フィルム",
+  "example_en": "/filter film",
+  "example_tw": "/濾鏡 膠片",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "表情包",
+  "aliases": [
+   "加字",
+   "拼图",
+   "九宫格"
+  ],
+  "ja": "スタンプ作成",
+  "en": "meme",
+  "tw": "表情包",
+  "icon": "🖼️",
+  "category": "创作",
+  "desc": "表情包制作：图片加字（上/下/中间）、没图做文字卡、多图拼图、单图九宫格（本地Pillow秒回；摸头等头像动图发 /petpet）",
+  "desc_ja": "スタンプ作成：画像に文字入れ（上/下/真ん中）、画像なしは文字カード、複数画像コラージュ、1枚で9分割（ローカルPillow；なでなで等は /petpet）",
+  "desc_en": "Meme maker: caption an image (top/bottom/middle), text card without image, collage, nine-grid (local Pillow; petpet GIFs via /petpet)",
+  "desc_tw": "表情包製作：圖片加字（上/下/中間）、沒圖做文字卡、多圖拼圖、單圖九宮格（本地Pillow秒回；摸頭等頭像動圖發 /petpet）",
+  "example": "/表情包 今天也要加油",
+  "example_ja": "/スタンプ作成 今日もがんばろう",
+  "example_en": "/meme keep going today",
+  "example_tw": "/表情包 今天也要加油",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "动图",
+  "aliases": [
+   "弹跳字",
+   "GIF表情",
+   "文字弹跳",
+   "bounce_text"
+  ],
+  "ja": "文字アニメ",
+  "en": "bounce",
+  "tw": "動圖",
+  "icon": "🎞️",
+  "category": "创作",
+  "desc": "GIF文字弹跳表情（/动图 文字；抖动/彩虹版加前缀，本地Pillow秒回）",
+  "desc_ja": "GIF文字アニメ（/文字アニメ 文字；震える/虹版は前置き指定、ローカルPillow）",
+  "desc_en": "Bouncing-text GIF ( /bounce <text>; shake/rainbow prefixes, local Pillow)",
+  "desc_tw": "GIF文字彈跳表情（/動圖 文字；抖動/彩虹版加前綴，本地Pillow秒回）",
+  "example": "/动图 加油",
+  "example_ja": "/文字アニメ がんばれ",
+  "example_en": "/bounce go go",
+  "example_tw": "/動圖 加油",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "唱歌编曲",
+  "aliases": [
+   "音乐菜单"
+  ],
+  "ja": "歌と編曲",
+  "en": "singarrange",
+  "tw": "唱歌編曲",
+  "icon": "🎤",
+  "category": "创作",
+  "desc": "唱歌编曲子菜单（无参看唱歌/编曲/带伴奏/换音源/风格/工程导出/跨语种映射，带参直接转发）",
+  "desc_ja": "歌と編曲サブメニュー（伴奏/音源/スタイル/プロジェクト出力/クロス言語、引数付きはそのまま実行）",
+  "desc_en": "Sing & arrange submenu (accompaniment/voicebank/styles/export/cross-language; args forwarded)",
+  "desc_tw": "唱歌編曲子選單（無參看唱歌/編曲/帶伴奏/換音源/風格/工程匯出/跨語種映射，帶參直接轉發）",
+  "example": "/唱歌编曲",
+  "example_ja": "/歌と編曲",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "生图",
+  "aliases": [
+   "画图",
+   "生成图片",
+   "生图改图"
+  ],
+  "ja": "画像生成",
+  "en": "image-gen",
+  "tw": "生圖",
+  "category": "创作",
+  "desc": "按描述生成图片（可带参考图；无参看子菜单，慢一点好了另发；斜杠模板快、@自由发挥更对梗；限额见生成设置）",
+  "desc_ja": "説明から画像生成（参考画像可・引数なしでサブメニュー・少し待ってね）",
+  "desc_en": "Generate an image from a description (reference image optional; no args = submenu)",
+  "desc_tw": "按描述生成圖片（可帶參考圖；無參看子選單，慢一點好了另發）",
+  "example": "/生图 一只戴墨镜的猫",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "生视频",
+  "aliases": [
+   "生成视频",
+   "做视频"
+  ],
+  "ja": "動画生成",
+  "en": "video",
+  "tw": "生視頻",
+  "category": "创作",
+  "desc": "按描述生成短视频（可带源图；无参看子菜单，慢一点好了另发；斜杠模板快、@自由发挥更对梗；限额见生成设置）",
+  "desc_ja": "説明から短い動画生成（元画像可・引数なしでサブメニュー・少し待ってね）",
+  "desc_en": "Generate a short video from a description (source image optional; no args = submenu)",
+  "desc_tw": "按描述生成短視頻（可帶源圖；無參看子選單，慢一點好了另發）",
+  "example": "/生视频 猫在屋顶上跳舞",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "生成设置",
+  "aliases": [],
+  "ja": "生成設定",
+  "en": "generation-settings",
+  "tw": "生成設定",
+  "category": "创作",
+  "desc": "唱歌/生视频/生图的限制开关（指定的人私聊）",
+  "desc_ja": "歌/動画/画像生成の制限設定（指定の人のみ）",
+  "desc_en": "Singing/video/image generation limits (designated people, DM)",
+  "desc_tw": "唱歌/生視頻/生圖的限制開關（指定的人私聊）",
+  "example": "/生成设置",
+  "example_ja": "/生成設定",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "perm": "owner_or_trusted",
+  "subcategory": "处理工具"
+ },
+ {
+  "cmd": "语音回",
+  "aliases": [
+   "语音回复"
+  ],
+  "ja": "音声で答えて",
+  "en": "voice",
+  "tw": "語音回",
+  "category": "创作",
+  "desc": "问我问题，语音回复你",
+  "desc_ja": "質問にボイスで答えるよ",
+  "desc_en": "Ask me, I'll answer by voice",
+  "desc_tw": "問我問題，語音回覆你",
+  "example": "/语音回 今天运势怎么样",
+  "example_ja": "/音声で答えて 今日の運勢は？",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "语音"
+ },
+ {
+  "cmd": "说",
+  "aliases": [
+   "说话",
+   "說話",
+   "朗读",
+   "读一下"
+  ],
+  "ja": "読み上げ",
+  "en": "say",
+  "tw": "說",
+  "category": "创作",
+  "desc": "原样朗读你给的文字",
+  "desc_ja": "くれた文章をそのまま読み上げるよ",
+  "desc_en": "Read your text aloud verbatim",
+  "desc_tw": "原樣朗讀你給的文字",
+  "example": "/说 今天也要加油哦",
+  "example_ja": "/読み上げ 今日もがんばろう",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "语音"
+ },
+ {
+  "cmd": "报名",
+  "aliases": [],
+  "ja": "申込",
+  "en": "signup",
+  "category": "活动",
+  "desc": "活动报名",
+  "desc_ja": "イベント参加申込",
+  "desc_en": "Event sign-up",
+  "example": "/报名 创建 熊坑 车头:2,输出:6",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "報名",
+  "subcategory": "报名抽奖",
+  "example_ja": "/申込 作成 熊罠 ドライバー:2,アタッカー:6"
+ },
+ {
+  "cmd": "抽奖",
+  "aliases": [],
+  "ja": "抽選",
+  "en": "lottery",
+  "category": "活动",
+  "desc": "群抽奖",
+  "desc_ja": "抽選",
+  "desc_en": "Group lottery",
+  "example": "/抽奖 创建 100金币红包",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "抽獎",
+  "subcategory": "报名抽奖",
+  "example_ja": "/抽選 作成 100コイン紅包"
+ },
+ {
+  "cmd": "感谢",
+  "aliases": [],
+  "ja": "感謝",
+  "en": "thanks",
+  "category": "整活",
+  "desc": "感谢群友整活",
+  "desc_ja": "感謝する",
+  "desc_en": "Thank someone",
+  "example": "/感谢 @群友 谢谢帮忙",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "感謝",
+  "subcategory": "工具",
+  "example_ja": "/感謝 @メンバー ありがとう"
+ },
+ {
+  "cmd": "预测",
+  "aliases": [],
+  "ja": "予測",
+  "en": "predict",
+  "category": "整活",
+  "desc": "预测一下结果",
+  "desc_ja": "予測する",
+  "desc_en": "Make a prediction",
+  "example": "/预测 创建 明天会下雨吗 会/不会",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "預測",
+  "subcategory": "工具",
+  "example_ja": "/予測 作成 明日は雨が降る？ はい/いいえ"
+ },
+ {
+  "cmd": "任务",
+  "aliases": [],
+  "ja": "タスク",
+  "en": "tasks",
+  "category": "活动",
+  "desc": "每日/群任务",
+  "desc_ja": "タスク",
+  "desc_en": "Tasks",
+  "example": "/任务",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "任務",
+  "subcategory": "群活动"
+ },
+ {
+  "cmd": "成就",
+  "aliases": [],
+  "ja": "実績",
+  "en": "achievements",
+  "category": "收集",
+  "desc": "看自己的成就",
+  "desc_ja": "実績を見る",
+  "desc_en": "Your achievements",
+  "example": "/成就",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "成就"
+ },
+ {
+  "cmd": "敌人",
+  "aliases": [],
+  "ja": "敵",
+  "en": "enemies",
+  "category": "整活",
+  "desc": "标记/查看敌人整活",
+  "desc_ja": "敵リスト",
+  "desc_en": "Enemy list",
+  "example": "/敌人 无相之雷",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "敵人",
+  "subcategory": "工具",
+  "example_ja": "/敵 無相の雷"
+ },
+ {
+  "cmd": "攒抽",
+  "aliases": [
+   "攒原石"
+  ],
+  "ja": "ガチャ貯蓄",
+  "en": "savegacha",
+  "category": "攻略",
+  "desc": "原神/星铁攒抽规划",
+  "desc_ja": "ガチャ貯蓄計画",
+  "desc_en": "Gacha savings plan",
+  "example": "/攒抽 原神 现有16000 月卡有 目标60天",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "攢抽",
+  "example_ja": "/ガチャ貯蓄 原神 所持16000 月パスあり 目標60日"
+ },
+ {
+  "cmd": "学我",
+  "aliases": [
+   "学我开"
+  ],
+  "ja": "私を真似て",
+  "en": "learnme",
+  "category": "整活",
+  "desc": "授权锐喵学你的说话风格（可关）",
+  "desc_ja": "話し方を学習させる（解除可）",
+  "desc_en": "Let me learn your style (opt-in)",
+  "example": "/学我 开",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "學我",
+  "subcategory": "互动关系",
+  "example_ja": "/私を真似て オン"
+ },
+ {
+  "cmd": "模仿",
+  "aliases": [
+   "模仿秀"
+  ],
+  "ja": "真似",
+  "en": "imitate",
+  "category": "整活",
+  "desc": "模仿已授权群友的说话风格",
+  "desc_ja": "許可済みメンバーの真似",
+  "desc_en": "Imitate an opted-in member",
+  "example": "/模仿 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "模仿",
+  "subcategory": "互动关系",
+  "example_ja": "/真似 @メンバー"
+ },
+ {
+  "cmd": "群风格",
+  "aliases": [],
+  "ja": "グループスタイル",
+  "en": "groupstyle",
+  "category": "整活",
+  "desc": "整群说话风格开关/强度",
+  "desc_ja": "グループの話し方設定",
+  "desc_en": "Group style settings",
+  "example": "/群风格 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "群風格",
+  "subcategory": "互动关系",
+  "example_ja": "/グループスタイル 状態"
+ },
+ {
+  "cmd": "词条",
+  "aliases": [
+   "词条库"
+  ],
+  "ja": "用語集",
+  "en": "lexicon",
+  "category": "查询",
+  "desc": "群词条库（黑话/称呼规范）",
+  "desc_ja": "グループ用語集",
+  "desc_en": "Group lexicon",
+  "example": "/词条",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "詞條"
+ },
+ {
+  "cmd": "熊坑",
+  "aliases": [
+   "熊坑布局"
+  ],
+  "ja": "熊罠",
+  "en": "bearpit",
+  "category": "寒霜",
+  "desc": "熊坑布局图（单/双坑）",
+  "desc_ja": "熊罠レイアウト",
+  "desc_en": "Bear pit layout",
+  "example": "/熊坑",
+  "groups": [
+   "wos",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": ""
+ },
+ {
+  "cmd": "熔炉",
+  "aliases": [
+   "熔炉材料"
+  ],
+  "ja": "溶鉱炉",
+  "en": "furnace",
+  "category": "寒霜",
+  "desc": "熔炉升级材料估算",
+  "desc_ja": "溶鉱炉素材の見積もり",
+  "desc_en": "Furnace material estimate",
+  "example": "/熔炉 25",
+  "groups": [
+   "wos",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": ""
+ },
+ {
+  "cmd": "自动兑换",
+  "aliases": [
+   "我的自动兑换",
+   "无尽自动兑换",
+   "寒霜自动兑换"
+  ],
+  "ja": "自動交換",
+  "en": "autoredeem",
+  "category": "寒霜",
+  "desc": "查/加自动兑换登记（寒霜/无尽按群分；原神/星铁走邮箱登记cookie）",
+  "desc_ja": "自動交換の登録確認・追加",
+  "desc_en": "Auto-redeem registration (WOS/WJDR by group; Genshin/Star Rail via email cookie)",
+  "example": "/自动兑换 原神",
+  "groups": [
+   "wos",
+   "mixed",
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "自動兌換"
+ },
+ {
+  "cmd": "戳一戳",
+  "aliases": [],
+  "ja": "つつく",
+  "en": "poke",
+  "tw": "戳一戳",
+  "category": "查询",
+  "desc": "真戳一戳（正常QQ号预留，开关默认关）",
+  "desc_ja": "真戳一戳（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "真戳一戳（正常QQ号预留，开关默认关）",
+  "example": "/戳一戳 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "poke",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "poke ",
+  "example_ja": "/つつく @メンバー"
+ },
+ {
+  "cmd": "音乐卡",
+  "aliases": [],
+  "ja": "音楽カード",
+  "en": "music-card",
+  "tw": "音樂卡",
+  "category": "查询",
+  "desc": "原生音乐卡（正常QQ号预留，开关默认关）",
+  "desc_ja": "原生音乐卡（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "原生音乐卡（正常QQ号预留，开关默认关）",
+  "example": "/音乐卡 歌名",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "music_card",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "music_card ",
+  "example_ja": "/音楽カード 曲名"
+ },
+ {
+  "cmd": "合并转发",
+  "aliases": [],
+  "ja": "まとめ転送",
+  "en": "merge-forward",
+  "tw": "合併轉發",
+  "category": "查询",
+  "desc": "合并转发（正常QQ号预留，开关默认关）",
+  "desc_ja": "合并转发（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "合并转发（正常QQ号预留，开关默认关）",
+  "example": "/合并转发",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "merge_forward",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "merge_forward "
+ },
+ {
+  "cmd": "改名片",
+  "aliases": [
+   "改头衔"
+  ],
+  "ja": "名刺変更",
+  "en": "group-card",
+  "tw": "改名片",
+  "category": "查询",
+  "desc": "改群名片/头衔（正常QQ号预留，开关默认关）",
+  "desc_ja": "改群名片/头衔（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "改群名片/头衔（正常QQ号预留，开关默认关）",
+  "example": "/改名片 新名片",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "group_card",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "group_card ",
+  "example_ja": "/名刺変更 新しい名刺"
+ },
+ {
+  "cmd": "语音条",
+  "aliases": [],
+  "ja": "ボイスメッセージ",
+  "en": "voice-msg",
+  "tw": "語音條",
+  "category": "查询",
+  "desc": "原生语音条（正常QQ号预留，开关默认关）",
+  "desc_ja": "原生语音条（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "原生语音条（正常QQ号预留，开关默认关）",
+  "example": "/语音条 你好",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "voice_msg",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "voice_msg ",
+  "example_ja": "/ボイスメッセージ こんにちは"
+ },
+ {
+  "aliases": [
+   "异世界",
+   "冒险者档案"
+  ],
+  "category": "游戏",
+  "cmd": "冒险者",
+  "desc": "异世界冒险者档案：亲和/等级/职业/战力，首次自动建档",
+  "desc_en": "Isekai adventurer profile: affinity, rank, class, power",
+  "desc_ja": "異世界冒険者のプロフィール（属性・ランク・職業・戦力）",
+  "en": "adventurer",
+  "example": "/冒险者",
+  "groups": [
+   "all"
+  ],
+  "ja": "冒険者",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "冒險者",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "每日核心",
+   "日常"
+  ],
+  "category": "游戏",
+  "cmd": "每日",
+  "desc": "每日核心三件事进度：签到/委托/收菜+行动力",
+  "desc_en": "Daily core progress: sign-in, quests, harvest",
+  "desc_ja": "デイリー3点セットの進捗（ログイン・依頼・収穫）",
+  "en": "daily",
+  "example": "/每日",
+  "groups": [
+   "all"
+  ],
+  "ja": "デイリー",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "每日",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "体力",
+   "ap"
+  ],
+  "category": "游戏",
+  "cmd": "行动力",
+  "desc": "共享行动力池（每日10点，产出型玩法共用）/周榜",
+  "desc_en": "Shared action points (10/day) and weekly rank",
+  "desc_ja": "共有行動力（1日10点）／週間ランキング",
+  "en": "ap",
+  "example": "/行动力",
+  "groups": [
+   "all"
+  ],
+  "ja": "行動力",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "行動力",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "任务委托",
+   "接委托"
+  ],
+  "category": "游戏",
+  "cmd": "委托",
+  "desc": "每日3个冒险委托，耗3行动力，赚金币经验材料",
+  "desc_en": "3 daily quests, costs 3 AP each",
+  "desc_ja": "毎日3つの依頼（行動力3）",
+  "en": "quests",
+  "example": "/委托",
+  "groups": [
+   "all"
+  ],
+  "ja": "依頼",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "委託",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "挂机",
+   "冥想"
+  ],
+  "category": "游戏",
+  "cmd": "训练",
+  "desc": "训练/冥想挂机，离线收益封顶24小时一键结算",
+  "desc_en": "Idle training/meditation, capped at 24h",
+  "desc_ja": "訓練・瞑想の放置（最大24時間）",
+  "en": "training",
+  "example": "/训练",
+  "groups": [
+   "all"
+  ],
+  "ja": "訓練",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "訓練",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "职业"
+  ],
+  "category": "游戏",
+  "cmd": "转职",
+  "desc": "转职剑士/魔法师/弓手/牧师，看技能树",
+  "desc_en": "Choose class: swordsman/mage/archer/cleric",
+  "desc_ja": "剣士・魔法使い・弓手・牧師に転職",
+  "en": "job",
+  "example": "/转职",
+  "groups": [
+   "all"
+  ],
+  "ja": "転職",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "轉職",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "晋升试炼"
+  ],
+  "category": "游戏",
+  "cmd": "晋升",
+  "desc": "冒险者等级F→S晋升试炼",
+  "desc_en": "Adventurer rank promotion trial F to S",
+  "desc_ja": "冒険者ランクF→Sの昇格試験",
+  "en": "promotion",
+  "example": "/晋升",
+  "groups": [
+   "all"
+  ],
+  "ja": "昇格",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "晉升",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "锻造"
+  ],
+  "category": "游戏",
+  "cmd": "装备",
+  "desc": "看装备与材料，锻造强化（含神器）；道具背包看 /库存",
+  "desc_en": "Equipment and materials, forge and enhance",
+  "desc_ja": "装備・素材の確認、鍛造と強化",
+  "en": "equipment",
+  "example": "/装备",
+  "groups": [
+   "all"
+  ],
+  "ja": "装備",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "裝備",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "药水",
+   "料理"
+  ],
+  "category": "游戏",
+  "cmd": "制作",
+  "desc": "用菜园食材做药水/料理并使用",
+  "desc_en": "Craft potions and meals from garden ingredients",
+  "desc_ja": "薬・料理を作って使う",
+  "en": "crafting",
+  "example": "/制作",
+  "groups": [
+   "all"
+  ],
+  "ja": "作成",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "製作",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "prestige"
+  ],
+  "category": "游戏",
+  "cmd": "转生",
+  "desc": "B级以上转生，重置等级换永久加成",
+  "desc_en": "Prestige at rank B+ for permanent bonuses",
+  "desc_ja": "Bランク以上で転生、永久ボーナス",
+  "en": "prestige",
+  "example": "/转生",
+  "groups": [
+   "all"
+  ],
+  "ja": "転生",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "轉生",
+  "subcategory": "异世界"
+ },
+ {
+  "aliases": [
+   "魔王讨伐"
+  ],
+  "category": "活动",
+  "cmd": "魔王",
+  "desc": "群内周常魔王讨伐：报名出刀，输出汇总分奖",
+  "desc_en": "Weekly group demon raid with damage-based rewards",
+  "desc_ja": "週間魔王討伐（申込・攻撃・報酬分配）",
+  "en": "demon",
+  "example": "/魔王",
+  "groups": [
+   "all"
+  ],
+  "ja": "魔王討伐",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "魔王",
+  "subcategory": "群活动"
+ },
+ {
+  "aliases": [
+   "宠物使魔"
+  ],
+  "category": "收集",
+  "cmd": "使魔",
+  "desc": "契约/喂食/互动使魔，图鉴收集，带委托加成",
+  "desc_en": "Contract, feed and collect familiars for quest bonuses",
+  "desc_ja": "使い魔の契約・餌やり・図鑑",
+  "en": "familiar",
+  "example": "/使魔",
+  "groups": [
+   "all"
+  ],
+  "ja": "使い魔",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "使魔"
+ },
+ {
+  "aliases": [
+   "公会菜园",
+   "种菜"
+  ],
+  "category": "收集",
+  "cmd": "菜园",
+  "desc": "公会菜园种菜收菜，食材做药水料理喂使魔",
+  "desc_en": "Guild garden: plant and harvest ingredients",
+  "desc_ja": "ギルド菜園で野菜を育てて収穫",
+  "en": "garden",
+  "example": "/菜园",
+  "groups": [
+   "all"
+  ],
+  "ja": "菜園",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "菜園"
+ },
+ {
+  "cmd": "收集",
+  "aliases": [
+   "收集卡",
+   "图鉴"
+  ],
+  "ja": "コレクション",
+  "en": "collect",
+  "category": "收集",
+  "desc": "随机刷新抢抓/roll认领/心愿单/角色图鉴",
+  "desc_ja": "ランダム出現・roll・ウィッシュリスト・図鑑",
+  "desc_en": "Random spawns, roll & claim, wishlist, collection dex",
+  "example": "/收集 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "收集",
+  "example_ja": "/コレクション 状態"
+ },
+ {
+  "cmd": "市场",
+  "aliases": [
+   "拍卖",
+   "拍卖行"
+  ],
+  "ja": "マーケット",
+  "en": "market",
+  "category": "收集",
+  "desc": "玩家市场挂单/竞价拍卖，机器人托管交割防骗",
+  "desc_ja": "プレイヤーマーケット/オークション（エスクロー）",
+  "desc_en": "Player market & auctions with escrow",
+  "example": "/市场 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "市場",
+  "example_ja": "/マーケット リスト"
+ },
+ {
+  "cmd": "决斗",
+  "aliases": [
+   "1v1",
+   "对决"
+  ],
+  "ja": "決闘",
+  "en": "duel1v1",
+  "category": "游戏",
+  "desc": "1v1决斗，双方确认等额押注",
+  "desc_ja": "1v1決闘（同額ベット）",
+  "desc_en": "1v1 duel with equal escrow bets",
+  "example": "/决斗 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "決鬥",
+  "subcategory": "博弈",
+  "example_ja": "/決闘 リスト"
+ },
+ {
+  "cmd": "抢劫",
+  "aliases": [
+   "团伙",
+   "劫案"
+  ],
+  "ja": "強盗",
+  "en": "rob",
+  "category": "经济",
+  "desc": "抢劫/团伙劫案/报警反制/免战开关",
+  "desc_ja": "強盗・集団強盗・通報・免戦",
+  "desc_en": "Robbery, heists, alarm counter, no-rob toggle",
+  "example": "/抢劫 免战 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "搶劫",
+  "example_ja": "/強盗 免戦 状態"
+ },
+ {
+  "cmd": "监狱",
+  "aliases": [
+   "越狱",
+   "劫狱"
+  ],
+  "ja": "刑務所",
+  "en": "jail",
+  "category": "经济",
+  "desc": "监狱状态/越狱/劫狱/保释",
+  "desc_ja": "刑務所・脱獄・救出・保釈",
+  "desc_en": "Jail status, escape, rescue, bail",
+  "example": "/监狱 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "監獄",
+  "example_ja": "/刑務所 状態"
+ },
+ {
+  "cmd": "红包",
+  "aliases": [
+   "发红包",
+   "抢红包"
+  ],
+  "ja": "紅包",
+  "en": "redpacket",
+  "category": "经济",
+  "desc": "发金币红包，拼手气/平均分，抢完汇总",
+  "desc_ja": "コイン紅包（ランダム/均等）",
+  "desc_en": "Coin red packets, lucky or equal split",
+  "example": "/红包 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "紅包",
+  "example_ja": "/紅包 リスト"
+ },
+ {
+  "cmd": "转账",
+  "aliases": [
+   "赠送",
+   "转金币"
+  ],
+  "ja": "送金",
+  "en": "transfer",
+  "category": "经济",
+  "desc": "转账/赠送道具收集卡，二次确认防误转",
+  "desc_ja": "送金・ギフト（確認付き）",
+  "desc_en": "Transfer coins / gift items with confirmation",
+  "example": "/转账 取消",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "轉賬",
+  "example_ja": "/送金 キャンセル"
+ },
+ {
+  "cmd": "商店",
+  "aliases": [
+   "道具商店"
+  ],
+  "ja": "ショップ",
+  "en": "shop",
+  "category": "经济",
+  "desc": "商店道具与装饰称号（不卖管理权）",
+  "desc_ja": "ショップ（装飾称号・アイテム）",
+  "desc_en": "Shop: decorative titles & fun items",
+  "example": "/商店 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "商店",
+  "example_ja": "/ショップ リスト"
+ },
+ {
+  "cmd": "库存",
+  "aliases": [
+   "背包"
+  ],
+  "ja": "インベントリ",
+  "en": "inventory",
+  "category": "经济",
+  "desc": "看道具/称号/收集卡/鱼/券库存",
+  "desc_ja": "所持品一覧",
+  "desc_en": "View inventory",
+  "example": "/库存",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "庫存"
+ },
+ {
+  "cmd": "彩票",
+  "aliases": [
+   "买彩票"
+  ],
+  "ja": "宝くじ",
+  "en": "coinlottery",
+  "category": "经济",
+  "desc": "买号定期开奖，奖池滚动",
+  "desc_ja": "宝くじ（定期抽選・キャリーオーバー）",
+  "desc_en": "Lottery with rolling jackpot",
+  "example": "/彩票 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "彩票",
+  "example_ja": "/宝くじ 状態"
+ },
+ {
+  "cmd": "钓鱼",
+  "aliases": [
+   "抛竿"
+  ],
+  "ja": "釣り",
+  "en": "fishing",
+  "category": "游戏",
+  "desc": "钓鱼图鉴/卖鱼，耗行动力",
+  "desc_ja": "釣り図鑑・魚を売る",
+  "desc_en": "Fishing dex, sell fish for coins",
+  "example": "/钓鱼 图鉴",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "釣魚",
+  "subcategory": "小游戏",
+  "example_ja": "/釣り 図鑑"
+ },
+ {
+  "cmd": "结婚",
+  "aliases": [
+   "群老婆",
+   "求婚"
+  ],
+  "ja": "結婚",
+  "en": "marry",
+  "category": "整活",
+  "desc": "结婚/群老婆，只抽近期发言且玩过的人，对方可拒绝",
+  "desc_ja": "結婚・群老婆（最近発言した人のみ、拒否可）",
+  "desc_en": "Marriage / group waifu from recent active players",
+  "example": "/结婚 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "結婚",
+  "subcategory": "互动关系",
+  "example_ja": "/結婚 状態"
+ },
+ {
+  "cmd": "好感",
+  "aliases": [
+   "好感度"
+  ],
+  "ja": "好感度",
+  "en": "affection",
+  "category": "整活",
+  "desc": "与锐喵的好感度，互动涨好感解锁称号",
+  "desc_ja": "好感度・称号解放",
+  "desc_en": "Affection level & title unlocks",
+  "example": "/好感",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "好感",
+  "subcategory": "互动关系"
+ },
+ {
+  "cmd": "集章",
+  "aliases": [
+   "集章券"
+  ],
+  "ja": "スタンプ",
+  "en": "stamps",
+  "category": "活动",
+  "desc": "跨活动盖章集满换券",
+  "desc_ja": "スタンプラリー・クーポン",
+  "desc_en": "Stamp rally, collect stamps for coupons",
+  "example": "/集章 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "集章",
+  "subcategory": "群活动",
+  "example_ja": "/スタンプ リスト"
+ },
+ {
+  "cmd": "扫雷",
+  "aliases": [
+   "minesweeper"
+  ],
+  "ja": "マインスイーパー",
+  "en": "minesweeper",
+  "category": "游戏",
+  "desc": "一群一局扫雷，翻格标旗限时15分钟",
+  "desc_ja": "みんなでマインスイーパー",
+  "desc_en": "Group minesweeper",
+  "example": "/扫雷 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "掃雷",
+  "subcategory": "小游戏",
+  "example_ja": "/マインスイーパー 開始"
+ },
+ {
+  "cmd": "成语接龙",
+  "aliases": [
+   "接龙"
+  ],
+  "ja": "四字熟語しりとり",
+  "en": "idiom-chain",
+  "category": "游戏",
+  "desc": "成语接龙限时计分，断龙结算",
+  "desc_ja": "四字熟語のしりとり",
+  "desc_en": "Idiom chain game",
+  "example": "/成语接龙 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "成語接龍",
+  "subcategory": "小游戏",
+  "example_ja": "/四字熟語しりとり 開始"
+ },
+ {
+  "cmd": "找茬",
+  "aliases": [
+   "spot"
+  ],
+  "ja": "間違い探し",
+  "en": "spot-diff",
+  "category": "游戏",
+  "desc": "左右两图找5处不同，报坐标抢答",
+  "desc_ja": "間違い探し",
+  "desc_en": "Spot the difference",
+  "example": "/找茬 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "找茬",
+  "subcategory": "小游戏",
+  "example_ja": "/間違い探し 開始"
+ },
+ {
+  "cmd": "真心话大冒险",
+  "aliases": [
+   "真心话",
+   "大冒险"
+  ],
+  "ja": "真実か挑戦か",
+  "en": "truth-or-dare",
+  "category": "游戏",
+  "desc": "清洁题库抽真心话或大冒险",
+  "desc_ja": "真実か挑戦か（健全版）",
+  "desc_en": "Truth or dare (clean)",
+  "example": "/真心话大冒险 真心话",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "真心話大冒險",
+  "subcategory": "派对",
+  "example_ja": "/真実か挑戦か 真実"
+ },
+ {
+  "cmd": "猜剪影",
+  "aliases": [
+   "剪影"
+  ],
+  "ja": "シルエット当て",
+  "en": "silhouette",
+  "category": "游戏",
+  "desc": "看剪影/局部图猜角色，猜错给提示",
+  "desc_ja": "シルエットでキャラ当て",
+  "desc_en": "Guess the character silhouette",
+  "example": "/猜剪影 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "猜剪影",
+  "subcategory": "小游戏",
+  "example_ja": "/シルエット当て 開始"
+ },
+ {
+  "cmd": "20问",
+  "aliases": [
+   "二十问"
+  ],
+  "ja": "20の質問",
+  "en": "20-questions",
+  "category": "游戏",
+  "desc": "锐喵想一物，是非提问20次内猜中",
+  "desc_ja": "20の質問ゲーム",
+  "desc_en": "20 questions",
+  "example": "/20问 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "20問",
+  "subcategory": "小游戏",
+  "example_ja": "/20の質問 開始"
+ },
+ {
+  "cmd": "人生重开",
+  "aliases": [
+   "重开人生"
+  ],
+  "ja": "人生リスタート",
+  "en": "life-restart",
+  "category": "游戏",
+  "desc": "抽天赋分配属性，逐年过完一生",
+  "desc_ja": "人生リスタートシミュレーション",
+  "desc_en": "Life restart simulator",
+  "example": "/人生重开 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "人生重開",
+  "subcategory": "小游戏",
+  "example_ja": "/人生リスタート 開始"
+ },
+ {
+  "cmd": "波长",
+  "aliases": [
+   "wavelength"
+  ],
+  "ja": "波長ゲーム",
+  "en": "wavelength",
+  "category": "游戏",
+  "desc": "给线索猜光谱位置，越接近分越高",
+  "desc_ja": "波長ゲーム",
+  "desc_en": "Wavelength game",
+  "example": "/波长 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "波長",
+  "subcategory": "派对",
+  "example_ja": "/波長ゲーム 開始"
+ },
+ {
+  "cmd": "荒诞法庭",
+  "aliases": [
+   "法庭"
+  ],
+  "ja": "荒唐裁判",
+  "en": "absurd-court",
+  "category": "游戏",
+  "desc": "审理荒诞案件，查证投票宣判",
+  "desc_ja": "荒唐裁判ゲーム",
+  "desc_en": "Absurd court game",
+  "example": "/荒诞法庭 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "荒誕法庭",
+  "subcategory": "派对",
+  "example_ja": "/荒唐裁判 開始"
+ },
+ {
+  "cmd": "微型搜证",
+  "aliases": [
+   "搜证"
+  ],
+  "ja": "ミニ捜査",
+  "en": "mini-detective",
+  "category": "游戏",
+  "desc": "搜地点盘问嫌疑人，指认真凶",
+  "desc_ja": "ミニ捜査ゲーム",
+  "desc_en": "Mini detective game",
+  "example": "/微型搜证 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "微型搜證",
+  "subcategory": "派对",
+  "example_ja": "/ミニ捜査 開始"
+ },
+ {
+  "cmd": "麻将",
+  "aliases": [
+   "麻将算点",
+   "约麻将"
+  ],
+  "ja": "麻雀",
+  "en": "mahjong",
+  "category": "游戏",
+  "desc": "日麻番符算点，也能约桌凑人",
+  "desc_ja": "麻雀の点数計算・卓募集",
+  "desc_en": "Mahjong scoring & table",
+  "example": "/麻将 3番30符",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "麻將",
+  "subcategory": "棋牌长局",
+  "example_ja": "/麻雀 3飜30符"
+ },
+ {
+  "cmd": "谁是卧底",
+  "aliases": [
+   "卧底"
+  ],
+  "ja": "ワードウルフ",
+  "en": "undercover",
+  "category": "游戏",
+  "desc": "私聊发词找卧底（TG/DC）",
+  "desc_ja": "ワードウルフ（TG/DC）",
+  "desc_en": "Undercover word game (TG/DC)",
+  "example": "/谁是卧底 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "誰是臥底",
+  "subcategory": "派对",
+  "example_ja": "/ワードウルフ 開始"
+ },
+ {
+  "cmd": "阿瓦隆",
+  "aliases": [
+   "avalon"
+  ],
+  "ja": "アヴァロン",
+  "en": "avalon",
+  "category": "游戏",
+  "desc": "私聊发身份的阿瓦隆（TG/DC）",
+  "desc_ja": "アヴァロン（TG/DC）",
+  "desc_en": "Avalon (TG/DC)",
+  "example": "/阿瓦隆 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "阿瓦隆",
+  "subcategory": "派对",
+  "example_ja": "/アヴァロン 開始"
+ },
+ {
+  "cmd": "UNO",
+  "aliases": [
+   "uno"
+  ],
+  "ja": "UNO",
+  "en": "uno",
+  "category": "游戏",
+  "desc": "私聊发手牌的UNO（TG/DC）",
+  "desc_ja": "UNO（TG/DC）",
+  "desc_en": "UNO (TG/DC)",
+  "example": "/UNO 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "UNO",
+  "subcategory": "派对",
+  "example_ja": "/UNO 開始"
+ },
+ {
+  "cmd": "petpet",
+  "aliases": [
+   "摸头表情"
+  ],
+  "ja": "petpet",
+  "en": "petpet",
+  "category": "创作",
+  "desc": "头像表情包：摸头/爬/贴贴/看扁等",
+  "desc_ja": "アバターGIF生成",
+  "desc_en": "Avatar petpet GIF",
+  "example": "/petpet 摸头",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "petpet",
+  "example_ja": "/petpet なでなで",
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "草图",
+  "aliases": [
+   "草",
+   "梗图"
+  ],
+  "ja": "草画像",
+  "en": "grass-pic",
+  "category": "创作",
+  "desc": "随机发一张草系梗图",
+  "desc_ja": "草系ミーム画像",
+  "desc_en": "Random grass meme",
+  "example": "/草图",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "草圖",
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "词云",
+  "aliases": [
+   "wordcloud"
+  ],
+  "ja": "ワードクラウド",
+  "en": "wordcloud",
+  "category": "群功能",
+  "desc": "群公开记录生成词云图，可退出统计",
+  "desc_ja": "グループのワードクラウド",
+  "desc_en": "Group word cloud",
+  "example": "/词云",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "詞雲"
+ },
+ {
+  "cmd": "发言榜",
+  "aliases": [
+   "水群榜"
+  ],
+  "ja": "発言ランキング",
+  "en": "speaker-rank",
+  "category": "群功能",
+  "desc": "群发言量排行图",
+  "desc_ja": "発言数ランキング",
+  "desc_en": "Speaker ranking",
+  "example": "/发言榜",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "發言榜"
+ },
+ {
+  "cmd": "拍一拍",
+  "aliases": [
+   "摸头杀",
+   "拍拍"
+  ],
+  "ja": "ぽんぽん",
+  "en": "pat",
+  "category": "整活",
+  "desc": "拍一拍/摸头互动，好感联动计数",
+  "desc_ja": "ぽんぽん・なでなで",
+  "desc_en": "Pat / headpat interaction",
+  "example": "/拍一拍 锐喵",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "拍一拍",
+  "subcategory": "互动关系",
+  "example_ja": "/ぽんぽん 鋭にゃん"
+ },
+ {
+  "aliases": [
+   "订阅中心",
+   "subscribe"
+  ],
+  "category": "订阅",
+  "cmd": "订阅",
+  "desc": "看可订源并开关；管理员 /订阅 <新名> <链接或源名>（不分前后）加源/改备注，/订阅 可加 看能加什么",
+  "desc_en": "List & toggle sources; admin /subscribe <new name> <link or source> to add/rename, /subscribe addable for types",
+  "desc_ja": "購読一覧とオン/オフ。管理者は /購読 <新しい名前> <リンクまたは源名>（順不同）で追加/名前付け、/購読 追加可能 で詳細",
+  "en": "subscribe",
+  "example": "/订阅 列表",
+  "groups": [
+   "all"
+  ],
+  "ja": "購読",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "訂閱",
+  "desc_tw": "看可訂源並開關；管理員 /訂閱 <新名> <連結或源名> 加源/改備註，/訂閱 可加 看能加什麼",
+  "example_ja": "/購読 リスト"
+ },
+ {
+  "aliases": [
+   "steam状态",
+   "Steam播报"
+  ],
+  "category": "订阅",
+  "cmd": "Steam状态",
+  "desc": "绑定SteamID查在线/正在玩（私聊绑定）",
+  "desc_en": "Bind SteamID to check online status",
+  "desc_ja": "SteamID連携でオンライン確認（非公開）",
+  "en": "steamstatus",
+  "example": "/Steam状态 绑定 7656xxxxxxxxxxxxx",
+  "groups": [
+   "all"
+  ],
+  "ja": "Steamステータス",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "Steam狀態",
+  "desc_tw": "綁定SteamID查在線/正在玩（私聊綁定）",
+  "example_ja": "/Steamステータス 連携 7656xxxxxxxxxxxxx"
+ },
+ {
+  "aliases": [
+   "pixiv查询",
+   "P站"
+  ],
+  "category": "订阅",
+  "cmd": "Pixiv",
+  "desc": "Pixiv全年龄查图，不可用时回退本地图库",
+  "desc_en": "Pixiv all-ages search, local gallery fallback",
+  "desc_ja": "Pixiv全年齢検索、不可時はローカル画像庫",
+  "en": "pixiv",
+  "example": "/Pixiv 芙宁娜",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "ja": "Pixiv検索",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "Pixiv",
+  "desc_tw": "Pixiv全齡查圖，不可用時回退本地圖庫",
+  "example_ja": "/Pixiv検索 フリーナ"
+ },
+ {
+  "aliases": [
+   "挂树",
+   "报刀挂树"
+  ],
+  "category": "活动",
+  "cmd": "报刀",
+  "desc": "报刀/挂树/预约防撞：同BOSS同时间不重复约，重复报刀拦截",
+  "desc_en": "Boss hit/tree/reservation board with anti-collision",
+  "desc_ja": "凸報告・待機・予約（重複防止つき）",
+  "en": "baodao",
+  "example": "/报刀 预约 一王 21:30",
+  "groups": [
+   "all"
+  ],
+  "ja": "凸報告",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "報刀",
+  "subcategory": "报名抽奖",
+  "example_ja": "/凸報告 予約 一王 21:30"
+ },
+ {
+  "aliases": [
+   "材料规划",
+   "刷材料"
+  ],
+  "category": "攻略",
+  "cmd": "刷取规划",
+  "desc": "多材料最优刷取规划（本地掉落估算表，共享源优先，标注估算）",
+  "desc_en": "Multi-material farming plan (local drop estimates)",
+  "desc_ja": "複数素材の周回計画（ローカル推定表）",
+  "en": "farmplan",
+  "example": "/刷取规划 天赋书蓝 30 摩拉 200000",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "ja": "素材計画",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "刷取規劃",
+  "example_ja": "/素材計画 天賦本・青 30 モラ 200000"
+ },
+ {
+  "aliases": [
+   "识图算分",
+   "圣遗物识别"
+  ],
+  "category": "攻略",
+  "cmd": "截图识别",
+  "desc": "圣遗物/遗器/战报截图识别算双爆分（本地OCR或文字规则降级，提醒裁UID）",
+  "desc_en": "Artifact screenshot OCR/scoring (crop your UID first)",
+  "desc_ja": "聖遺物スクショ認識とスコア計算（UIDを隠してね）",
+  "en": "shotocr",
+  "example": "/截图识别 暴击率 10.5% 暴击伤害 21%",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "ja": "スクショ認識",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "截圖識別",
+  "example_ja": "/スクショ認識 会心率 10.5% 会心ダメージ 21%"
+ },
+ {
+  "aliases": [
+   "关注列表",
+   "阈值提醒"
+  ],
+  "category": "订阅",
+  "cmd": "关注提醒",
+  "desc": "关注复刻/材料日/价格，变化才提醒",
+  "desc_en": "Watch reruns/materials/prices, notify on change",
+  "desc_ja": "復刻・素材日・価格をフォロー、変化時のみ通知",
+  "en": "watchlist",
+  "example": "/关注提醒 加 芙宁娜复刻",
+  "groups": [
+   "all"
+  ],
+  "ja": "フォロー通知",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "關注提醒",
+  "desc_tw": "關注復刻/材料日/價格，變化才提醒",
+  "example_ja": "/フォロー通知 追加 フリーナ復刻"
+ },
+ {
+  "aliases": [
+   "今日挑战"
+  ],
+  "category": "游戏",
+  "cmd": "随机挑战",
+  "desc": "每日随机挑战（按群类型出题，可换一个）",
+  "desc_en": "Daily random challenge",
+  "desc_ja": "今日のランダムチャレンジ",
+  "en": "challenge",
+  "example": "/随机挑战",
+  "groups": [
+   "all"
+  ],
+  "ja": "ランダムチャレンジ",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "隨機挑戰",
+  "subcategory": "小游戏"
+ },
+ {
+  "aliases": [
+   "好感度计算"
+  ],
+  "category": "攻略",
+  "cmd": "好感计算",
+  "desc": "好感等级/经验估算满级天数",
+  "desc_en": "Affection level EXP / days-to-max estimate",
+  "desc_ja": "好感度レベルと満級までの日数を推定",
+  "en": "affection_calc",
+  "example": "/好感计算 7 12000",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "ja": "好感度計算",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "好感計算"
+ },
+ {
+  "aliases": [
+   "群活动",
+   "活动提醒"
+  ],
+  "category": "活动",
+  "cmd": "活动日历",
+  "desc": "群内自设活动时间与开始前提醒（寒霜各盟自排，不硬编码官方时间）",
+  "desc_en": "Group-set event calendar with reminders (no hardcoded official times)",
+  "desc_ja": "グループ内イベント予定（各自で設定、公式時間は固定しない）",
+  "en": "calendar",
+  "example": "/活动日历 加 熊坑 12-20 21:00",
+  "groups": [
+   "all"
+  ],
+  "ja": "イベントカレンダー",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "活動日曆",
+  "subcategory": "群活动",
+  "example_ja": "/イベントカレンダー 追加 熊罠 12-20 21:00"
+ },
+ {
+  "cmd": "五子棋",
+  "aliases": [
+   "五目",
+   "gomoku"
+  ],
+  "ja": "五目並べ",
+  "en": "gomoku",
+  "tw": "五子棋",
+  "category": "游戏",
+  "desc": "15×15五子棋约局对弈，步时180秒",
+  "desc_ja": "五目並べ対局",
+  "desc_en": "Gomoku duel",
+  "example": "/五子棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/五目並べ 対局"
+ },
+ {
+  "cmd": "黑白棋",
+  "aliases": [
+   "翻转棋",
+   "reversi",
+   "othello"
+  ],
+  "ja": "オセロ",
+  "en": "reversi",
+  "tw": "黑白棋",
+  "category": "游戏",
+  "desc": "8×8黑白棋夹翻对弈，无处可落自动跳过",
+  "desc_ja": "オセロ対局",
+  "desc_en": "Reversi duel",
+  "example": "/黑白棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/オセロ 対局"
+ },
+ {
+  "cmd": "四子棋",
+  "aliases": [
+   "四连棋",
+   "connect4"
+  ],
+  "ja": "四目並べ",
+  "en": "connect4",
+  "tw": "四子棋",
+  "category": "游戏",
+  "desc": "7列四子棋，先连四者胜",
+  "desc_ja": "四目並べ対局",
+  "desc_en": "Connect Four duel",
+  "example": "/四子棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/四目並べ 対局"
+ },
+ {
+  "cmd": "井字棋",
+  "aliases": [
+   "三子棋",
+   "tictactoe"
+  ],
+  "ja": "三目並べ",
+  "en": "tictactoe",
+  "tw": "井字棋",
+  "category": "游戏",
+  "desc": "3×3井字棋快速对弈",
+  "desc_ja": "三目並べ対局",
+  "desc_en": "Tic-tac-toe duel",
+  "example": "/井字棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/三目並べ 対局"
+ },
+ {
+  "cmd": "记忆翻牌",
+  "aliases": [
+   "翻牌",
+   "memory"
+  ],
+  "ja": "神経衰弱",
+  "en": "memory",
+  "tw": "記憶翻牌",
+  "category": "游戏",
+  "desc": "4×4记忆翻牌，单人或双人配对",
+  "desc_ja": "神経衰弱",
+  "desc_en": "Memory matching game",
+  "example": "/记忆翻牌 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/神経衰弱 開始"
+ },
+ {
+  "cmd": "围棋",
+  "aliases": [
+   "go"
+  ],
+  "ja": "囲碁",
+  "en": "go",
+  "tw": "圍棋",
+  "category": "游戏",
+  "desc": "9路简化围棋，提子禁着劫争，简化数目",
+  "desc_ja": "9路盤囲碁（簡易計算）",
+  "desc_en": "9x9 Go, simplified scoring",
+  "example": "/围棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/囲碁 対局"
+ },
+ {
+  "cmd": "国际象棋",
+  "aliases": [
+   "国象",
+   "chess"
+  ],
+  "ja": "チェス",
+  "en": "chess",
+  "tw": "國際象棋",
+  "category": "游戏",
+  "desc": "完整国际象棋：易位吃过路兵升变将死判定",
+  "desc_ja": "チェス対局",
+  "desc_en": "Chess duel with full rules",
+  "example": "/国际象棋 约局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/チェス 対局"
+ },
+ {
+  "cmd": "飞行棋",
+  "aliases": [
+   "ludo"
+  ],
+  "ja": "飛行棋",
+  "en": "ludo",
+  "tw": "飛行棋",
+  "category": "游戏",
+  "desc": "简化飞行棋2-4人，掷6起飞踩子打回",
+  "desc_ja": "飛行棋（簡易版）",
+  "desc_en": "Simplified Ludo 2-4 players",
+  "example": "/飞行棋 开局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/飛行棋 開始"
+ },
+ {
+  "cmd": "狼人杀",
+  "aliases": [
+   "人狼",
+   "werewolf"
+  ],
+  "ja": "人狼",
+  "en": "werewolf",
+  "tw": "狼人殺",
+  "category": "游戏",
+  "desc": "6-12人狼人杀平衡/混沌模式，身份私聊发送，QQ只开大厅",
+  "desc_ja": "人狼ゲーム（役職はDM）",
+  "desc_en": "Werewolf 6-12 players, roles via DM",
+  "example": "/狼人杀 开局 平衡",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "棋牌长局",
+  "example_ja": "/人狼 開始 バランス"
+ },
+ {
+  "cmd": "房产",
+  "aliases": [
+   "买房",
+   "收租",
+   "装修",
+   "资料卡"
+  ],
+  "ja": "不動産",
+  "en": "house",
+  "category": "经济",
+  "desc": "买房收租挂机封顶/家具装修/资料卡图片",
+  "desc_ja": "家を買って家賃放置・家具・プロフィールカード",
+  "desc_en": "Buy a house, collect idle rent, decorate, profile card",
+  "example": "/房产 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "房產",
+  "script": "batch3_econ.py",
+  "sub": "house",
+  "example_ja": "/不動産 リスト"
+ },
+ {
+  "cmd": "等级",
+  "aliases": [
+   "赛季",
+   "周榜",
+   "经验"
+  ],
+  "ja": "レベル",
+  "en": "level",
+  "category": "经济",
+  "desc": "等级XP与周月赛季/周榜/榜首限时称号",
+  "desc_ja": "レベルXPと週間・月間シーズン/ランキング",
+  "desc_en": "Level XP, weekly/monthly seasons and ranks",
+  "example": "/等级",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "等級",
+  "script": "batch3_econ.py",
+  "sub": "level"
+ },
+ {
+  "cmd": "库存手册",
+  "aliases": [
+   "道具手册",
+   "手册"
+  ],
+  "ja": "所持品手帳",
+  "en": "handbook",
+  "category": "经济",
+  "desc": "统一库存查看/道具说明/使用入口",
+  "desc_ja": "所持品の一覧・説明・使用入口",
+  "desc_en": "Unified inventory, item info and use entry",
+  "example": "/库存手册",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "庫存手冊",
+  "script": "batch3_econ.py",
+  "sub": "handbook"
+ },
+ {
+  "cmd": "身份组",
+  "aliases": [
+   "兴趣标签",
+   "标签"
+  ],
+  "ja": "ロール",
+  "en": "tags",
+  "category": "群功能",
+  "desc": "自选兴趣/通知标签，订阅才@，DC真角色组action",
+  "desc_ja": "興味タグ選択、購読者だけ通知、DCロール連携",
+  "desc_en": "Interest tags, notify subscribers only",
+  "example": "/身份组 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "身份組",
+  "script": "batch3_econ.py",
+  "sub": "tags",
+  "example_ja": "/ロール リスト"
+ },
+ {
+  "cmd": "绑定账号",
+  "aliases": [
+   "跨平台绑定",
+   "账号绑定"
+  ],
+  "ja": "アカウント連携",
+  "en": "bind",
+  "category": "群功能",
+  "desc": "一次性绑定码跨QQ/TG/DC共用游戏数据",
+  "desc_ja": "ワンタイムコードでQQ/TG/DCのゲームデータを共有",
+  "desc_en": "One-time code to link QQ/TG/DC game data",
+  "example": "/绑定账号 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "綁定賬號",
+  "script": "batch3_econ.py",
+  "sub": "bind",
+  "example_ja": "/アカウント連携 状態"
+ },
+ {
+  "cmd": "提醒",
+  "aliases": [
+   "闹钟"
+  ],
+  "ja": "リマインダー",
+  "en": "remind",
+  "category": "群功能",
+  "desc": "自然语言提醒：明晚八点提醒我打熊坑",
+  "desc_ja": "自然言語リマインダー（明日の夜8時など）",
+  "desc_en": "Natural-language reminders in Chinese",
+  "example": "/提醒 明晚八点打熊坑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "提醒",
+  "script": "batch3_econ.py",
+  "sub": "remind",
+  "example_ja": "/リマインダー 明日20時に熊罠"
+ },
+ {
+  "cmd": "日程",
+  "aliases": [
+   "群日程"
+  ],
+  "ja": "スケジュール",
+  "en": "schedule",
+  "category": "群功能",
+  "desc": "群日程列表/管理员添加群提醒",
+  "desc_ja": "グループのスケジュール一覧・追加",
+  "desc_en": "Group schedule list and admin additions",
+  "example": "/日程 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "日程",
+  "script": "batch3_econ.py",
+  "sub": "schedule",
+  "example_ja": "/スケジュール リスト"
+ },
+ {
+  "cmd": "AFK",
+  "aliases": [
+   "离开状态",
+   "暂离"
+  ],
+  "ja": "離席",
+  "en": "afk",
+  "category": "群功能",
+  "desc": "AFK状态留言，有人@时自动代答(冷却)",
+  "desc_ja": "離席メッセージ、メンション時に自動返信",
+  "desc_en": "AFK status with auto-reply on mention",
+  "example": "/AFK 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "AFK",
+  "script": "batch3_econ.py",
+  "sub": "afk",
+  "example_ja": "/離席 状態"
+ },
+ {
+  "cmd": "关键词提醒",
+  "aliases": [
+   "关键词"
+  ],
+  "ja": "キーワード通知",
+  "en": "keywords",
+  "category": "群功能",
+  "desc": "关键词命中私聊提醒(TG/DC)",
+  "desc_ja": "キーワードヒット時にDM通知",
+  "desc_en": "DM alert when your keyword is mentioned",
+  "example": "/关键词提醒 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "關鍵詞提醒",
+  "script": "batch3_econ.py",
+  "sub": "keywords",
+  "example_ja": "/キーワード通知 リスト"
+ },
+ {
+  "cmd": "投票",
+  "aliases": [
+   "表决"
+  ],
+  "ja": "投票",
+  "en": "vote",
+  "category": "群功能",
+  "desc": "投票创建/计票，TG原生poll、DC按钮、QQ文本",
+  "desc_ja": "投票作成・集計（TGネイティブ/DCボタン/QQテキスト）",
+  "desc_en": "Polls: TG native, DC buttons, QQ text tally",
+  "example": "/投票 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "投票",
+  "script": "batch3_econ.py",
+  "sub": "vote",
+  "example_ja": "/投票 リスト"
+ },
+ {
+  "cmd": "测验",
+  "aliases": [
+   "小测验"
+  ],
+  "ja": "小テスト",
+  "en": "popquiz",
+  "category": "游戏",
+  "desc": "测验创建/答题/揭晓，TG原生quiz",
+  "desc_ja": "クイズ作成・回答・発表（TGネイティブ対応）",
+  "desc_en": "Quizzes with hidden answers until reveal",
+  "example": "/测验 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "測驗",
+  "script": "batch3_econ.py",
+  "sub": "quiz",
+  "subcategory": "小游戏",
+  "example_ja": "/小テスト リスト"
+ },
+ {
+  "cmd": "动画骰子",
+  "aliases": [
+   "原生骰子"
+  ],
+  "ja": "アニメサイコロ",
+  "en": "dice",
+  "category": "游戏",
+  "desc": "骰子动画GIF/TG原生骰子，支持2d6",
+  "desc_ja": "サイコロGIF/TGネイティブ、2d6対応",
+  "desc_en": "Animated dice GIF / TG native dice, 2d6 supported",
+  "example": "/动画骰子",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "動畫骰子",
+  "script": "batch3_econ.py",
+  "sub": "dice",
+  "subcategory": "小游戏"
+ },
+ {
+  "cmd": "锐喵在干嘛",
+  "aliases": [
+   "心情",
+   "锐喵心情"
+  ],
+  "ja": "何してる",
+  "en": "mood",
+  "category": "整活",
+  "desc": "锐喵生活状态/心情/今日小事(当天稳定)",
+  "desc_ja": "今何してる・気分・今日の小ネタ",
+  "desc_en": "What RuiMiao is doing, mood and daily bit",
+  "example": "/锐喵在干嘛",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "銳喵在幹嘛",
+  "script": "batch3_econ.py",
+  "sub": "mood",
+  "subcategory": "工具"
+ },
+ {
+  "cmd": "地雷",
+  "aliases": [
+   "禁词地雷"
+  ],
+  "ja": "地雷",
+  "en": "mine",
+  "category": "游戏",
+  "desc": "禁词地雷自愿参加限时限量，踩词爆炸",
+  "desc_ja": "禁止ワード地雷（任意参加・時間制限）",
+  "desc_en": "Forbidden-word mine, voluntary and time-limited",
+  "example": "/地雷 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "地雷",
+  "script": "batch3_econ.py",
+  "sub": "mine",
+  "subcategory": "小游戏",
+  "example_ja": "/地雷 リスト"
+ },
+ {
+  "cmd": "暗号胶囊",
+  "aliases": [
+   "胶囊"
+  ],
+  "ja": "暗号カプセル",
+  "en": "capsule",
+  "category": "整活",
+  "desc": "暗号胶囊私聊存取，限时过期",
+  "desc_ja": "暗号カプセルをDMで保存・取得",
+  "desc_en": "Code capsule stored and opened via DM",
+  "example": "/暗号胶囊 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "暗号膠囊",
+  "script": "batch3_econ.py",
+  "sub": "capsule",
+  "subcategory": "互动关系",
+  "example_ja": "/暗号カプセル リスト"
+ },
+ {
+  "cmd": "默契盲答",
+  "aliases": [
+   "盲答"
+  ],
+  "ja": "以心伝心",
+  "en": "blind",
+  "category": "游戏",
+  "desc": "默契盲答私聊答题揭晓看默契",
+  "desc_ja": "ブラインド回答、発表で以心伝心チェック",
+  "desc_en": "Blind answers revealed together for matches",
+  "example": "/默契盲答 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "默契盲答",
+  "script": "batch3_econ.py",
+  "sub": "blind",
+  "subcategory": "小游戏",
+  "example_ja": "/以心伝心 リスト"
+ },
+ {
+  "aliases": [
+   "说猜",
+   "描述猜词"
+  ],
+  "category": "游戏",
+  "cmd": "你说我猜",
+  "desc": "主持人私聊收词群里描述抢答，首答对当下任主持（QQ机器人出题降级）",
+  "desc_en": "Host describes a secret word, group guesses",
+  "desc_ja": "司会がDMで出題、みんなで当てる言葉当て",
+  "en": "say-guess",
+  "example": "/你说我猜 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "言葉当て",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "你說我猜",
+  "subcategory": "派对",
+  "example_ja": "/言葉当て 開始"
+ },
+ {
+  "aliases": [
+   "画猜",
+   "你画我猜呀"
+  ],
+  "category": "游戏",
+  "cmd": "你画我猜",
+  "desc": "画手私聊领词发图群友猜，QQ降级机器人画布逐层放线索",
+  "desc_en": "Drawer gets a secret word, group guesses the drawing",
+  "desc_ja": "描く人がお題をDMで受け取り、絵で当てる",
+  "en": "draw-guess",
+  "example": "/你画我猜 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "お絵描きクイズ",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "你畫我猜",
+  "subcategory": "派对",
+  "example_ja": "/お絵描きクイズ 開始"
+ },
+ {
+  "aliases": [
+   "猜歌名",
+   "听歌识曲"
+  ],
+  "category": "游戏",
+  "cmd": "猜歌",
+  "desc": "猜歌抢答计分：文字描述版 /猜歌 开局；听音版 /猜歌 听音 开局 放旋律猜歌名",
+  "desc_en": "Song guess: text clues /song-guess start, or listen mode plays a melody",
+  "desc_ja": "曲当て：説明文版 /曲当て 開始、聴音版は旋律を流して当てる",
+  "en": "song-guess",
+  "example": "/猜歌 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "曲当て",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "猜歌",
+  "subcategory": "派对",
+  "example_ja": "/曲当て 開始",
+  "desc_tw": "猜歌搶答計分：文字描述版 /猜歌 開局；聽音版 /猜歌 聽音 開局 放旋律猜歌名"
+ },
+ {
+  "aliases": [
+   "Hanabi",
+   "hanabi",
+   "花火"
+  ],
+  "category": "游戏",
+  "cmd": "烟花",
+  "desc": "Hanabi简化版：看不见自己手牌，提示搭档一起放烟花（QQ公开版降级）",
+  "desc_en": "Simplified Hanabi cooperative card game",
+  "desc_ja": "協力カードゲーム「花火」簡易版",
+  "en": "hanabi",
+  "example": "/烟花 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "花火",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "煙花",
+  "subcategory": "派对",
+  "example_ja": "/花火 開始"
+ },
+ {
+  "aliases": [
+   "代号双人",
+   "Codenames"
+  ],
+  "category": "游戏",
+  "cmd": "双人代号",
+  "desc": "双人代号：各拿一份密钥给线索找特工，猜中刺客就输（QQ公开版降级）",
+  "desc_en": "Codenames Duet with private key cards",
+  "desc_ja": "二人用コードネーム、鍵はDMで配布",
+  "en": "codenames-duet",
+  "example": "/双人代号 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "コードネーム・デュエット",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "雙人代號",
+  "subcategory": "派对",
+  "example_ja": "/コードネーム・デュエット 開始"
+ },
+ {
+  "aliases": [
+   "拆炸弹",
+   "爆弹解除"
+  ],
+  "category": "游戏",
+  "cmd": "拆弹",
+  "desc": "一人看炸弹一人读手册，倒计时内解电线/按钮/符号三模块（QQ公开版降级）",
+  "desc_en": "Defuse the bomb with a partner reading the manual",
+  "desc_ja": "爆弾とマニュアルを分担して解除する協力ゲーム",
+  "en": "bomb-defuse",
+  "example": "/拆弹 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "爆弾解除",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "拆彈",
+  "subcategory": "派对",
+  "example_ja": "/爆弾解除 開始"
+ },
+ {
+  "aliases": [
+   "默契",
+   "心有灵犀"
+  ],
+  "category": "游戏",
+  "cmd": "心灵感应",
+  "desc": "两人私聊同时出词撞词得分，QQ降级机器人出题版",
+  "desc_en": "Two players secretly pick a word, match to score",
+  "desc_ja": "二人で同じ言葉を出せるか試すテレパシー",
+  "en": "telepathy",
+  "example": "/心灵感应 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "テレパシー",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "心靈感應",
+  "subcategory": "派对",
+  "example_ja": "/テレパシー 開始"
+ },
+ {
+  "aliases": [
+   "分支小说",
+   "互动小说",
+   "VN"
+  ],
+  "category": "游戏",
+  "cmd": "视觉小说",
+  "desc": "原创短篇分支小说，群投票决定走向，也可个人存档收集结局",
+  "desc_en": "Original branching short stories, group vote or solo save",
+  "desc_ja": "投票で分岐が決まる短編ビジュアルノベル",
+  "en": "visual-novel",
+  "example": "/视觉小说 开局",
+  "groups": [
+   "all"
+  ],
+  "ja": "ビジュアルノベル",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "視覺小說",
+  "subcategory": "派对",
+  "example_ja": "/ビジュアルノベル 開始"
+ },
+ {
+  "aliases": [
+   "raid",
+   "开团",
+   "讨伐"
+  ],
+  "category": "游戏",
+  "cmd": "团本",
+  "desc": "开团报名打Boss，血条排行阶段汇总，周上限大奖，战力联动异世界",
+  "desc_en": "Group raid boss with signup, HP bar and weekly prize cap",
+  "desc_ja": "みんなでボスを討伐するレイド",
+  "en": "raid",
+  "example": "/团本 开团",
+  "groups": [
+   "all"
+  ],
+  "ja": "レイド",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "團本",
+  "subcategory": "异世界",
+  "example_ja": "/レイド 開始"
+ },
+ {
+  "aliases": [
+   "zoo",
+   "献祭"
+  ],
+  "category": "收集",
+  "cmd": "动物园",
+  "desc": "捕捉收藏动物，重复动物/收集卡献祭成精华换金币",
+  "desc_en": "Collect animals, sacrifice duplicates for essence",
+  "desc_ja": "動物を集めて、重複を精華に捧げる動物園",
+  "en": "zoo",
+  "example": "/动物园 图鉴",
+  "groups": [
+   "all"
+  ],
+  "ja": "動物園",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "動物園",
+  "example_ja": "/動物園 図鑑"
+ },
+ {
+  "aliases": [
+   "挂机狩猎",
+   "hunt"
+  ],
+  "category": "收集",
+  "cmd": "狩猎",
+  "desc": "离线挂机狩猎结算封顶24h，可组队合并战报",
+  "desc_en": "Idle hunting capped at 24h, party battle reports",
+  "desc_ja": "放置狩猟、最大24時間、チーム戦報付き",
+  "en": "hunt",
+  "example": "/狩猎 状态",
+  "groups": [
+   "all"
+  ],
+  "ja": "狩猟",
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "狩獵",
+  "example_ja": "/狩猟 状態"
+ },
+ {
+  "cmd": "召唤",
+  "aliases": [
+   "inline召唤",
+   "Inline"
+  ],
+  "ja": "インライン召喚",
+  "en": "summon",
+  "tw": "召喚",
+  "category": "平台独占",
+  "desc": "TG Inline召唤公开数据（表情包/Wiki/材料卡/梗图），QQ明说独占给候选拼图清单",
+  "desc_ja": "Telegramインライン召喚（公開データのみ）。QQでは専用と明言し候補リスト",
+  "desc_en": "Telegram inline summon of public data; explicit fallback elsewhere",
+  "desc_tw": "TG Inline召喚公開數據，QQ明說獨占給候選拼圖清單",
+  "example": "/召唤 芙宁娜",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "qq",
+   "dc"
+  ],
+  "reserved": false,
+  "exclusive": "tg",
+  "script": "batch3_platform.py",
+  "sub": "inline",
+  "example_ja": "/インライン召喚 フリーナ"
+ },
+ {
+  "cmd": "填空梗王",
+  "aliases": [
+   "梗王",
+   "大喜利"
+  ],
+  "ja": "穴埋め大喜利",
+  "en": "meme-king",
+  "tw": "填空梗王",
+  "category": "游戏",
+  "desc": "填空梗王清洁版：私聊手牌、匿名展示、轮值裁判（QQ私聊不了群友明说）",
+  "desc_ja": "穴埋め大喜利（クリーン版）：手札は私聊、匿名表示、審査員は交代制",
+  "desc_en": "Clean fill-in meme game: DM hands, anonymous plays, rotating judge",
+  "desc_tw": "填空梗王清潔版：私聊手牌、匿名展示、輪值裁判",
+  "example": "/填空梗王 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "meme_king",
+  "subcategory": "派对",
+  "example_ja": "/穴埋め大喜利 状態"
+ },
+ {
+  "cmd": "耳语",
+  "aliases": [
+   "Whisper",
+   "悄悄话"
+  ],
+  "ja": "耳打ち",
+  "en": "whisper",
+  "tw": "耳語",
+  "category": "平台独占",
+  "desc": "耳语上锁卡：指定人/首开者点开、限时已读、可拒收拉黑限频（QQ做不了明说，不宣传真保密）",
+  "desc_ja": "耳打ちカード：指定した人/先着だけ開ける、期限・既読、拒否/ブロック可",
+  "desc_en": "Whisper locked card: named/first opener, expiry, read mark, opt-out/block",
+  "desc_tw": "耳語上鎖卡：指定人/首開者點開、限時已讀、可拒收拉黑",
+  "example": "/耳语 说明",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "exclusive": "tg-dc",
+  "script": "batch3_platform.py",
+  "sub": "whisper",
+  "example_ja": "/耳打ち 説明"
+ },
+ {
+  "cmd": "投稿箱",
+  "aliases": [
+   "匿名投稿",
+   "反馈箱"
+  ],
+  "ja": "匿名投稿箱",
+  "en": "anonbox",
+  "tw": "投稿箱",
+  "category": "平台独占",
+  "desc": "匿名投稿反馈箱：私聊投稿→审核队列→群内匿名发布（只承诺群里匿名，QQ私聊受限明说）",
+  "desc_ja": "匿名投稿箱：私聊投稿→審査→群に匿名掲載（群内匿名のみ約束）",
+  "desc_en": "Anonymous submission box: DM submit, review queue, anonymous post",
+  "desc_tw": "匿名投稿反饋箱：私聊投稿→審核→群內匿名發布",
+  "example": "/投稿箱 说明",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "anonbox",
+  "example_ja": "/匿名投稿箱 説明"
+ },
+ {
+  "cmd": "语音房",
+  "aliases": [
+   "临时语音房"
+  ],
+  "ja": "ボイスルーム",
+  "en": "voice-room",
+  "tw": "語音房",
+  "category": "平台独占",
+  "desc": "DC临时语音房：进大厅建房、人走删房（QQ/TG明说DC独占）",
+  "desc_ja": "Discord一時ボイスルーム：ロビー入室で作成、空室で削除",
+  "desc_en": "Discord temporary voice rooms: lobby creates, empty deletes",
+  "desc_tw": "DC臨時語音房：進大廳建房、人走刪房",
+  "example": "/语音房 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "dc",
+   "qq",
+   "tg"
+  ],
+  "reserved": false,
+  "exclusive": "dc",
+  "script": "batch3_platform.py",
+  "sub": "voice_room",
+  "example_ja": "/ボイスルーム 状態"
+ },
+ {
+  "cmd": "贴纸包",
+  "aliases": [
+   "贴纸",
+   "sticker"
+  ],
+  "ja": "スタンプパック",
+  "en": "stickers",
+  "tw": "貼紙包",
+  "category": "平台独占",
+  "desc": "TG贴纸包整包清单+emoji检索+群友投稿审核入包（QQ只能发图包文件明说）",
+  "desc_ja": "Telegramスタンプパック一覧・emoji検索・投稿審査",
+  "desc_en": "Telegram sticker packs: list, emoji search, submission review",
+  "desc_tw": "TG貼紙包清單+emoji檢索+投稿審核入包",
+  "example": "/贴纸包 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "qq",
+   "dc"
+  ],
+  "reserved": false,
+  "exclusive": "tg",
+  "script": "batch3_platform.py",
+  "sub": "sticker_pack",
+  "example_ja": "/スタンプパック リスト"
+ },
+ {
+  "cmd": "变通订阅",
+  "aliases": [
+   "订阅变通源"
+  ],
+  "ja": "代替購読",
+  "en": "extra-subs",
+  "tw": "變通訂閱",
+  "category": "订阅",
+  "desc": "niconico/微博订阅（X未开通），失败标灰",
+  "desc_ja": "ニコニコ/Weibo購読（X未開通）",
+  "desc_en": "niconico/Weibo subs (X not enabled)",
+  "desc_tw": "niconico/微博訂閱（X未開通），失敗標灰",
+  "example": "/变通订阅",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "extra_subs"
+ },
+ {
+  "cmd": "私聊发牌",
+  "aliases": [],
+  "ja": "私聊配布",
+  "en": "dm-deal",
+  "tw": "私聊發牌",
+  "category": "查询",
+  "desc": "私聊群友发牌（正常QQ号预留，开关默认关）",
+  "desc_ja": "私聊群友发牌（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "私聊群友发牌（正常QQ号预留，开关默认关）",
+  "example": "/私聊发牌",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "dm_deal",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "dm_deal "
+ },
+ {
+  "cmd": "反制配队",
+  "sub": "counter",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "配队推荐",
+   "克制配队"
+  ],
+  "ja": "反制編成",
+  "en": "counter",
+  "tw": "反制配隊",
+  "category": "攻略",
+  "desc": "输敌人/关卡名推荐多队避重复，点赞踩调排序；截图识别不到明说降级（人工小库可能过时）",
+  "desc_ja": "敵・ステージ名から反制編成を推薦、投票で順位調整（手作業庫、古い場合あり）",
+  "desc_en": "Counter teams by enemy/stage, vote-ranked (hand-kept, may be stale)",
+  "desc_tw": "輸入敵人/關卡名推薦多隊避重複，點讚踩調排序（人工小庫可能過時）",
+  "example": "/反制配队 无相之雷",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "example_ja": "/反制編成 無相の雷"
+ },
+ {
+  "cmd": "配装反搜",
+  "sub": "gear",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "圣遗物反搜",
+   "遗器反搜"
+  ],
+  "ja": "装備逆検索",
+  "en": "gearsearch",
+  "tw": "配裝反搜",
+  "category": "攻略",
+  "desc": "手输/截图导入圣遗物遗器，按充能/暴击/速度等门槛反搜组合（计算上限防爆炸）",
+  "desc_ja": "聖遺物・遺物を登録し、ステータス条件で組み合わせ逆検索",
+  "desc_en": "Import artifacts/relics and search combos meeting stat thresholds",
+  "desc_tw": "手輸/截圖導入聖遺物遺器，按門檻反搜組合",
+  "example": "/配装反搜 充能>=180 花:充能20,暴击率10 羽:充能20,暴击伤害21 沙:充能20 杯:充能20 冠:充能20",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "example_ja": "/装備逆検索 元素チャージ効率>=180 花:元素チャージ効率20,会心率10 羽:元素チャージ効率20,会心ダメージ21 砂:元素チャージ効率20 杯:元素チャージ効率20 冠:元素チャージ効率20"
+ },
+ {
+  "cmd": "收藏清单",
+  "sub": "collection",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "缺失清单"
+  ],
+  "ja": "未所持リスト",
+  "en": "collection",
+  "tw": "收藏清單",
+  "category": "攻略",
+  "desc": "成就/食谱/卡牌自勾选看缺失与来源（本地小库，不做群排名）",
+  "desc_ja": "実績・レシピ・カードの未所持と入手先（順位付けなし）",
+  "desc_en": "Check off achievements/recipes/cards, see missing + sources (no ranking)",
+  "desc_tw": "成就/食譜/卡牌自勾選看缺失與來源（不做群排名）",
+  "example": "/收藏清单 缺失 食谱",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "example_ja": "/未所持リスト 未所持 レシピ"
+ },
+ {
+  "cmd": "环境增益",
+  "sub": "env",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "增益解读",
+   "本期增益"
+  ],
+  "ja": "環境バフ",
+  "en": "envbuff",
+  "tw": "環境增益",
+  "category": "攻略",
+  "desc": "深渊/混沌/活动规则解读卡，标注更新时间与人工确认状态",
+  "desc_ja": "深境螺旋・混沌・イベントの環境バフ解説カード",
+  "desc_en": "Abyss/MoC/event environment buff explainer card",
+  "desc_tw": "深淵/混沌/活動規則解讀卡，標註更新時間與人工確認",
+  "example": "/环境增益 深渊",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "example_ja": "/環境バフ 深境螺旋"
+ },
+ {
+  "cmd": "集结",
+  "sub": "rally",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "集结倒计时",
+   "战报"
+  ],
+  "ja": "集結",
+  "en": "rally",
+  "tw": "集結",
+  "category": "活动",
+  "desc": "集结倒计时只报关键节点，战报截图/手输汇总伤害与参加者",
+  "desc_ja": "集結カウントダウン（節目のみ）と戦報まとめ",
+  "desc_en": "Rally countdown at key nodes only, battle report summary",
+  "desc_tw": "集結倒計時只報關鍵節點，戰報彙總傷害與參加者",
+  "example": "/集结 创建 熊坑 30",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "报名抽奖",
+  "example_ja": "/集結 作成 熊罠 30"
+ },
+ {
+  "cmd": "寒霜计算",
+  "sub": "wos",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "寒霜计算器",
+   "wos计算"
+  ],
+  "ja": "ホワサバ計算",
+  "en": "woscalc",
+  "tw": "寒霜計算",
+  "category": "寒霜",
+  "desc": "装备/护符/兵种/区龄等估算",
+  "desc_ja": "装備・兵種・鯖齢などの概算",
+  "desc_en": "WOS calculators: gear/charm/troops/state age/transfer (estimates)",
+  "desc_tw": "領主裝備/護符/兵種晉升/區齡世代/轉區估算（標註估算可能過時）",
+  "example": "/寒霜计算 区龄 2026-01-01",
+  "example_ja": "/ホワサバ計算 鯖齢 2026-01-01",
+  "groups": [
+   "wos",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "周常看板",
+  "sub": "weekly",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "周常",
+   "周常清单"
+  ],
+  "ja": "週間ボード",
+  "en": "weeklyboard",
+  "tw": "週常看板",
+  "category": "活动",
+  "desc": "个人周常清单勾选日周重置，群友自报汇总不排名（寒霜时间不硬编码）",
+  "desc_ja": "個人週間リストと自己申告まとめ（順位付けなし）",
+  "desc_en": "Personal weekly checklist + group self-reports (no ranking)",
+  "desc_tw": "個人週常清單勾選日週重置，群友自報彙總不排名",
+  "example": "/周常看板 我的",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/週間ボード 自分"
+ },
+ {
+  "cmd": "小众",
+  "sub": "niche",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "小众查询",
+   "选装查询"
+  ],
+  "ja": "ニッチ查詢",
+  "en": "niche",
+  "tw": "小眾",
+  "category": "查询",
+  "desc": "按群选装（默认关、不进菜单）：MC状态/皮肤/百科、方舟公招、游戏王、http.cat、C++、塔科夫；/小众 开关 <项> 开|关",
+  "desc_ja": "グループ別オプション（既定オフ）：MC・方舟・遊戯王・http.cat・C++・タルコフ",
+  "desc_en": "Per-group opt-in (off by default): MC/Arknights/YGO/http.cat/C++/Tarkov",
+  "desc_tw": "按群選裝（預設關）：MC/方舟/遊戲王/http.cat/C++/塔科夫",
+  "example": "/小众 列表",
+  "groups": [
+   "opt-in"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "example_ja": "/ニッチ查詢 リスト"
+ },
+ {
+  "cmd": "提案审批",
+  "sub": "proposal",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "提案申请",
+   "审批队列"
+  ],
+  "ja": "提案承認",
+  "en": "proposal",
+  "tw": "提案審批",
+  "category": "活动",
+  "desc": "提案申请进队列，管理员批准/驳回",
+  "desc_ja": "提案をキューに入れ、管理者が承認・却下",
+  "desc_en": "Proposal queue with admin approve/reject",
+  "desc_tw": "提案申請進佇列，管理員批准/駁回",
+  "example": "/提案审批 申请 周六一起开黑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "报名抽奖",
+  "example_ja": "/提案承認 申請 土曜日に一緒に遊ぼう"
+ },
+ {
+  "cmd": "每日一问",
+  "sub": "ama",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "匿名提问",
+   "AMA"
+  ],
+  "ja": "今日の質問",
+  "en": "ama",
+  "tw": "每日一問",
+  "category": "活动",
+  "desc": "每日一问+匿名AMA投递（QQ明说后台可见，不是真匿名）",
+  "desc_ja": "今日の質問と匿名AMA（QQでは管理者が送信者を確認可能と明記）",
+  "desc_en": "Daily question + anonymous AMA (admin-visible on QQ, stated upfront)",
+  "desc_tw": "每日一問+匿名AMA投遞（QQ明說後台可見）",
+  "example": "/每日一问 提问 你最喜欢的角色是谁",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/今日の質問 質問 一番好きなキャラは誰？"
+ },
+ {
+  "cmd": "秘密搭子",
+  "sub": "buddy",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "秘密伙伴",
+   "随机配对"
+  ],
+  "ja": "秘密の相方",
+  "en": "buddy",
+  "tw": "秘密搭子",
+  "category": "活动",
+  "desc": "自愿池随机配对，愿望单+排除互配，开奖只私聊通知",
+  "desc_ja": "希望リストと除外設定付きランダムペア、結果はDMのみ",
+  "desc_en": "Volunteer pool random pairing with wishlists/exclusions, DM-only draw",
+  "desc_tw": "自願池隨機配對，願望單+排除互配，開獎只私聊通知",
+  "example": "/秘密搭子 加入 想要一张表情包",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "报名抽奖",
+  "example_ja": "/秘密の相方 参加 スタンプがほしい"
+ },
+ {
+  "cmd": "舞台",
+  "sub": "stage",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "举手提问",
+   "提问队列"
+  ],
+  "ja": "ステージ",
+  "en": "stage",
+  "tw": "舞台",
+  "category": "活动",
+  "desc": "文字版舞台举手提问队列（DC语音举手需客户端操作）",
+  "desc_ja": "文字版の挙手質問キュー（DC音声はクライアント操作が必要）",
+  "desc_en": "Text stage hand-raise question queue (DC voice needs the client)",
+  "desc_tw": "文字版舞台舉手提問佇列（DC語音需客戶端操作）",
+  "example": "/舞台 开场 配队答疑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "报名抽奖",
+  "example_ja": "/ステージ 開演 編成相談"
+ },
+ {
+  "cmd": "AA分账",
+  "sub": "aa",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "AA",
+   "分账"
+  ],
+  "ja": "AA割り勘",
+  "en": "aasplit",
+  "tw": "AA分賬",
+  "category": "活动",
+  "desc": "AA分账卡：最少转账结算，只计算不碰支付",
+  "desc_ja": "AA割り勘カード：最小送金で精算、計算のみ",
+  "desc_en": "AA split card with minimum transfers, calculation only",
+  "desc_tw": "AA分賬卡：最少轉賬結算，只計算不碰支付",
+  "example": "/AA分账 张三付300 李四付60 参与 张三 李四 王五",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/AA割り勘 田中支払い300 佐藤支払い60 参加 田中 佐藤 鈴木"
+ },
+ {
+  "cmd": "习惯打卡",
+  "sub": "checkin",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "早晚安",
+   "睡眠记录"
+  ],
+  "ja": "習慣チェック",
+  "en": "checkin",
+  "tw": "習慣打卡",
+  "category": "活动",
+  "desc": "自定习惯连续天数+早晚安睡眠记录，合并播报不整点报时",
+  "desc_ja": "習慣の連続日数と睡眠記録、まとめ通知のみ",
+  "desc_en": "Habit streaks + morning/night sleep log, merged reports only",
+  "desc_tw": "自定習慣連續天數+早晚安睡眠記錄，合併播報不整點報時",
+  "example": "/习惯打卡 早安",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/習慣チェック おはよう"
+ },
+ {
+  "cmd": "欢迎",
+  "sub": "welcome",
+  "script": "batch4_revive.py",
+  "aliases": [
+   "入群欢迎",
+   "迎新"
+  ],
+  "ja": "歓迎",
+  "en": "welcome",
+  "tw": "歡迎",
+  "category": "活动",
+  "desc": "入群欢迎（默认关、按群开）：/欢迎 开|关，/欢迎 模板 文案 自定义（{who}占位），60秒合并一条",
+  "desc_ja": "入室歓迎（デフォルトオフ、グループごとにオン。/歓迎 テンプレート 文案 でカスタム、{who}置換、60秒まとめ）",
+  "desc_en": "Join welcome (off by default, enable per group; /welcome template <text> with {who}, merged within 60s)",
+  "desc_tw": "入群歡迎（預設關、按群開）：/歡迎 開|關，/歡迎 模板 文案 自訂（{who}佔位），60秒合併一條",
+  "example": "/欢迎 预览",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/歓迎 プレビュー"
+ },
+ {
+  "cmd": "群周报",
+  "sub": "weekly",
+  "script": "batch4_revive.py",
+  "aliases": [
+   "周报"
+  ],
+  "ja": "週間まとめ",
+  "en": "weeklyreport",
+  "tw": "群週報",
+  "category": "活动",
+  "desc": "一周一条公开话题/金句/活跃汇总，默认关按群开，不编造金句",
+  "desc_ja": "週1回の公開話題まとめ（既定オフ）",
+  "desc_en": "Weekly group digest, off by default",
+  "desc_tw": "一週一條公開話題/金句/活躍彙總，預設關按群開",
+  "example": "/群周报 预览",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/週間まとめ プレビュー"
+ },
+ {
+  "cmd": "确认回执",
+  "sub": "rsvp",
+  "script": "batch4_revive.py",
+  "aliases": [
+   "回执",
+   "确认参加"
+  ],
+  "ja": "出欠確認",
+  "en": "rsvp",
+  "tw": "確認回執",
+  "category": "活动",
+  "desc": "只提醒已报名的人确认到场，最多两次，请假自动递补候补",
+  "desc_ja": "申込者だけに出欠確認（最大2回）",
+  "desc_en": "RSVP reminders for signed-up members only, max twice",
+  "desc_tw": "只提醒已報名的人確認到場，最多兩次",
+  "example": "/确认回执 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "报名抽奖",
+  "example_ja": "/出欠確認 状態"
+ },
+ {
+  "cmd": "稀有目标",
+  "sub": "rare",
+  "script": "batch4_revive.py",
+  "aliases": [
+   "接力",
+   "稀有"
+  ],
+  "ja": "レア目標",
+  "en": "raretarget",
+  "tw": "稀有目標",
+  "category": "活动",
+  "desc": "稀有目标接力：订阅制上报/接手，过期失效，夜间静默",
+  "desc_ja": "レア目標リレー（購読制、期限切れ無効）",
+  "desc_en": "Rare target relay for subscribers, expires automatically",
+  "desc_tw": "稀有目標接力：訂閱制上報/接手，過期失效",
+  "example": "/稀有目标 订阅",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "群活动",
+  "example_ja": "/レア目標 購読"
+ },
+ {
+  "cmd": "B站解析",
+  "aliases": [
+   "bili解析",
+   "BV解析"
+  ],
+  "ja": "Bilibili解析",
+  "en": "bili",
+  "tw": "B站解析",
+  "category": "查询",
+  "desc": "解析B站视频链接（标题/UP主/播放量）；自动解析默认关，/B站解析 开 按群开启",
+  "desc_ja": "Bilibili動画リンクを解析",
+  "desc_en": "Parse a Bilibili video link",
+  "example": "/B站解析 BV1xx411c7mD",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "抽签",
+  "aliases": [
+   "求签",
+   "签筒"
+  ],
+  "ja": "おみくじ",
+  "en": "fortune-stick",
+  "tw": "抽籤",
+  "category": "整活",
+  "desc": "抽一支签看今日签文",
+  "desc_ja": "おみくじを引く",
+  "desc_en": "Draw a fortune stick",
+  "example": "/抽签",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "运势占卜"
+ },
+ {
+  "cmd": "搜图",
+  "aliases": [
+   "以图搜图",
+   "sauce"
+  ],
+  "ja": "画像検索",
+  "en": "sauce",
+  "tw": "搜圖",
+  "category": "查询",
+  "desc": "带图发 /搜图 以图搜图（trace.moe）",
+  "desc_ja": "画像検索（trace.moe）",
+  "desc_en": "Reverse image search",
+  "example": "/搜图",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "搜番",
+  "aliases": [
+   "以图搜番"
+  ],
+  "ja": "アニメ検索",
+  "en": "anime-search",
+  "tw": "搜番",
+  "category": "查询",
+  "desc": "带截图发 /搜番 找番剧出处",
+  "desc_ja": "アニメの出典を検索",
+  "desc_en": "Find anime by screenshot",
+  "example": "/搜番",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "赎身",
+  "aliases": [],
+  "ja": "解除",
+  "en": "ransom",
+  "tw": "贖身",
+  "category": "群功能",
+  "desc": "被敲晕禁言后花100金币提前解除（没被禁言不用赎）",
+  "desc_ja": "ミュートを100コインで解除",
+  "desc_en": "Pay 100 coins to lift a mute",
+  "example": "/赎身",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "送闷砖",
+  "aliases": [
+   "送砖",
+   "送萌砖"
+  ],
+  "ja": "レンガ送り",
+  "en": "givebrick",
+  "tw": "送悶磚",
+  "desc": "送闷砖给群友",
+  "desc_ja": "レンガをプレゼント",
+  "desc_en": "Give a brick",
+  "example": "/送闷砖 @群友",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖",
+  "example_ja": "/レンガ送り @メンバー"
+ },
+ {
+  "cmd": "偷闷砖",
+  "aliases": [
+   "偷砖",
+   "偷萌砖"
+  ],
+  "ja": "レンガ盗み",
+  "en": "stealbrick",
+  "tw": "偷悶磚",
+  "desc": "偷群友的闷砖（失败有反噬）",
+  "desc_ja": "レンガを盗む（失敗で反撃）",
+  "desc_en": "Steal a brick",
+  "example": "/偷闷砖 @群友",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖",
+  "example_ja": "/レンガ盗み @メンバー"
+ },
+ {
+  "cmd": "抢闷砖",
+  "aliases": [
+   "抢砖",
+   "抢萌砖"
+  ],
+  "ja": "レンガ奪い",
+  "en": "robbrick",
+  "tw": "搶悶磚",
+  "desc": "抢群友的闷砖（失败有反噬）",
+  "desc_ja": "レンガを奪う（失敗で反撃）",
+  "desc_en": "Rob a brick",
+  "example": "/抢闷砖 @群友",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖",
+  "example_ja": "/レンガ奪い @メンバー"
+ },
+ {
+  "cmd": "合成闷砖",
+  "aliases": [
+   "合成砖",
+   "合成萌砖"
+  ],
+  "ja": "レンガ合成",
+  "en": "mergebrick",
+  "tw": "合成悶磚",
+  "desc": "两块同档闷砖合成升一档（70%成功）",
+  "desc_ja": "同ランク2個で合成",
+  "desc_en": "Merge two bricks",
+  "example": "/合成闷砖",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "埋闷砖",
+  "aliases": [
+   "埋砖",
+   "埋萌砖"
+  ],
+  "ja": "レンガ埋め",
+  "en": "burybrick",
+  "tw": "埋悶磚",
+  "desc": "埋一块闷砖，发言群友可能踩中",
+  "desc_ja": "レンガを埋める",
+  "desc_en": "Bury a brick",
+  "example": "/埋闷砖",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "我的闷砖",
+  "aliases": [
+   "我的砖",
+   "我的萌砖",
+   "砖库存"
+  ],
+  "ja": "マイレンガ",
+  "en": "mybricks",
+  "tw": "我的悶磚",
+  "desc": "看看自己的闷砖",
+  "desc_ja": "自分のレンガを見る",
+  "desc_en": "See your bricks",
+  "example": "/我的闷砖",
+  "category": "整活",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "闷砖"
+ },
+ {
+  "cmd": "B站订阅",
+  "aliases": [
+   "b站订阅",
+   "Bilibili订阅"
+  ],
+  "ja": "bilibili購読",
+  "en": "bili-sub",
+  "tw": "B站訂閱",
+  "category": "订阅",
+  "desc": "B站直播/番剧/动态订阅，管理员贴链接加源",
+  "desc_ja": "bilibili配信/アニメ/動態、管理者はリンクで追加",
+  "desc_en": "Bilibili live/bangumi/dynamic subs, admin adds by link",
+  "desc_tw": "B站直播/番劇/動態訂閱，管理員貼連結加源",
+  "example": "/B站订阅",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "GitHub订阅",
+  "aliases": [
+   "github订阅",
+   "GH订阅"
+  ],
+  "ja": "GitHub購読",
+  "en": "github-sub",
+  "tw": "GitHub訂閱",
+  "category": "订阅",
+  "desc": "GitHub新release提醒，管理员贴仓库链接加源",
+  "desc_ja": "GitHubリリース通知、管理者はリポジトリリンクで追加",
+  "desc_en": "GitHub release alerts, admin adds by repo link",
+  "desc_tw": "GitHub新release提醒，管理員貼倉庫連結加源",
+  "example": "/GitHub订阅",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "寒霜美图",
+  "aliases": [
+   "无尽美图",
+   "寒霜图片",
+   "无尽图片"
+  ],
+  "ja": "ホワサバ画像",
+  "en": "wosimage",
+  "category": "寒霜",
+  "desc": "随机英雄图，「茉莉图片」也行",
+  "desc_ja": "英雄画像ランダム。「ジャスミン画像」でもOK",
+  "desc_en": "Random Whiteout Survival hero image; try 'Molly image' style via /image Molly",
+  "example": "/寒霜美图",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "寒霜美圖"
+ },
+ {
+  "cmd": "玩家查询",
+  "aliases": [
+   "查玩家"
+  ],
+  "ja": "プレイヤー検索",
+  "en": "player",
+  "tw": "玩家查詢",
+  "category": "寒霜",
+  "desc": "按ID查战力/坐标/护盾/联盟",
+  "desc_ja": "IDで戦力・座標・シールド・同盟検索",
+  "desc_en": "Look up WOS player power/furnace/coords/shield/alliance by ID",
+  "example": "/玩家查询 12345678",
+  "example_ja": "/プレイヤー検索 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "玩家英雄",
+  "aliases": [],
+  "ja": "プレイヤーヒーロー",
+  "en": "playerheroes",
+  "tw": "玩家英雄",
+  "category": "寒霜",
+  "desc": "查寒霜玩家竞技场防守英雄",
+  "desc_ja": "競技場防衛ヒーロー検索",
+  "desc_en": "查寒霜玩家竞技场防守英雄",
+  "example": "/玩家英雄 12345678",
+  "example_ja": "/プレイヤーヒーロー 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "玩家装备",
+  "aliases": [],
+  "ja": "プレイヤー装備",
+  "en": "playergear",
+  "tw": "玩家裝備",
+  "category": "寒霜",
+  "desc": "查寒霜玩家领主装备",
+  "desc_ja": "領主装備検索",
+  "desc_en": "查寒霜玩家领主装备",
+  "example": "/玩家装备 12345678",
+  "example_ja": "/プレイヤー装備 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "玩家兵种",
+  "aliases": [],
+  "ja": "プレイヤー兵種",
+  "en": "playertroops",
+  "tw": "玩家兵種",
+  "category": "寒霜",
+  "desc": "查寒霜玩家兵种等级",
+  "desc_ja": "兵種検索",
+  "desc_en": "查寒霜玩家兵种等级",
+  "example": "/玩家兵种 12345678",
+  "example_ja": "/プレイヤー兵種 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "玩家排名",
+  "aliases": [],
+  "ja": "プレイヤーランク",
+  "en": "playerranks",
+  "tw": "玩家排名",
+  "category": "寒霜",
+  "desc": "查寒霜玩家区内排名",
+  "desc_ja": "鯖内ランク検索",
+  "desc_en": "查寒霜玩家区内排名",
+  "example": "/玩家排名 12345678",
+  "example_ja": "/プレイヤーランク 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "战力构成",
+  "aliases": [],
+  "ja": "戦力構成",
+  "en": "powerstats",
+  "tw": "戰力構成",
+  "category": "寒霜",
+  "desc": "查寒霜玩家战力构成",
+  "desc_ja": "戦力構成検索",
+  "desc_en": "查寒霜玩家战力构成",
+  "example": "/战力构成 12345678",
+  "example_ja": "/戦力構成 12345678",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "联盟查询",
+  "aliases": [],
+  "ja": "同盟検索",
+  "en": "alliance",
+  "tw": "聯盟查詢",
+  "category": "寒霜",
+  "desc": "按区号+简称查寒霜联盟",
+  "desc_ja": "同盟検索",
+  "desc_en": "按区号+简称查寒霜联盟",
+  "example": "/联盟查询 示例服务器 示例服务器",
+  "example_ja": "/同盟検索 示例服务器 示例服务器",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "联盟成员",
+  "aliases": [],
+  "ja": "同盟メンバー",
+  "en": "alliancemembers",
+  "tw": "聯盟成員",
+  "category": "寒霜",
+  "desc": "查寒霜联盟成员名单",
+  "desc_ja": "同盟メンバー一覧",
+  "desc_en": "查寒霜联盟成员名单",
+  "example": "/联盟成员 示例服务器 示例服务器",
+  "example_ja": "/同盟メンバー 示例服务器 示例服务器",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "区排行榜",
+  "aliases": [
+   "州排行榜",
+   "州ランキング"
+  ],
+  "ja": "鯖ランキング",
+  "en": "stateranks",
+  "tw": "區排行榜",
+  "category": "寒霜",
+  "desc": "查寒霜区战力排行榜",
+  "desc_ja": "鯖戦力ランキング",
+  "desc_en": "查寒霜区战力排行榜",
+  "example": "/区排行榜 示例服务器",
+  "example_ja": "/鯖ランキング 示例服务器",
+  "groups": [
+   "wos",
+   "mixed",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "群管",
+  "sub": "overview",
+  "aliases": [
+   "群管理"
+  ],
+  "ja": "モデレーション",
+  "en": "mod",
+  "tw": "群管",
+  "desc": "群管总开关与状态（默认关，按群开启）",
+  "desc_ja": "モデレーション全体のオン/オフと状態（既定オフ）",
+  "desc_en": "Moderation master switch & status (off by default)",
+  "desc_tw": "群管總開關與狀態（預設關，按群開啟）",
+  "example": "/群管 状态",
+  "example_ja": "/モデレーション 状態"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "禁言",
+  "sub": "mute",
+  "aliases": [],
+  "ja": "ミュート",
+  "en": "mute",
+  "tw": "禁言",
+  "desc": "禁言群友（默认关，群管开了才能用，限管理员）",
+  "desc_ja": "メンバーをミュート（既定オフ、管理者のみ）",
+  "desc_en": "Mute a member (off by default, admins only)",
+  "desc_tw": "禁言群友（預設關，群管開了才能用，限管理員）",
+  "example": "/禁言 @群友 10分钟",
+  "example_ja": "/ミュート @メンバー 10分"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "解禁",
+  "sub": "unmute",
+  "aliases": [
+   "解除禁言"
+  ],
+  "ja": "ミュート解除",
+  "en": "unmute",
+  "tw": "解禁",
+  "desc": "解除禁言（默认关，限管理员）",
+  "desc_ja": "ミュート解除（既定オフ、管理者のみ）",
+  "desc_en": "Unmute a member (off by default, admins only)",
+  "desc_tw": "解除禁言（預設關，限管理員）",
+  "example": "/解禁 @群友",
+  "example_ja": "/ミュート解除 @メンバー"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "敏感词",
+  "sub": "sensitive",
+  "aliases": [
+   "敏感词撤回"
+  ],
+  "ja": "ngワード",
+  "en": "bannedwords",
+  "tw": "敏感詞",
+  "desc": "敏感词分级撤回/禁言/踢人：加 词 [撤回|禁言|踢人]/删/列表/开/关（默认关，限管理员）",
+  "desc_ja": "NGワード段階処置（削除/ミュート/キック）：追加/削除/リスト/オン/オフ（既定オフ）",
+  "desc_en": "Tiered banned words (recall/mute/kick): add/remove/list/on/off (off by default)",
+  "desc_tw": "敏感詞分級撤回/禁言/踢人：加 詞 [撤回|禁言|踢人]/刪/列表/開/關（預設關，限管理員）",
+  "example": "/敏感词 加 广告 禁言",
+  "example_ja": "/ngワード 追加 広告 ミュート"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "刷屏监控",
+  "sub": "spam",
+  "aliases": [
+   "刷屏"
+  ],
+  "ja": "連投監視",
+  "en": "spamguard",
+  "tw": "刷屏監控",
+  "desc": "刷屏监控：同人短时多条提醒/撤回，阈值可调（默认关）",
+  "desc_ja": "連投監視：短時間の連投を注意/削除、閾値調整可（既定オフ）",
+  "desc_en": "Spam guard: warn/recall rapid messages, tunable (off by default)",
+  "desc_tw": "刷屏監控：同人短時多條提醒/撤回，閾值可調（預設關）",
+  "example": "/刷屏监控 状态",
+  "example_ja": "/連投監視 状態"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "入群审核",
+  "sub": "join",
+  "aliases": [
+   "入群审核提示"
+  ],
+  "ja": "入室審査",
+  "en": "joinscreen",
+  "tw": "入群審核",
+  "desc": "入群审核提示：新人入群提示管理员通过/拒绝（默认关，不自动踢人）",
+  "desc_ja": "入室審査：新メンバーを管理者に通知（既定オフ、自動キックなし）",
+  "desc_en": "Join screening prompt for admins (off by default, no auto-kick)",
+  "desc_tw": "入群審核提示：新人入群提示管理員通過/拒絕（預設關，不自動踢人）",
+  "example": "/入群审核 状态",
+  "example_ja": "/入室審査 状態"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "全员禁言",
+  "sub": "muteall",
+  "aliases": [],
+  "ja": "全体ミュート",
+  "en": "muteall",
+  "tw": "全員禁言",
+  "desc": "全员禁言开关（默认关；TG可真做，QQ/DC无接口明说）",
+  "desc_ja": "全体ミュート（既定オフ、TGのみ実行可）",
+  "desc_en": "Mute-all switch (off by default; TG only)",
+  "desc_tw": "全員禁言開關（預設關；TG可真做，QQ/DC無介面明說）",
+  "example": "/全员禁言 状态",
+  "example_ja": "/全体ミュート 状態"
+ },
+ {
+  "category": "群管",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "group_admin.py",
+  "cmd": "踢人",
+  "sub": "kick",
+  "aliases": [
+   "踢出"
+  ],
+  "ja": "キック",
+  "en": "kick",
+  "tw": "踢人",
+  "desc": "踢人：单独开关默认关，总开关+踢人开关双开才能踢（限管理员；QQ无接口）",
+  "desc_ja": "キック：専用スイッチ既定オフ、全体＋専用両方オンで実行（管理者のみ）",
+  "desc_en": "Kick a member (separate switch, off by default; admins only)",
+  "desc_tw": "踢人：單獨開關預設關，總開關+踢人開關雙開才能踢（限管理員；QQ無介面）",
+  "example": "/踢人 开",
+  "example_ja": "/キック オン"
+ },
+ {
+  "cmd": "计数接龙",
+  "aliases": [
+   "数数接龙"
+  ],
+  "ja": "数つなぎ",
+  "en": "counting",
+  "tw": "計數接龍",
+  "category": "游戏",
+  "subcategory": "派对",
+  "desc": "全群轮流数数接龙，数错清零（默认关，管理员开）",
+  "desc_ja": "順番に数字をつなぐ、間違えるとリセット（既定オフ）",
+  "desc_en": "Group counting chain, mistake resets (off by default)",
+  "desc_tw": "全群輪流數數接龍，數錯清零（預設關，管理員開）",
+  "example": "/计数接龙 状态",
+  "example_ja": "/数つなぎ 状態",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "表情宾果",
+  "aliases": [
+   "宾果"
+  ],
+  "ja": "絵文字ビンゴ",
+  "en": "bingo",
+  "tw": "表情賓果",
+  "category": "游戏",
+  "subcategory": "派对",
+  "desc": "发表情点亮5×5宾果板，先连线胜（默认关，管理员开）",
+  "desc_ja": "絵文字で5×5ビンゴ、先にライン完成で勝ち（既定オフ）",
+  "desc_en": "Emoji bingo 5x5, first line wins (off by default)",
+  "desc_tw": "發表情點亮5×5賓果板，先連線勝（預設關，管理員開）",
+  "example": "/表情宾果 状态",
+  "example_ja": "/絵文字ビンゴ 状態",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "联谊房",
+  "aliases": [
+   "跨群联谊",
+   "联谊"
+  ],
+  "ja": "交流ルーム",
+  "en": "relayroom",
+  "tw": "聯誼房",
+  "category": "群功能",
+  "desc": "跨群联谊中继活动消息，标来源到期自动断（默认关，管理员开）",
+  "desc_ja": "グループ間中継、送信元表示・期限で自動切断（既定オフ）",
+  "desc_en": "Cross-group relay room, auto-expires (off by default)",
+  "desc_tw": "跨群聯誼中繼活動消息，標來源到期自動斷（預設關，管理員開）",
+  "example": "/联谊房 状态",
+  "example_ja": "/交流ルーム 状態",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "MiniApp",
+  "aliases": [
+   "miniapp",
+   "小程序"
+  ],
+  "ja": "ミニアプリ",
+  "en": "miniapp",
+  "tw": "MiniApp",
+  "category": "平台独占",
+  "desc": "TG Mini App入口，真WebApp未配降级文字版（默认关，管理员开）",
+  "desc_ja": "TG Mini App入口、本物未設定でテキスト降格（既定オフ）",
+  "desc_en": "TG Mini App entry, text fallback (off by default)",
+  "desc_tw": "TG Mini App入口，真WebApp未配降級文字版（預設關，管理員開）",
+  "example": "/MiniApp 状态",
+  "example_ja": "/ミニアプリ 状態",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "高分榜",
+  "aliases": [
+   "游戏卡高分榜",
+   "分数榜"
+  ],
+  "ja": "ハイスコア",
+  "en": "highscore",
+  "tw": "高分榜",
+  "category": "游戏",
+  "subcategory": "小游戏",
+  "desc": "游戏卡高分榜，手动记录自己的分（默认关，管理员开）",
+  "desc_ja": "ハイスコアランキング、手動記録（既定オフ）",
+  "desc_en": "High-score board, manual records (off by default)",
+  "desc_tw": "遊戲卡高分榜，手動記錄自己的分（預設關，管理員開）",
+  "example": "/高分榜 状态",
+  "example_ja": "/ハイスコア 状態",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "雇佣战队",
+  "aliases": [
+   "雇佣",
+   "战队雇佣"
+  ],
+  "ja": "傭兵チーム",
+  "en": "mercenary",
+  "tw": "僱傭戰隊",
+  "category": "经济",
+  "desc": "自愿上架雇佣伙伴，本人可下架收益分成（默认关，管理员开）",
+  "desc_ja": "任意出品の傭兵、本人取下げ可・報酬分配（既定オフ）",
+  "desc_en": "Volunteer mercenary listings, revenue share (off by default)",
+  "desc_tw": "自願上架僱傭夥伴，本人可下架收益分成（預設關，管理員開）",
+  "example": "/雇佣战队 列表",
+  "example_ja": "/傭兵チーム リスト",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch5_atmosphere.py"
+ },
+ {
+  "cmd": "巡检",
+  "aliases": [
+   "巡查"
+  ],
+  "ja": "巡回",
+  "en": "watch",
+  "tw": "巡檢",
+  "category": "巡检",
+  "desc": "看巡检状态（兑换码等；无参看子菜单，带项名查状态）",
+  "desc_ja": "巡回状態を確認（ギフトコード等；引数なしでサブメニュー）",
+  "desc_en": "Watch status (redeem codes etc.; no args = submenu)",
+  "desc_tw": "看巡檢狀態（兌換碼等；無參看子選單，帶項名查狀態）",
+  "example": "/巡检",
+  "example_ja": "/巡回",
+  "example_en": "/watch",
+  "example_tw": "/巡檢",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "米游社签到",
+  "aliases": [
+   "签到米游社"
+  ],
+  "ja": "マイ社サインイン",
+  "en": "mys-signin",
+  "category": "攻略",
+  "desc": "原神/星铁每日自动签到（邮箱登记cookie，验证码发登记邮箱）",
+  "desc_ja": "原神/スタレ自動サインイン",
+  "desc_en": "Genshin/Star Rail daily sign-in via registered cookie",
+  "example": "/米游社签到 开启",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "米遊社簽到"
+ },
+ {
+  "cmd": "便签",
+  "aliases": [
+   "树脂",
+   "体力",
+   "实时便签"
+  ],
+  "ja": "メモ",
+  "en": "note",
+  "category": "攻略",
+  "desc": "查自己树脂/开拓力等私人便签（只私聊）",
+  "desc_ja": "樹脂/開拓力メモ（DMのみ）",
+  "desc_en": "Your resin/stamina note (DM only)",
+  "example": "/便签",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "tw": "便簽"
+ },
+ {
+  "cmd": "OCR",
+  "aliases": [
+   "提字",
+   "图片提字",
+   "识字",
+   "ocr识别"
+  ],
+  "ja": "文字認識",
+  "en": "ocr",
+  "tw": "OCR",
+  "icon": "🔤",
+  "category": "查询",
+  "desc": "图片提字：带图发或先发指令再发图，本地 tesseract 中英识别；/OCR 表格 出 csv（日文图需装 jpn 语言包）",
+  "desc_ja": "画像から文字抽出：ローカルtesseract、/OCR 表 でcsv出力",
+  "desc_en": "Extract text from an image locally (tesseract); /ocr table for csv",
+  "desc_tw": "圖片提字：帶圖發或先發指令再發圖，本地 tesseract 中英識別；/OCR 表格 出 csv",
+  "example": "/OCR",
+  "example_ja": "/文字認識",
+  "example_en": "/ocr",
+  "example_tw": "/OCR",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "文档转换",
+  "aliases": [
+   "转文档",
+   "文件转换",
+   "文档"
+  ],
+  "ja": "文書変換",
+  "en": "doc-convert",
+  "tw": "文件轉換",
+  "icon": "📄",
+  "category": "查询",
+  "desc": "PDF/Word/Excel 互转合并拆分提表格：/文档转换 pdf 带文件，合并多文件，拆分 pdf 按页，提表格出 xlsx（本地 LibreOffice）",
+  "desc_ja": "PDF/Word/Excel変換・結合・分割・表抽出（ローカルLibreOffice）",
+  "desc_en": "Convert/merge/split PDF/Word/Excel, extract tables (local LibreOffice)",
+  "desc_tw": "PDF/Word/Excel 互轉合併拆分提表格：/文件轉換 pdf 帶檔案，合併多檔案，拆分 pdf 按頁，提表格出 xlsx（本地 LibreOffice）",
+  "example": "/文档转换 pdf",
+  "example_ja": "/文書変換 pdf",
+  "example_en": "/doc-convert pdf",
+  "example_tw": "/文件轉換 pdf",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "图片处理",
+  "aliases": [
+   "修图",
+   "压图",
+   "图片压缩"
+  ],
+  "ja": "画像処理",
+  "en": "imgproc",
+  "tw": "圖片處理",
+  "icon": "🖼️",
+  "category": "查询",
+  "desc": "图片压缩（指定KB/宽度）、去背景（纯色背景出透明图）、证件照（一寸/二寸蓝红白底+排版版），带图发本地处理",
+  "desc_ja": "画像圧縮・背景削除・証明写真（ローカル処理）",
+  "desc_en": "Compress image, remove background, ID photo sizes (local)",
+  "desc_tw": "圖片壓縮（指定KB/寬度）、去背景（純色背景出透明圖）、證件照（一寸/二寸藍紅白底+排版版），帶圖發本地處理",
+  "example": "/图片处理 压缩 500KB",
+  "example_ja": "/画像処理 圧縮 500KB",
+  "example_en": "/imgproc compress 500KB",
+  "example_tw": "/圖片處理 壓縮 500KB",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "图表",
+  "aliases": [
+   "数据图表",
+   "画图表",
+   "作图"
+  ],
+  "ja": "グラフ",
+  "en": "chart",
+  "tw": "圖表",
+  "icon": "📊",
+  "category": "创作",
+  "desc": "数据图表：/图表 柱状 苹果3 香蕉5（折线/柱状/饼图），也可带 csv/xlsx 文件，本地出图",
+  "desc_ja": "データグラフ：/グラフ 棒グラフ りんご3 バナナ5（折れ線/棒/円）、csv/xlsx可",
+  "desc_en": "Charts: /chart bar apple3 banana5 (line/bar/pie), csv/xlsx attachable",
+  "desc_tw": "資料圖表：/圖表 柱狀 蘋果3 香蕉5（折線/柱狀/圓餅圖），也可帶 csv/xlsx 檔案，本地出圖",
+  "example": "/图表 柱状 苹果3 香蕉5 橙子2",
+  "example_ja": "/グラフ 棒グラフ りんご3 バナナ5 みかん2",
+  "example_en": "/chart bar apple3 banana5 orange2",
+  "example_tw": "/圖表 柱狀 蘋果3 香蕉5 柳橙2",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "处理工具"
+ },
+ {
+  "cmd": "二维码识别",
+  "aliases": [
+   "扫码",
+   "识码",
+   "识别二维码",
+   "qr読み取り"
+  ],
+  "ja": "QR読み取り",
+  "en": "qr-decode",
+  "tw": "二維碼識別",
+  "icon": "📱",
+  "category": "查询",
+  "desc": "带图识别二维码/条码内容（本地纯 Python 解码，正面清晰图效果最好；生成发 /二维码）",
+  "desc_ja": "QRコード/バーコード読み取り（ローカル復号、生成は /QRコード）",
+  "desc_en": "Decode QR/barcode from an image locally (generate via /qr)",
+  "desc_tw": "帶圖識別二維碼/條碼內容（本地純 Python 解碼，正面清晰圖效果最好；生成發 /二維碼）",
+  "example": "/二维码识别",
+  "example_ja": "/QR読み取り",
+  "example_en": "/qr-decode",
+  "example_tw": "/二維碼識別",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "条码",
+  "aliases": [
+   "条形码",
+   "生成条码"
+  ],
+  "ja": "バーコード",
+  "en": "barcode",
+  "tw": "條碼",
+  "icon": "🏷️",
+  "category": "查询",
+  "desc": "生成 EAN-13/UPC-A 条码图（11-13位数字，12位自动算校验位）",
+  "desc_ja": "EAN-13/UPC-Aバーコード生成（11-13桁数字）",
+  "desc_en": "Generate EAN-13/UPC-A barcode (11-13 digits)",
+  "desc_tw": "生成 EAN-13/UPC-A 條碼圖（11-13位數字，12位自動算校驗位）",
+  "example": "/条码 690123456789",
+  "example_ja": "/バーコード 690123456789",
+  "example_en": "/barcode 690123456789",
+  "example_tw": "/條碼 690123456789",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "小工具",
+  "aliases": [
+   "工具箱",
+   "小工具集"
+  ],
+  "ja": "小道具",
+  "en": "tools",
+  "tw": "小工具",
+  "icon": "🧰",
+  "category": "查询",
+  "desc": "小工具集：密码生成/哈希/时间戳/进制/颜色/UUID/JSON格式化/去重/字数/正则测试，/小工具 看子菜单",
+  "desc_ja": "小道具集：パスワード/ハッシュ/タイムスタンプ/進数/色/UUID/JSON/重複削除/文字数/正規表現",
+  "desc_en": "Small tools: password/hash/timestamp/radix/color/UUID/JSON/dedup/count/regex",
+  "desc_tw": "小工具集：密碼生成/雜湊/時間戳/進制/顏色/UUID/JSON格式化/去重/字數/正則測試，/小工具 看子選單",
+  "example": "/小工具 密码 16",
+  "example_ja": "/小道具 パスワード 16",
+  "example_en": "/tools password 16",
+  "example_tw": "/小工具 密碼 16",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "单位换算",
+  "aliases": [
+   "换算",
+   "单位",
+   "计算器"
+  ],
+  "ja": "単位換算",
+  "en": "convert-unit",
+  "tw": "單位換算",
+  "icon": "📐",
+  "category": "查询",
+  "desc": "单位换算+计算器：/单位换算 1公里、100美元（汇率离线表非实时）、计算 1+2*3",
+  "desc_ja": "単位換算+電卓：/単位換算 1km、100ドル（為替はオフライン参考）、計算 1+2*3",
+  "desc_en": "Unit converter + calculator: /convert-unit 1km, 100USD (offline rates), calc 1+2*3",
+  "desc_tw": "單位換算+計算器：/單位換算 1公里、100美元（匯率離線表非即時）、計算 1+2*3",
+  "example": "/单位换算 1公里",
+  "example_ja": "/単位換算 1km",
+  "example_en": "/convert-unit 1km",
+  "example_tw": "/單位換算 1公里",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "背单词",
+  "aliases": [
+   "单词卡",
+   "anki",
+   "Anki"
+  ],
+  "ja": "単語カード",
+  "en": "vocab",
+  "tw": "背單詞",
+  "icon": "📚",
+  "category": "查询",
+  "desc": "背单词卡：日语/英语随机卡、今日5词、导出 Anki 卡包（.apkg+tsv 本地词库）",
+  "desc_ja": "単語カード：日本語/英語ランダム・今日の5語・Anki書き出し（.apkg+tsv）",
+  "desc_en": "Vocab cards: Japanese/English random, daily 5, export Anki deck (.apkg+tsv)",
+  "desc_tw": "背單詞卡：日語/英語隨機卡、今日5詞、匯出 Anki 卡包（.apkg+tsv 本地詞庫）",
+  "example": "/背单词 日语",
+  "example_ja": "/単語カード 日本語",
+  "example_en": "/vocab japanese",
+  "example_tw": "/背單詞 日語",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "文件整理",
+  "aliases": [
+   "整理文件",
+   "文件去重"
+  ],
+  "ja": "ファイル整理",
+  "en": "file-tidy",
+  "tw": "檔案整理",
+  "icon": "🗂️",
+  "category": "查询",
+  "desc": "多文件去重+按顺序重命名打包 zip，带文件发",
+  "desc_ja": "複数ファイルの重複削除+リネームしてzip化",
+  "desc_en": "Dedupe and rename multiple files into a zip",
+  "desc_tw": "多檔案去重+按順序重命名打包 zip，帶檔案發",
+  "example": "/文件整理",
+  "example_ja": "/ファイル整理",
+  "example_en": "/file-tidy",
+  "example_tw": "/檔案整理",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "音频剪辑",
+  "aliases": [
+   "剪音频",
+   "音频处理"
+  ],
+  "ja": "音声編集",
+  "en": "audio-edit",
+  "tw": "音訊剪輯",
+  "icon": "✂️",
+  "category": "创作",
+  "desc": "音频剪辑：截取/拼接/响度统一/降噪/转mp3 wav/变速/淡入淡出，带音频发本地 ffmpeg",
+  "desc_ja": "音声編集：切り取り/結合/音量統一/ノイズ除去/変換/速度/フェード（ffmpeg）",
+  "desc_en": "Audio edit: trim/join/loudness/denoise/convert/speed/fade (ffmpeg)",
+  "desc_tw": "音訊剪輯：截取/拼接/響度統一/降噪/轉mp3 wav/變速/淡入淡出，帶音訊發本地 ffmpeg",
+  "example": "/音频剪辑 截取 0:05 0:20",
+  "example_ja": "/音声編集 切り取り 0:05 0:20",
+  "example_en": "/audio-edit trim 0:05 0:20",
+  "example_tw": "/音訊剪輯 截取 0:05 0:20",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "语音"
+ },
+ {
+  "cmd": "鼓机",
+  "aliases": [
+   "鼓点",
+   "节奏循环"
+  ],
+  "ja": "ドラムマシン",
+  "en": "drum-machine",
+  "tw": "鼓機",
+  "icon": "🥁",
+  "category": "创作",
+  "desc": "鼓机节奏循环：/鼓机 120 流行（BPM+流行/摇滚/电子/爵士/8bit，本地合成鼓点）",
+  "desc_ja": "ドラムマシン：/ドラムマシン 120 ポップ（BPM+スタイル、ローカル合成）",
+  "desc_en": "Drum machine loop: /drum-machine 120 pop (BPM + style, local synth)",
+  "desc_tw": "鼓機節奏循環：/鼓機 120 流行（BPM+流行/搖滾/電子/爵士/8bit，本地合成鼓點）",
+  "example": "/鼓机 120 流行",
+  "example_ja": "/ドラムマシン 120 ポップ",
+  "example_en": "/drum-machine 120 pop",
+  "example_tw": "/鼓機 120 流行",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "节拍器",
+  "aliases": [
+   "打拍子"
+  ],
+  "ja": "メトロノーム",
+  "en": "metronome",
+  "tw": "節拍器",
+  "icon": "⏱️",
+  "category": "创作",
+  "desc": "节拍器：/节拍器 120（BPM 40-240，可带拍数），本地合成咔哒声",
+  "desc_ja": "メトロノーム：/メトロノーム 120（BPM 40-240）",
+  "desc_en": "Metronome: /metronome 120 (BPM 40-240)",
+  "desc_tw": "節拍器：/節拍器 120（BPM 40-240，可帶拍數），本地合成咔噠聲",
+  "example": "/节拍器 120",
+  "example_ja": "/メトロノーム 120",
+  "example_en": "/metronome 120",
+  "example_tw": "/節拍器 120",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "合唱",
+  "aliases": [
+   "二重唱",
+   "对唱"
+  ],
+  "ja": "合唱",
+  "en": "chorus",
+  "tw": "合唱",
+  "icon": "🎶",
+  "category": "创作",
+  "desc": "合唱/二重唱：双音源一人一句副歌合唱，/合唱 生日快乐 或 歌词:句1/句2，本地渲染",
+  "desc_ja": "合唱：2音源で掛け合い+サビ合唱、/合唱 誕生日（ローカルレンダリング）",
+  "desc_en": "Chorus/duet: two voicebanks trade lines, /chorus birthday (local render)",
+  "desc_tw": "合唱/二重唱：雙音源一人一句副歌合唱，/合唱 生日快樂 或 歌詞:句1/句2，本地渲染",
+  "example": "/合唱 生日快乐",
+  "example_ja": "/合唱 誕生日",
+  "example_en": "/chorus birthday",
+  "example_tw": "/合唱 生日快樂",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "电台剧",
+  "aliases": [
+   "广播剧",
+   "有声剧"
+  ],
+  "ja": "ラジオドラマ",
+  "en": "radio-drama",
+  "tw": "電台劇",
+  "icon": "📻",
+  "category": "创作",
+  "desc": "电台剧：多角色配音+音效背景音短剧，/电台剧 深夜食堂（太空站/校园/侦探或自拟主题）",
+  "desc_ja": "ラジオドラマ：多役ボイス+効果音、/ラジオドラマ 深夜食堂",
+  "desc_en": "Radio drama: multi-role voices + sfx, /radio-drama late-night diner",
+  "desc_tw": "電台劇：多角色配音+音效背景音短劇，/電台劇 深夜食堂（太空站/校園/偵探或自擬主題）",
+  "example": "/电台剧 深夜食堂",
+  "example_ja": "/ラジオドラマ 深夜食堂",
+  "example_en": "/radio-drama 深夜食堂",
+  "example_tw": "/電台劇 深夜食堂",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "语音"
+ },
+ {
+  "cmd": "动态漫",
+  "aliases": [
+   "动态漫画",
+   "manju"
+  ],
+  "ja": "モーションコミック",
+  "en": "motion-comic",
+  "tw": "動態漫",
+  "icon": "🎬",
+  "category": "创作",
+  "desc": "动态漫：像唱歌一样现编，/动态漫 雨天借伞 现写剧本分镜+立绘镜头推拉表情差分+配音字幕音效（默认无动作层不翻车）；成集有放学小猫/日常/墨镜小哥/校园；/动态漫 工程 导出可改分镜文件；剧本库每周补新（真漫剧后续另做，/漫剧 会指引到这里）",
+  "desc_ja": "モーションコミック：テーマでその場で脚本を書く（例 /モーションコミック 雨の日の傘）、立ち絵+カメラワーク+表情差分+ボイス字幕；工程でJSON出力",
+  "desc_en": "Motion comic: improvised like singing, /motion-comic rainy day umbrella writes script+storyboard on the spot, sprites + camera moves + expression variants + voiced subtitles; /motion-comic project exports editable JSON",
+  "desc_tw": "動態漫：像唱歌一樣現編，/動態漫 雨天借傘 現寫劇本分鏡+立繪動作道具+配音字幕音效；/動態漫 工程 匯出可改分鏡檔案",
+  "example": "/动态漫 雨天借伞",
+  "example_ja": "/モーションコミック 雨の日の傘",
+  "example_en": "/motion-comic rainy day umbrella",
+  "example_tw": "/動態漫 雨天借傘",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "图像视频"
+ },
+ {
+  "cmd": "变声",
+  "aliases": [
+   "变声器",
+   "音效处理"
+  ],
+  "ja": "ボイスチェンジャー",
+  "en": "voice-changer",
+  "tw": "變聲",
+  "icon": "🎭",
+  "category": "创作",
+  "desc": "变声：带语音/音频发，机器人/回声/电话/大叔/萝莉/怪兽，本地 ffmpeg 滤镜",
+  "desc_ja": "ボイスチェンジャー：ロボット/エコー/電話/おじさん/ロリ/モンスター（ffmpeg）",
+  "desc_en": "Voice changer: robot/echo/phone/uncle/loli/monster (ffmpeg)",
+  "desc_tw": "變聲：帶語音/音訊發，機器人/回聲/電話/大叔/蘿莉/怪獸，本地 ffmpeg 濾鏡",
+  "example": "/变声 机器人",
+  "example_ja": "/ボイスチェンジャー ロボット",
+  "example_en": "/voice-changer robot",
+  "example_tw": "/變聲 機器人",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "语音"
+ },
+ {
+  "cmd": "调音器",
+  "aliases": [
+   "测音高",
+   "音高检测"
+  ],
+  "ja": "チューナー",
+  "en": "tuner",
+  "tw": "調音器",
+  "icon": "🎸",
+  "category": "创作",
+  "desc": "调音器：发一段单音音频/语音，本地测基频报音名和偏差音分",
+  "desc_ja": "チューナー：単音を送ると基本周波数と音名を判定",
+  "desc_en": "Tuner: send a single note, get pitch name and cents deviation",
+  "desc_tw": "調音器：發一段單音音訊/語音，本地測基頻報音名和偏差音分",
+  "example": "/调音器",
+  "example_ja": "/チューナー",
+  "example_en": "/tuner",
+  "example_tw": "/調音器",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "音乐"
+ },
+ {
+  "cmd": "对联",
+  "aliases": [
+   "春联",
+   "对下联"
+  ],
+  "ja": "対聯",
+  "en": "couplet",
+  "tw": "對聯",
+  "icon": "🧧",
+  "category": "整活",
+  "desc": "对联：/对联 来一副，给上联对下联（本地词库；藏头诗发 /藏头诗）",
+  "desc_ja": "対聯：/対聯 で一組、上聯をくれたら下聯を付ける（折句は /折句）",
+  "desc_en": "Couplet: /couplet for a pair or match your first line (acrostic via /acrostic)",
+  "desc_tw": "對聯：/對聯 來一副，給上聯對下聯（本地詞庫；藏頭詩發 /藏頭詩）",
+  "example": "/对联",
+  "example_ja": "/対聯",
+  "example_en": "/couplet",
+  "example_tw": "/對聯",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "文案"
+ },
+ {
+  "cmd": "打油诗",
+  "aliases": [
+   "打油詩"
+  ],
+  "ja": "打油詩",
+  "en": "doggerel",
+  "tw": "打油詩",
+  "icon": "🐶",
+  "category": "整活",
+  "desc": "打油诗：/打油诗 主题（上班/减肥/猫等本地词库，不带主题随机）",
+  "desc_ja": "打油詩：/打油詩 テーマ（ローカル詞庫）",
+  "desc_en": "Doggerel: /doggerel <topic> (local templates)",
+  "desc_tw": "打油詩：/打油詩 主題（上班/減肥/貓等本地詞庫，不帶主題隨機）",
+  "example": "/打油诗 上班",
+  "example_ja": "/打油詩 仕事",
+  "example_en": "/doggerel work",
+  "example_tw": "/打油詩 上班",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "文案"
+ },
+ {
+  "cmd": "随机生成",
+  "aliases": [
+   "随机",
+   "随机生成器",
+   "生成器"
+  ],
+  "ja": "ランダム生成",
+  "en": "random-gen",
+  "tw": "隨機生成",
+  "icon": "🎲",
+  "category": "整活",
+  "desc": "随机生成器：名字/网名/队名/设定/剧情梗概，/随机生成 全部 一次来全套",
+  "desc_ja": "ランダム生成：名前/ネット名/チーム名/設定/あらすじ",
+  "desc_en": "Random generator: name/nickname/team/setting/plot",
+  "desc_tw": "隨機生成器：名字/網名/隊名/設定/劇情梗概，/隨機生成 全部 一次來全套",
+  "example": "/随机生成 全部",
+  "example_ja": "/ランダム生成 全部",
+  "example_en": "/random-gen all",
+  "example_tw": "/隨機生成 全部",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "工具"
+ },
+ {
+  "cmd": "文字冒险",
+  "aliases": [
+   "冒险游戏",
+   "文字游戏"
+  ],
+  "ja": "テキストアドベンチャー",
+  "en": "text-adventure",
+  "tw": "文字冒險",
+  "icon": "🗺️",
+  "category": "游戏",
+  "desc": "文字冒险：本地状态机多结局，/文字冒险 开局，选编号推进，体力物品全记录",
+  "desc_ja": "テキストアドベンチャー：ローカル状態機械・マルチエンディング、/テキストアドベンチャー 開始",
+  "desc_en": "Text adventure: local state machine, multiple endings, /text-adventure start",
+  "desc_tw": "文字冒險：本地狀態機多結局，/文字冒險 開局，選編號推進，體力物品全記錄",
+  "example": "/文字冒险 开局",
+  "example_ja": "/テキストアドベンチャー 開始",
+  "example_en": "/text-adventure start",
+  "example_tw": "/文字冒險 開局",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "subcategory": "小游戏"
+ },
+ {
+  "cmd": "互动剧情",
+  "aliases": [
+   "互动故事",
+   "剧情游戏",
+   "galgame"
+  ],
+  "ja": "インタラクティブストーリー",
+  "en": "interactive-story",
+  "tw": "互動劇情",
+  "icon": "📖",
+  "category": "游戏",
+  "subcategory": "小游戏",
+  "desc": "互动剧情：日常/恋爱/悬疑/经营/探险/校园/战斗多题材分支剧情，/互动剧情 恋爱 开局选A/B/C推进、数值随题材、存档续玩；群里加「投票」大家投票推进，开局/大转折/结局关键场面自动附插图（间隔几段、不刷屏）",
+  "desc_ja": "インタラクティブストーリー：日常/恋愛/ミステリー/経営/探検/学園/バトル、A/B/C選択・数値・セーブ、投票モード・画像付き可（本文は中国語）",
+  "desc_en": "Interactive story: daily/romance/mystery/business/explore/school/battle branching tales, pick A/B/C, genre stats, saved progress, group voting, optional scene art (story text in Chinese)",
+  "desc_tw": "互動劇情：日常/戀愛/懸疑/經營/探險/校園/戰鬥多題材分支劇情，/互動劇情 戀愛 開局選A/B/C推進、存檔續玩；群裡加「投票」大家投票推進，開局/大轉折/結局關鍵場面自動附插圖",
+  "example": "/互动剧情 恋爱",
+  "example_ja": "/インタラクティブストーリー 恋愛",
+  "example_en": "/interactive-story romance",
+  "example_tw": "/互動劇情 戀愛",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ }
+]

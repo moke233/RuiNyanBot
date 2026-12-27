@@ -1,0 +1,339 @@
+[
+ {
+  "cmd": "召唤",
+  "aliases": [
+   "inline召唤",
+   "Inline"
+  ],
+  "ja": "インライン召喚",
+  "en": "summon",
+  "tw": "召喚",
+  "category": "平台独占",
+  "desc": "TG Inline召唤公开数据（表情包/Wiki/材料卡/梗图），QQ明说独占给候选拼图清单",
+  "desc_ja": "Telegramインライン召喚（公開データのみ）。QQでは専用と明言し候補リスト",
+  "desc_en": "Telegram inline summon of public data; explicit fallback elsewhere",
+  "desc_tw": "TG Inline召喚公開數據，QQ明說獨占給候選拼圖清單",
+  "example": "/召唤 芙宁娜",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "qq",
+   "dc"
+  ],
+  "reserved": false,
+  "exclusive": "tg",
+  "script": "batch3_platform.py",
+  "sub": "inline"
+ },
+ {
+  "cmd": "填空梗王",
+  "aliases": [
+   "梗王",
+   "大喜利"
+  ],
+  "ja": "穴埋め大喜利",
+  "en": "meme-king",
+  "tw": "填空梗王",
+  "category": "游戏",
+  "desc": "填空梗王清洁版：私聊手牌、匿名展示、轮值裁判（QQ私聊不了群友明说）",
+  "desc_ja": "穴埋め大喜利（クリーン版）：手札は私聊、匿名表示、審査員は交代制",
+  "desc_en": "Clean fill-in meme game: DM hands, anonymous plays, rotating judge",
+  "desc_tw": "填空梗王清潔版：私聊手牌、匿名展示、輪值裁判",
+  "example": "/填空梗王 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "meme_king"
+ },
+ {
+  "cmd": "耳语",
+  "aliases": [
+   "Whisper",
+   "悄悄话"
+  ],
+  "ja": "耳打ち",
+  "en": "whisper",
+  "tw": "耳語",
+  "category": "平台独占",
+  "desc": "耳语上锁卡：指定人/首开者点开、限时已读、可拒收拉黑限频（QQ做不了明说，不宣传真保密）",
+  "desc_ja": "耳打ちカード：指定した人/先着だけ開ける、期限・既読、拒否/ブロック可",
+  "desc_en": "Whisper locked card: named/first opener, expiry, read mark, opt-out/block",
+  "desc_tw": "耳語上鎖卡：指定人/首開者點開、限時已讀、可拒收拉黑",
+  "example": "/耳语 说明",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "exclusive": "tg-dc",
+  "script": "batch3_platform.py",
+  "sub": "whisper"
+ },
+ {
+  "cmd": "投稿箱",
+  "aliases": [
+   "匿名投稿",
+   "反馈箱"
+  ],
+  "ja": "匿名投稿箱",
+  "en": "anonbox",
+  "tw": "投稿箱",
+  "category": "平台独占",
+  "desc": "匿名投稿反馈箱：私聊投稿→审核队列→群内匿名发布（只承诺群里匿名，QQ私聊受限明说）",
+  "desc_ja": "匿名投稿箱：私聊投稿→審査→群に匿名掲載（群内匿名のみ約束）",
+  "desc_en": "Anonymous submission box: DM submit, review queue, anonymous post",
+  "desc_tw": "匿名投稿反饋箱：私聊投稿→審核→群內匿名發布",
+  "example": "/投稿箱 说明",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "dc",
+   "qq"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "anonbox"
+ },
+ {
+  "cmd": "语音房",
+  "aliases": [
+   "临时语音房"
+  ],
+  "ja": "ボイスルーム",
+  "en": "voice-room",
+  "tw": "語音房",
+  "category": "平台独占",
+  "desc": "DC临时语音房：进大厅建房、人走删房（QQ/TG明说DC独占）",
+  "desc_ja": "Discord一時ボイスルーム：ロビー入室で作成、空室で削除",
+  "desc_en": "Discord temporary voice rooms: lobby creates, empty deletes",
+  "desc_tw": "DC臨時語音房：進大廳建房、人走刪房",
+  "example": "/语音房 状态",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "dc",
+   "qq",
+   "tg"
+  ],
+  "reserved": false,
+  "exclusive": "dc",
+  "script": "batch3_platform.py",
+  "sub": "voice_room"
+ },
+ {
+  "cmd": "贴纸包",
+  "aliases": [
+   "贴纸",
+   "sticker"
+  ],
+  "ja": "スタンプパック",
+  "en": "stickers",
+  "tw": "貼紙包",
+  "category": "平台独占",
+  "desc": "TG贴纸包整包清单+emoji检索+群友投稿审核入包（QQ只能发图包文件明说）",
+  "desc_ja": "Telegramスタンプパック一覧・emoji検索・投稿審査",
+  "desc_en": "Telegram sticker packs: list, emoji search, submission review",
+  "desc_tw": "TG貼紙包清單+emoji檢索+投稿審核入包",
+  "example": "/贴纸包 列表",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "tg",
+   "qq",
+   "dc"
+  ],
+  "reserved": false,
+  "exclusive": "tg",
+  "script": "batch3_platform.py",
+  "sub": "sticker_pack"
+ },
+ {
+  "cmd": "变通订阅",
+  "aliases": [
+   "订阅变通源"
+  ],
+  "ja": "代替購読",
+  "en": "extra-subs",
+  "tw": "變通訂閱",
+  "category": "订阅",
+  "desc": "订阅变通源：X付费官方号未开通不进菜单/niconico投稿RSS/微博低频，失败标灰不绕风控",
+  "desc_ja": "代替購読源：X公式(有料・未開通)/ニコニコRSS/Weibo低頻度",
+  "desc_en": "Workaround subscription sources: X paid official, niconico RSS, Weibo low-freq",
+  "desc_tw": "訂閱變通源：X付費官方號未開通/niconico RSS/微博低頻",
+  "example": "/变通订阅",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false,
+  "script": "batch3_platform.py",
+  "sub": "extra_subs"
+ },
+ {
+  "cmd": "戳一戳",
+  "aliases": [],
+  "ja": "つつく",
+  "en": "poke",
+  "tw": "戳一戳",
+  "category": "预留",
+  "desc": "真戳一戳（正常QQ号预留，开关默认关）",
+  "desc_ja": "真戳一戳（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "真戳一戳（正常QQ号预留，开关默认关）",
+  "example": "/戳一戳 @群友",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "poke",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "poke "
+ },
+ {
+  "cmd": "音乐卡",
+  "aliases": [],
+  "ja": "音楽カード",
+  "en": "music-card",
+  "tw": "音樂卡",
+  "category": "预留",
+  "desc": "原生音乐卡（正常QQ号预留，开关默认关）",
+  "desc_ja": "原生音乐卡（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "原生音乐卡（正常QQ号预留，开关默认关）",
+  "example": "/音乐卡 歌名",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "music_card",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "music_card "
+ },
+ {
+  "cmd": "合并转发",
+  "aliases": [],
+  "ja": "まとめ転送",
+  "en": "merge-forward",
+  "tw": "合併轉發",
+  "category": "预留",
+  "desc": "合并转发（正常QQ号预留，开关默认关）",
+  "desc_ja": "合并转发（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "合并转发（正常QQ号预留，开关默认关）",
+  "example": "/合并转发",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "merge_forward",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "merge_forward "
+ },
+ {
+  "cmd": "私聊发牌",
+  "aliases": [],
+  "ja": "私聊配布",
+  "en": "dm-deal",
+  "tw": "私聊發牌",
+  "category": "预留",
+  "desc": "私聊群友发牌（正常QQ号预留，开关默认关）",
+  "desc_ja": "私聊群友发牌（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "私聊群友发牌（正常QQ号预留，开关默认关）",
+  "example": "/私聊发牌",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "dm_deal",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "dm_deal "
+ },
+ {
+  "cmd": "改名片",
+  "aliases": [
+   "改头衔"
+  ],
+  "ja": "名刺変更",
+  "en": "group-card",
+  "tw": "改名片",
+  "category": "预留",
+  "desc": "改群名片/头衔（正常QQ号预留，开关默认关）",
+  "desc_ja": "改群名片/头衔（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "改群名片/头衔（正常QQ号预留，开关默认关）",
+  "example": "/改名片 新名片",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "group_card",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "group_card "
+ },
+ {
+  "cmd": "语音条",
+  "aliases": [],
+  "ja": "ボイスメッセージ",
+  "en": "voice-msg",
+  "tw": "語音條",
+  "category": "预留",
+  "desc": "原生语音条（正常QQ号预留，开关默认关）",
+  "desc_ja": "原生语音条（正常QQ号预留，开关默认关）（通常QQアカウント用・予約）",
+  "desc_en": "Reserved for normal QQ account (switch off by default)",
+  "desc_tw": "原生语音条（正常QQ号预留，开关默认关）",
+  "example": "/语音条 你好",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq-normal"
+  ],
+  "reserved": true,
+  "cap": "voice_msg",
+  "script": "batch3_platform.py",
+  "sub": "reserved",
+  "arg_prefix": "voice_msg "
+ }
+]

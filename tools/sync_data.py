@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""数据同步工具：从哔哩哔哩游戏 Wiki 同步原神/星铁角色数据集与别名表。
+"""数据同步工具：从哔哩哔哩游戏 Wiki 同步原神/星铁/绝区零/崩坏三角色数据集与别名表。
 
 用法：
   python3 tools/sync_data.py            # 同步全部（等价 core/guide.py sync all）
-  python3 tools/sync_data.py genshin    # 只同步原神（starrail 同理）
+  python3 tools/sync_data.py genshin    # 只同步原神（starrail/zzz/bh3 同理，中文游戏名也认）
   python3 tools/sync_data.py --check    # 只看本地数据集规模与更新时间，不联网
 
 同步保留 data/plugin/aliases.json 里学到的别名（learned 段）；
@@ -19,15 +19,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def check():
-    for game, label in (("genshin", "原神"), ("starrail", "星铁")):
+    for game, label in (("genshin", "原神"), ("starrail", "星铁"),
+                        ("zzz", "绝区零"), ("bh3", "崩坏三")):
         p = os.path.join(ROOT, "data", "plugin", f"{game}_characters.json")
         d = json.load(open(p, encoding="utf-8"))
         print(f"{label}: {len(d.get('characters', []))} 个角色，"
               f"来源 {d.get('source')}，更新于 {d.get('updated_at')}")
     p = os.path.join(ROOT, "data", "plugin", "aliases.json")
     a = json.load(open(p, encoding="utf-8"))
-    print(f"别名表: 原神 {len(a.get('genshin', {}))} 条 / "
-          f"星铁 {len(a.get('starrail', {}))} 条，更新于 {a.get('updated_at')}")
+    print("别名表: " + " / ".join(
+        f"{label} {len(a.get(game, {}))} 条" for game, label in
+        (("genshin", "原神"), ("starrail", "星铁"),
+         ("zzz", "绝区零"), ("bh3", "崩坏三")))
+        + f"，更新于 {a.get('updated_at')}")
 
 
 def main():
@@ -35,7 +39,8 @@ def main():
     if arg == "--check":
         check()
         return 0
-    if arg not in ("all", "genshin", "starrail"):
+    if arg not in ("all", "genshin", "starrail", "zzz", "bh3",
+                   "原神", "星铁", "绝区零", "崩坏三", "崩坏3", "崩三"):
         print(__doc__)
         return 2
     p = subprocess.run([sys.executable, os.path.join(ROOT, "core", "guide.py"),

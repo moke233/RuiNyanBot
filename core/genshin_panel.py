@@ -14,7 +14,7 @@ Output: one JSON object {ok, text, image_path?, characters?} or {ok:false,error}
 import json, os, sys, time, urllib.request, urllib.error
 from collections import Counter
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 CACHE = os.path.join(BASE, "data", "genshin")
 os.makedirs(CACHE, exist_ok=True)
 UA = {"User-Agent": "RuiMiaoQQBot/1.0 (personal QQ bot; genshin panel lookup)"}
@@ -199,6 +199,24 @@ def parse_character(av, chars, zh, weapons=None, avatars=None):
             "artifact_crit_score": round(arti_crit, 1), "icon": icon}
 
 
+def player_avatar_url(player, chars, chars_parsed):
+    """玩家头像(2026-12-24): Enka playerInfo.profilePicture.avatarId
+    -> 角色图标; 拿不到退展柜首角色图标, 再拿不到回空(渲染层退
+    锐喵头像)。"""
+    pic = player.get("profilePicture") or {}
+    aid = str(pic.get("avatarId") or pic.get("id") or "") \
+        if isinstance(pic, dict) else str(pic or "")
+    meta = chars.get(aid) or chars.get(aid.split("-")[0]) or {}
+    icon = (meta.get("SideIconName") or "").replace("_Side_", "_")
+    return f"https://enka.network/ui/{icon}.png" if icon else ""
+
+
+def showcase_avatar_url(chars_parsed):
+    """展柜首角色图标: 优先级最低一档(锐喵之前), 不抢米游社/QQ头像。"""
+    icon = chars_parsed[0].get("icon") if chars_parsed else ""
+    return f"https://enka.network/ui/{icon}.png" if icon else ""
+
+
 def overview_text(uid, player, chars_parsed, source):
     lines = [f"UID {uid} · {player.get('nickname', '')}（冒险等级{player.get('level', '?')}，"
              f"世界等级{player.get('worldLevel', '?')}，成就{player.get('finishAchievementNum', '?')}）"]
@@ -210,7 +228,7 @@ def overview_text(uid, player, chars_parsed, source):
         w = c["weapon"]["name"] if c["weapon"] else "无武器"
         lines.append(f"· {c['name']} Lv{c['level']} {c['constellation']}命 天赋{'/'.join(map(str, c['talents'])) or '-'}"
                      f" {w} 双爆{c['stats']['暴击率']}/{c['stats']['暴击伤害']}")
-    lines.append("想看谁的详细面板，@我 发「UID 角色名」就行。")
+    lines.append("想看谁的详细面板，发 /面板 角色名 就行。")
     return "\n".join(lines)
 
 
@@ -371,11 +389,15 @@ def main():
         except Exception:
             image = None
         print(json.dumps({"ok": True, "text": character_text(uid, player, c),
-                          "image_path": image, "character": c["name"], "source": source},
+                          "image_path": image, "character": c["name"], "source": source,
+                          "avatar_url": player_avatar_url(player, chars, parsed),
+                          "showcase_avatar_url": showcase_avatar_url(parsed)},
                          ensure_ascii=False))
     else:
         print(json.dumps({"ok": True, "text": overview_text(uid, player, parsed, source),
-                          "characters": [c["name"] for c in parsed], "source": source},
+                          "characters": [c["name"] for c in parsed], "source": source,
+                          "avatar_url": player_avatar_url(player, chars, parsed),
+                          "showcase_avatar_url": showcase_avatar_url(parsed)},
                          ensure_ascii=False))
 
 

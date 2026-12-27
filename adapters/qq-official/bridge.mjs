@@ -127,6 +127,44 @@ function enqueue(item) {
   log("queued", item.type, item.event, JSON.stringify(item.content || "").slice(0, 80));
 }
 
+// QQ引用解析 (upstream 2026-12-25): 群事件的引用正文在
+// msg_elements 的 message_type=103 元素里、ref_msg_idx 在
+// message_scene.ext，没有 message_reference.content。102 聊天
+// 记录 / 101 并行消息无 ref 时不误当引用。
+function extractQuote(ev) {
+  const d = ev || {};
+  const ext = {};
+  for (const kv of (d.message_scene || {}).ext || []) {
+    const s = String(kv);
+    if (s.includes("=")) {
+      const i = s.indexOf("=");
+      ext[s.slice(0, i)] = s.slice(i + 1);
+    }
+  }
+  const flat = (els) => (els || []).flatMap((e) =>
+    e && typeof e === "object" ? [e, ...flat(e.msg_elements)] : []);
+  const qels = flat(d.msg_elements).filter((e) => e.message_type === 103);
+  const ref = d.message_reference || d.quote || {};
+  const refIdx = ext.ref_msg_idx
+    || qels.find((e) => e.msg_idx)?.msg_idx || null;
+  let text = qels.map((e) => String(e.content || "")
+    .replace(/===\s*消息\s*\d+\s*===/g, "\n")
+    .replace(/\[消息内容\]\s*/g, "").trim())
+    .filter(Boolean).join("\n");
+  if (!text && ref && typeof ref === "object") {
+    text = String(ref.content || "").trim();
+  }
+  const author = (ref && typeof ref === "object" && ref.author) || {};
+  return {
+    has_quote: Boolean(refIdx || qels.length
+      || (ref && Object.keys(ref).length)),
+    quoted_text: text.slice(0, 500),
+    quoted_name: author.member_nickname || author.nickname
+      || author.username || null,
+    quoted_ref_idx: refIdx,
+  };
+}
+
 const seen = new Set();
 function dedupe(id) {
   if (!id) return false;
@@ -652,6 +690,8 @@ async function handleMessage(type, ev, atBotHint = true) {
     const scope = type === "group" ? groupOpenid
       : (isBrick ? null : `c2c:${userId}`);
     const extra = [];
+    // 主人身份透传核心: 谱面缓存删/换等主人限定操作靠 is_owner 判定
+    if (userId === cfg.owner_openid) extra.push("--is-owner");
     if (isBrick && type === "group") {
       const tid = mentionIds[0];
       if (tid) extra.push("--target-id", tid, "--target-name",
@@ -667,6 +707,14 @@ async function handleMessage(type, ev, atBotHint = true) {
       }
     }
     const r = await callCore(content, name, userId, scope, extra);
+    // Unknown slash command in a group without @: likely another
+    // bot's command (e.g. /startgame@werewolfbot) — stay silent
+    // instead of抢话 (upstream 2026-12-23). @/private still replies.
+    if (type === "group" && !atBot && r.error
+        && String(r.error).startsWith("没这个指令")) {
+      log("unknown command silent", content.slice(0, 40));
+      return;
+    }
     if (type === "group" && r.action) {
       const ok = await executeMute(groupOpenid, r.action);
       if (ok && r.text) r.text = fixMuteWording(r.text);
@@ -713,9 +761,19 @@ async function handleMessage(type, ev, atBotHint = true) {
     if (!atBot) return;
   }
 
+  // 引用注入: 把被引原文拼在本条问题前面，回复智能体先认引用再答；
+  // 平台没给正文就明说看不到，不装懂 (upstream COMMON.md 口径)。
+  const quote = extractQuote(ev);
+  const agentContent = quote.has_quote
+    ? (quote.quoted_text
+      ? `[引用${quote.quoted_name ? " " + quote.quoted_name : ""}：${quote.quoted_text}]\n${content}`
+      : `[引用了一条消息，但平台没给被引原文，看不到被引内容]\n${content}`)
+    : content;
   enqueue({
     type, event: type === "group" ? "GROUP_AT_MESSAGE_CREATE" : "C2C_MESSAGE_CREATE",
-    content, attachments, msg_id: ev.id,
+    content: agentContent, attachments, msg_id: ev.id,
+    has_quote: quote.has_quote, quoted_text: quote.quoted_text,
+    quoted_name: quote.quoted_name, quoted_ref_idx: quote.quoted_ref_idx,
     group_openid: groupOpenid, user_openid: userId,
     author_name: author.username || "",
     ts: new Date().toISOString(),

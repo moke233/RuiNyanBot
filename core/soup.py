@@ -12,7 +12,7 @@ import random
 import sys
 import time
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 STATE_F = os.path.join(BASE, "data", "soup_state.json")
 
 SOUPS = [

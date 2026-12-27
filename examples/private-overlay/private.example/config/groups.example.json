@@ -1,0 +1,8 @@
+{
+  "_说明": "群路由：哪些群批准、默认回哪套、推不推兑换码。真实群 id 只填私有目录，不进公开仓。",
+  "approved": [
+    {"group_id": "YOUR_GROUP_ID", "kind": "acg", "push_codes": ["genshin", "starrail"]},
+    {"group_id": "YOUR_GROUP_ID_2", "kind": "acg", "push_codes": []}
+  ],
+  "default_kind": "acg"
+}

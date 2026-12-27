@@ -16,7 +16,7 @@ Usage:
 
 Output: one line of JSON, {ok:true, text, ...} or {ok:false, error}.
 State: data/economy_state.json, written atomically (tmp file + rename).
-Dates use Asia/Shanghai game day (04:00 reset).
+Dates use Asia/Shanghai game day (04:00 reset, 2026-12-18).
 """
 import argparse
 import fcntl
@@ -28,7 +28,7 @@ import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 STATE_PATH = os.environ.get("ECONOMY_STATE_PATH") or os.path.join(BASE_DIR, "data", "economy_state.json")
 
 SIGNIN_MIN, SIGNIN_MAX = 50, 150
@@ -36,6 +36,15 @@ STREAK_BONUS_PER_DAY, STREAK_BONUS_CAP = 5, 50
 WORK_DAILY_LIMIT = 3
 WORK_MIN, WORK_MAX = 30, 120
 BET_MIN, BET_MAX = 10, 1000
+# 整活债豁免(2026-12-21主人定): 余额 < -20000 的用户, 花金币门槛当0看、
+# 能正常玩各种游戏(押注仍走 BET_MIN/BET_MAX 正常上限); 输赢照常记账、债不清,
+# 余额平回 >=0 自动恢复原门槛(天然如此, 不用标记); -20000以内小负数不豁免。
+# 例外: 转账转出走 --strict-balance 按真实余额查, 负数转不了(别人转入照常)。
+DEBT_RELIEF_THRESHOLD = -20000
+
+
+def debt_relief(balance):
+    return balance < DEBT_RELIEF_THRESHOLD
 
 
 def emit(obj):
@@ -60,7 +69,7 @@ def _now():
 
 
 def game_date():
-    """游戏日界凌晨4点: 0-4点算前一游戏日,
+    """游戏日界凌晨4点(2026-12-18主人定): 0-4点算前一游戏日,
     与行动力/每日核心统一。签到/打工/轮盘每日上限共用。"""
     return (_now() - timedelta(hours=4)).date()
 
@@ -149,7 +158,7 @@ def check_bet(user, bet, rule_break=False):
         return  # 指定的人可打破押注规则: 负数/超限/余额不足都放行
     if not (BET_MIN <= bet <= BET_MAX):
         emit({"ok": False, "error": f"赌注要在 {BET_MIN}-{BET_MAX} 金币之间，你押的是 {bet}。"})
-    if user["balance"] < bet:
+    if user["balance"] < bet and not debt_relief(user["balance"]):
         emit({"ok": False,
               "error": f"余额不足：你有 {user['balance']} 金币，押注需要 {bet}。先签到或打工攒一点吧。"})
 
@@ -410,15 +419,17 @@ def cmd_rank(name, uid=None):
           "ranking": [{"name": disp(k, u), "balance": u["balance"]} for k, u in ranking]})
 
 
-def cmd_adjust(name, delta, uid=None, allow_negative=False):
+def cmd_adjust(name, delta, uid=None, allow_negative=False, strict_balance=False):
     """Internal coin adjust for batch1 plugins (games/activity settle).
 
     delta>0 credit, delta<0 debit; debit fails cleanly when balance is
     insufficient unless allow_negative (rule-break users only, decided
-    by the bridge, never by group text)."""
+    by the bridge, never by group text). Debt-relief users (balance <
+    DEBT_RELIEF_THRESHOLD) may debit for gameplay; strict_balance
+    (transfers out) always checks the real balance."""
     state = load_state()
     user = get_user(state, name, create=True, uid=uid)
-    if delta < 0 and not allow_negative and user["balance"] < -delta:
+    if delta < 0 and not allow_negative and user["balance"] < -delta and (strict_balance or not debt_relief(user["balance"])):
         emit({"ok": False, "error": f"余额不足：你有 {user['balance']} 金币，需要 {-delta}。先签到或打工攒一点吧。",
               "balance": user["balance"]})
     user["balance"] += delta
@@ -441,6 +452,7 @@ def main():
         if cmd == "adjust":
             p.add_argument("--delta", type=int, required=True)
             p.add_argument("--allow-negative", action="store_true")
+            p.add_argument("--strict-balance", action="store_true")
     args = parser.parse_args()
 
     if not args.command:
@@ -465,7 +477,8 @@ def main():
         cmd_rank(name, uid=args.uid)
     elif args.command == "adjust":
         cmd_adjust(name, args.delta, uid=args.uid,
-                   allow_negative=args.allow_negative)
+                   allow_negative=args.allow_negative,
+                   strict_balance=args.strict_balance)
 
 
 if __name__ == "__main__":

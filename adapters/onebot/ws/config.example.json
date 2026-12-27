@@ -3,7 +3,14 @@
   "access_token": "",
   "self_id": "",
   "group_whitelist": [],
-  "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
+  "keywords": [
+    "运势",
+    "签到",
+    "菜单",
+    "海龟汤",
+    "抽卡"
+  ],
   "trigger_prefix": "/",
-  "core_path": ""
+  "core_path": "",
+  "nickname_map": {}
 }

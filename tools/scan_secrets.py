@@ -21,7 +21,11 @@ RULES = [
     ("长十六进制ID", re.compile(r"(?<![0-9a-fA-F])[0-9a-fA-F]{32,}(?![0-9a-fA-F])")),
     ("本机绝对路径", re.compile(r"/(?:home|Users)/[A-Za-z0-9._\-]+/")),
 ]
-SKIP_DIRS = {".git", "__pycache__"}
+SKIP_DIRS = {".git", "__pycache__", "vendor", "engines", "private"}
+# 已知误报：隧道 SSH 目标、示例域名不是邮箱
+EMAIL_ALLOW = ("@free.pinggy.io", "@example.com", "@example.org")
+# 已知误报：Ed25519 曲线常数（公开数学常数，不是 ID）
+LINE_ALLOW = ("27742317777372353535851937790883648493",)
 SKIP_FILES = {"scan_secrets.py"}  # 本文件含规则正则本身
 TEXT_EXT = {".py", ".md", ".json", ".txt", ".yml", ".yaml", ".toml", ".cfg",
             ".ini", ".sh", ".mjs", ".js", ""}
@@ -44,7 +48,9 @@ def main():
             for i, line in enumerate(lines, 1):
                 for name, pat in RULES:
                     m = pat.search(line)
-                    if m:
+                    if m and not any(a in line for a in LINE_ALLOW) and not (
+                            name == "邮箱" and any(
+                                a in line for a in EMAIL_ALLOW)):
                         hits += 1
                         rel = os.path.relpath(path, root)
                         print(f"{rel}:{i} [{name}] {line.strip()[:120]}")

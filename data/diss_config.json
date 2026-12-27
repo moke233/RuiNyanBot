@@ -1,0 +1,44 @@
+{
+  "enabled": false,
+  "targets": [],
+  "insult_words": [
+    "笨",
+    "蠢",
+    "废物",
+    "垃圾",
+    "傻逼",
+    "傻子",
+    "弱智",
+    "智障",
+    "白痴",
+    "脑残",
+    "没脑子",
+    "低能",
+    "废柴",
+    "人工智障",
+    "不会唱歌",
+    "唱歌难听"
+  ],
+  "ref_words": [
+    "你",
+    "你们",
+    "AI",
+    "ai",
+    "bot",
+    "机器人",
+    "助手",
+    "模型",
+    "YOUR_BOT_NAME"
+  ],
+  "form_ratio": {
+    "text": 0.7,
+    "voice": 0.15,
+    "sing": 0.05,
+    "image": 0.1
+  },
+  "groups": {
+    "default_enabled": true,
+    "disabled_groups": []
+  },
+  "note": "怼人配置(2026-12-19模板化): 私信自然语言设置, 群里不露;目标认sender_uid哈希(sha256(member_openid)前16位)防冒充昵称"
+}

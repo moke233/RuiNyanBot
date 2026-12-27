@@ -1,0 +1,384 @@
+[
+ {
+  "cmd": "反制配队",
+  "sub": "counter",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "配队推荐",
+   "克制配队"
+  ],
+  "ja": "反制編成",
+  "en": "counter",
+  "tw": "反制配隊",
+  "category": "攻略",
+  "desc": "输敌人/关卡名推荐多队避重复，点赞踩调排序；截图识别不到明说降级（人工小库可能过时）",
+  "desc_ja": "敵・ステージ名から反制編成を推薦、投票で順位調整（手作業庫、古い場合あり）",
+  "desc_en": "Counter teams by enemy/stage, vote-ranked (hand-kept, may be stale)",
+  "desc_tw": "輸入敵人/關卡名推薦多隊避重複，點讚踩調排序（人工小庫可能過時）",
+  "example": "/反制配队 无相之雷",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "配装反搜",
+  "sub": "gear",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "圣遗物反搜",
+   "遗器反搜"
+  ],
+  "ja": "装備逆検索",
+  "en": "gearsearch",
+  "tw": "配裝反搜",
+  "category": "攻略",
+  "desc": "手输/截图导入圣遗物遗器，按充能/暴击/速度等门槛反搜组合（计算上限防爆炸）",
+  "desc_ja": "聖遺物・遺物を登録し、ステータス条件で組み合わせ逆検索",
+  "desc_en": "Import artifacts/relics and search combos meeting stat thresholds",
+  "desc_tw": "手輸/截圖導入聖遺物遺器，按門檻反搜組合",
+  "example": "/配装反搜 充能>=180 花:充能20,暴击率10 羽:充能20,暴击伤害21 沙:充能20 杯:充能20 冠:充能20",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "收藏清单",
+  "sub": "collection",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "缺失清单"
+  ],
+  "ja": "未所持リスト",
+  "en": "collection",
+  "tw": "收藏清單",
+  "category": "攻略",
+  "desc": "成就/食谱/卡牌自勾选看缺失与来源（本地小库，不做群排名）",
+  "desc_ja": "実績・レシピ・カードの未所持と入手先（順位付けなし）",
+  "desc_en": "Check off achievements/recipes/cards, see missing + sources (no ranking)",
+  "desc_tw": "成就/食譜/卡牌自勾選看缺失與來源（不做群排名）",
+  "example": "/收藏清单 缺失 食谱",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "环境增益",
+  "sub": "env",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "增益解读",
+   "本期增益"
+  ],
+  "ja": "環境バフ",
+  "en": "envbuff",
+  "tw": "環境增益",
+  "category": "攻略",
+  "desc": "深渊/混沌/活动规则解读卡，标注更新时间与人工确认状态",
+  "desc_ja": "深境螺旋・混沌・イベントの環境バフ解説カード",
+  "desc_en": "Abyss/MoC/event environment buff explainer card",
+  "desc_tw": "深淵/混沌/活動規則解讀卡，標註更新時間與人工確認",
+  "example": "/环境增益 深渊",
+  "groups": [
+   "acg",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "集结",
+  "sub": "rally",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "集结倒计时",
+   "战报"
+  ],
+  "ja": "集結",
+  "en": "rally",
+  "tw": "集結",
+  "category": "活动",
+  "desc": "集结倒计时只报关键节点，战报截图/手输汇总伤害与参加者",
+  "desc_ja": "集結カウントダウン（節目のみ）と戦報まとめ",
+  "desc_en": "Rally countdown at key nodes only, battle report summary",
+  "desc_tw": "集結倒計時只報關鍵節點，戰報彙總傷害與參加者",
+  "example": "/集结 创建 熊坑 30",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "寒霜计算",
+  "sub": "wos",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "寒霜计算器",
+   "wos计算"
+  ],
+  "ja": "ホワサバ計算",
+  "en": "woscalc",
+  "tw": "寒霜計算",
+  "category": "寒霜",
+  "desc": "领主装备/护符/兵种晋升/疯狂乔/最强领主/区龄世代/转区估算（逐项标注估算可能过时）",
+  "desc_ja": "装備・チャーム・兵種・鯖齢・移民などの概算（推定と明記）",
+  "desc_en": "WOS calculators: gear/charm/troops/state age/transfer (estimates)",
+  "desc_tw": "領主裝備/護符/兵種晉升/區齡世代/轉區估算（標註估算可能過時）",
+  "example": "/寒霜计算 区龄 2026-01-01",
+  "groups": [
+   "wos",
+   "c2c"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "周常看板",
+  "sub": "weekly",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "周常",
+   "周常清单"
+  ],
+  "ja": "週間ボード",
+  "en": "weeklyboard",
+  "tw": "週常看板",
+  "category": "活动",
+  "desc": "个人周常清单勾选日周重置，群友自报汇总不排名（寒霜时间不硬编码）",
+  "desc_ja": "個人週間リストと自己申告まとめ（順位付けなし）",
+  "desc_en": "Personal weekly checklist + group self-reports (no ranking)",
+  "desc_tw": "個人週常清單勾選日週重置，群友自報彙總不排名",
+  "example": "/周常看板 我的",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "小众",
+  "sub": "niche",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "小众查询",
+   "选装查询"
+  ],
+  "ja": "ニッチ查詢",
+  "en": "niche",
+  "tw": "小眾",
+  "category": "查询",
+  "desc": "按群选装（默认关、不进菜单）：MC状态/皮肤/百科、方舟公招、游戏王、http.cat、C++、塔科夫；/小众 开关 <项> 开|关",
+  "desc_ja": "グループ別オプション（既定オフ）：MC・方舟・遊戯王・http.cat・C++・タルコフ",
+  "desc_en": "Per-group opt-in (off by default): MC/Arknights/YGO/http.cat/C++/Tarkov",
+  "desc_tw": "按群選裝（預設關）：MC/方舟/遊戲王/http.cat/C++/塔科夫",
+  "example": "/小众 列表",
+  "groups": [
+   "opt-in"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "提案审批",
+  "sub": "proposal",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "提案申请",
+   "审批队列"
+  ],
+  "ja": "提案承認",
+  "en": "proposal",
+  "tw": "提案審批",
+  "category": "活动",
+  "desc": "提案申请进队列，管理员批准/驳回",
+  "desc_ja": "提案をキューに入れ、管理者が承認・却下",
+  "desc_en": "Proposal queue with admin approve/reject",
+  "desc_tw": "提案申請進佇列，管理員批准/駁回",
+  "example": "/提案审批 申请 周六一起开黑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "每日一问",
+  "sub": "ama",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "匿名提问",
+   "AMA"
+  ],
+  "ja": "今日の質問",
+  "en": "ama",
+  "tw": "每日一問",
+  "category": "活动",
+  "desc": "每日一问+匿名AMA投递（QQ明说后台可见，不是真匿名）",
+  "desc_ja": "今日の質問と匿名AMA（QQでは管理者が送信者を確認可能と明記）",
+  "desc_en": "Daily question + anonymous AMA (admin-visible on QQ, stated upfront)",
+  "desc_tw": "每日一問+匿名AMA投遞（QQ明說後台可見）",
+  "example": "/每日一问 提问 你最喜欢的角色是谁",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "秘密搭子",
+  "sub": "buddy",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "秘密伙伴",
+   "随机配对"
+  ],
+  "ja": "秘密の相方",
+  "en": "buddy",
+  "tw": "秘密搭子",
+  "category": "活动",
+  "desc": "自愿池随机配对，愿望单+排除互配，开奖只私聊通知",
+  "desc_ja": "希望リストと除外設定付きランダムペア、結果はDMのみ",
+  "desc_en": "Volunteer pool random pairing with wishlists/exclusions, DM-only draw",
+  "desc_tw": "自願池隨機配對，願望單+排除互配，開獎只私聊通知",
+  "example": "/秘密搭子 加入 想要一张表情包",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "舞台",
+  "sub": "stage",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "举手提问",
+   "提问队列"
+  ],
+  "ja": "ステージ",
+  "en": "stage",
+  "tw": "舞台",
+  "category": "活动",
+  "desc": "文字版舞台举手提问队列（DC语音举手需客户端操作）",
+  "desc_ja": "文字版の挙手質問キュー（DC音声はクライアント操作が必要）",
+  "desc_en": "Text stage hand-raise question queue (DC voice needs the client)",
+  "desc_tw": "文字版舞台舉手提問佇列（DC語音需客戶端操作）",
+  "example": "/舞台 开场 配队答疑",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "AA分账",
+  "sub": "aa",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "AA",
+   "分账"
+  ],
+  "ja": "AA割り勘",
+  "en": "aasplit",
+  "tw": "AA分賬",
+  "category": "活动",
+  "desc": "AA分账卡：最少转账结算，只计算不碰支付",
+  "desc_ja": "AA割り勘カード：最小送金で精算、計算のみ",
+  "desc_en": "AA split card with minimum transfers, calculation only",
+  "desc_tw": "AA分賬卡：最少轉賬結算，只計算不碰支付",
+  "example": "/AA分账 张三付300 李四付60 参与 张三 李四 王五",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ },
+ {
+  "cmd": "习惯打卡",
+  "sub": "checkin",
+  "script": "batch3_tools.py",
+  "aliases": [
+   "早晚安",
+   "睡眠记录"
+  ],
+  "ja": "習慣チェック",
+  "en": "checkin",
+  "tw": "習慣打卡",
+  "category": "活动",
+  "desc": "自定习惯连续天数+早晚安睡眠记录，合并播报不整点报时",
+  "desc_ja": "習慣の連続日数と睡眠記録、まとめ通知のみ",
+  "desc_en": "Habit streaks + morning/night sleep log, merged reports only",
+  "desc_tw": "自定習慣連續天數+早晚安睡眠記錄，合併播報不整點報時",
+  "example": "/习惯打卡 早安",
+  "groups": [
+   "all"
+  ],
+  "platforms": [
+   "qq",
+   "tg",
+   "dc"
+  ],
+  "reserved": false
+ }
+]

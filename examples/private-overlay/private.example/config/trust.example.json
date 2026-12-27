@@ -1,0 +1,5 @@
+{
+  "_说明": "信任名单只存稳定身份（平台 id/openid 等）的哈希，不存昵称作身份依据；改昵称不失效、冒充昵称不触发。",
+  "owner_hashes": ["YOUR_OWNER_HASH"],
+  "trusted_hashes": ["YOUR_TRUSTED_HASH"]
+}

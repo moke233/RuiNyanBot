@@ -1,0 +1,8 @@
+{
+  "_说明": "批准群与主人/信任名单结构示例：复制为 data/allow.json 后填真实标识（0600，不要提交）。未批准群一律无视，连主人本人在未批准群 @ 也不例外。",
+  "owner_openids": ["YOUR_OWNER_ID"],
+  "trusted_openids": [],
+  "groups": [
+    {"group_openid": "YOUR_GROUP_OPENID", "name": "示例群", "kind": "acg", "proactive": true}
+  ]
+}

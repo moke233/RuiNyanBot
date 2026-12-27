@@ -1,0 +1,8 @@
+# 官方 API 一份一个文件：复制为 api.<name>.txt（如 api.zhipu.txt、
+# api.deepseek.txt，备用 api.zhipu.2.txt 菜单显示「智谱2」）。
+# 三项 key=value（或 JSON），key 只存本地、绝不发聊天/不进仓。
+# 智谱：https://open.bigmodel.cn/console 右上角菜单 → API Key →
+# 标准 API Key；链接和可复制值也可发 /大脑帮助 智谱 看文字版。
+api_key=YOUR_API_KEY
+base_url=https://open.bigmodel.cn/api/paas/v4
+model=glm-4-flash

@@ -1,8 +1,16 @@
 {
+  "admin_ids": [
+    "YOUR_ADMIN_OPENID"
+  ],
   "app_id": "YOUR_QQ_BOT_APP_ID",
   "app_secret": "YOUR_QQ_BOT_APP_SECRET",
+  "bilibili_auto_parse": false,
+  "bilibili_switch_file": "bilibili_switches.json",
+  "bot_openid": "YOUR_BOT_OPENID",
   "core_path": "",
+  "delivery_log": "delivery_log.jsonl",
   "group_whitelist": [],
+  "intents": 33554432,
   "keywords": [
     "运势",
     "签到",
@@ -12,6 +20,10 @@
   ],
   "listen_host": "127.0.0.1",
   "listen_port": 5703,
+  "mode": "webhook",
+  "nickname_map": {},
+  "private_whitelist": [],
+  "proactive_groups": [],
   "owner_openid": "",
   "owner_name": "主人"
 }

@@ -7,8 +7,10 @@ without touching the network. Bilibili game Wiki (BWIKI) is only the
 upstream source for periodic sync and for supplementing a local miss.
 
 Usage:
-  guide.py genshin|starrail <角色名> [--materials]
-  guide.py sync [genshin|starrail|all]
+  guide.py genshin|starrail|zzz|bh3|any <角色名> [--materials]
+  （any=不带游戏名跨四款匹配，唯一命中直出、撞名追问）
+  guide.py sync [genshin|starrail|zzz|bh3|all]
+  （游戏名也认中文：原神/星铁/绝区零/崩坏三）
 Output: one line JSON {ok, text} or {ok:false, error}.
 """
 import datetime
@@ -20,11 +22,21 @@ import sys
 import time
 import urllib.parse
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 PLUGIN_DIR = os.path.join(BASE, "data", "plugin")
 os.makedirs(PLUGIN_DIR, exist_ok=True)
 UA = "Mozilla/5.0 RuiMiaoQQBot/1.0"
-SITES = {"genshin": "ys", "starrail": "sr"}
+SITES = {"genshin": "ys", "starrail": "sr", "zzz": "zzz", "bh3": "bh3"}
+GAME_ALIASES = {"原神": "genshin", "星铁": "starrail", "崩铁": "starrail",
+                "绝区零": "zzz", "崩坏三": "bh3", "崩坏3": "bh3",
+                "崩三": "bh3"}
+# 角色名单来源：原神/星铁走 Category:角色；绝区零/崩坏三的分类不全
+# （崩坏三装甲分类漏页），改按角色模板的嵌入页枚举，更接近实装名单。
+EMBEDDED_TEMPLATES = {
+    "zzz": ["Template:角色图鉴"],
+    "bh3": ["Template:角色", "Template:女武神装甲"],
+}
+MIN_COUNT = {"genshin": 50, "starrail": 50, "zzz": 30, "bh3": 60}
 MANUAL_ALIASES = {
     "genshin": {
         "水神": "芙宁娜", "仆人": "阿蕾奇诺", "公子": "达达利亚",
@@ -35,6 +47,10 @@ MANUAL_ALIASES = {
     "starrail": {
         "卡妈": "卡芙卡", "饮月": "丹恒·饮月", "龙尊": "丹恒·饮月",
     },
+    # zzz/bh3 别名主要由 Wiki 全名/昵称/简称字段同步派生（见
+    # sync_aliases），这里只放派生不到、又确有出处的。
+    "zzz": {},
+    "bh3": {},
 }
 
 
@@ -98,19 +114,54 @@ def api(site, params):
     raise last_err
 
 
+def clean_wiki_value(v):
+    v = re.sub(r"<!--.*?-->", "", v)
+    v = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", v)
+    # {{黑幕|X}} / {{颜色|橙|X}} 保留正文，其余模板整体去掉
+    v = re.sub(r"\{\{(?:黑幕|颜色)\|(?:[^{}|]*\|)?([^{}]*)\}\}", r"\1", v)
+    v = re.sub(r"\{\{[^{}]*\}\}", "", v)
+    v = re.sub(r"<[^>]+>", "", v)
+    return v.replace("'''", "").strip(" 、，,;；")
+
+
+def template_params_all(wikitext, name):
+    out = []
+    for m in re.finditer(r"\{\{" + re.escape(name) + r"\b(.*?)\n\}\}",
+                         wikitext, re.S):
+        params = {}
+        for line in m.group(1).splitlines():
+            line = line.strip()
+            if line.startswith("|") and "=" in line:
+                k, v = line[1:].split("=", 1)
+                params[k.strip()] = clean_wiki_value(v)
+        out.append(params)
+    return out
+
+
 def template_params(wikitext, name):
-    m = re.search(r"\{\{" + re.escape(name) + r"\b(.*?)\n\}\}", wikitext, re.S)
-    if not m:
-        return {}
-    params = {}
-    for line in m.group(1).splitlines():
-        line = line.strip()
-        if line.startswith("|") and "=" in line:
-            k, v = line[1:].split("=", 1)
-            v = re.sub(r"<!--.*?-->", "", v)
-            v = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", v)
-            params[k.strip()] = re.sub(r"\{\{[^{}]*\}\}", "", v).strip()
-    return params
+    all_params = template_params_all(wikitext, name)
+    return all_params[0] if all_params else {}
+
+
+def icon_names(raw):
+    """{{图标/驱动盘|极地重金属|||4件套}} 这类图标模板里抠出名字。"""
+    return [n.strip() for n in
+            re.findall(r"\{\{图标(?:/[^|}]*)?\|([^|}]*)", raw) if n.strip()]
+
+
+def raw_param(wikitext, key):
+    m = re.search(r"^\|" + re.escape(key) + r"=(.*)$", wikitext, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def split_aliases(*values):
+    out = []
+    for v in values:
+        for a in re.split(r"[、，,;；/]", v or ""):
+            a = a.strip()
+            if a and len(a) <= 24 and a not in out:
+                out.append(a)
+    return out
 
 
 def render(record, materials_only=False):
@@ -121,6 +172,10 @@ def render(record, materials_only=False):
     for title, lines in record.get("materials", {}).items():
         if lines:
             out.append(f"【{title}】\n" + "\n".join(lines))
+    if not materials_only:
+        for title, lines in record.get("guide_sections", {}).items():
+            if lines:
+                out.append(f"【{title}】\n" + "\n".join(lines))
     if not out:
         return None
     return (f"{name}（本地插件数据）\n" + "\n".join(out))[:1800]
@@ -147,6 +202,100 @@ def parse_character(game, name, wikitext):
         lines = [f"{k}：{basic[k]}" for k in keys if basic.get(k)]
         if lines:
             record["materials"]["培养材料"] = lines
+    elif game == "zzz":
+        basic = template_params(wikitext, "角色图鉴")
+        if not basic:
+            return None
+        rarity = basic.get("稀有度", "")
+        record["basic"] = ([f"{rarity}级"] if rarity else []) + [
+            basic[k] for k in ("属性", "特性", "阵营") if basic.get(k)]
+        record["aliases"] = split_aliases(
+            basic.get("全名"), basic.get("英文名称"),
+            basic.get("昵称/外号"), name.strip("「」"))
+        lines = []
+        for grade in ("A", "S"):
+            m = re.search(r"\|(?:核心技)?材料" + grade + r"=([^\n|}]+)",
+                          wikitext)
+            if m and clean_wiki_value(m.group(1)):
+                lines.append(f"核心技材料（{grade}）："
+                             f"{clean_wiki_value(m.group(1))}")
+        m = re.search(r"\{\{角色/技能升级材料\|属性=([^|}]+)", wikitext)
+        attr = (m.group(1).strip() if m
+                else basic.get("属性名称") or basic.get("属性"))
+        if attr:
+            lines.append(f"技能升级材料：{attr}属性系列")
+        if lines:
+            record["materials"]["培养材料"] = lines
+        points = []
+        if basic.get("角色定位"):
+            points.append("定位：" + basic["角色定位"][:220])
+        for key, label in (("驱动盘4", "驱动盘4件套"),
+                           ("驱动盘2", "驱动盘2件套"),
+                           ("毕业音擎", "毕业音擎")):
+            names = icon_names(raw_param(wikitext, key))
+            if names:
+                points.append(f"{label}：" + "、".join(names[:4]))
+        for params in template_params_all(wikitext, "角色/配装推荐/分表"):
+            if params.get("主词条四号位"):
+                main = " / ".join(
+                    f"{i}号位 {params[k]}" for i, k in
+                    (("四", "主词条四号位"), ("五", "主词条五号位"),
+                     ("六", "主词条六号位")) if params.get(k))
+                points.append("驱动盘主词条：" + main)
+                if params.get("副词条推荐"):
+                    points.append("副词条：" + params["副词条推荐"])
+                break
+        # {{图标|按钮|核心技}}：技能名在第二个参数
+        skill_order = re.findall(
+            r"\{\{图标\|按钮\|([^|}]+)",
+            raw_param(wikitext, "技能升级推荐"))
+        if skill_order:
+            points.append("技能升级顺序：" + " > ".join(skill_order))
+        if points:
+            record["guide_sections"] = {"培养要点": points}
+    elif game == "bh3":
+        suit = template_params(wikitext, "女武神装甲")
+        if suit:
+            rarity = suit.get("稀有度", "")
+            record["basic"] = ([f"{rarity}级"] if rarity else []) + [
+                suit[k] for k in ("属性", "角色名") if suit.get(k)]
+            if suit.get("特色") and len(suit["特色"]) <= 30:
+                record["basic"].append(suit["特色"])
+            record["aliases"] = split_aliases(suit.get("简称"),
+                                              suit.get("装甲名"))
+            points = []
+            for label, wkey, skeys in (
+                    ("毕业", "毕业武器",
+                     ("毕业上位", "毕业中位", "毕业下位")),
+                    ("肝物", "肝物武器",
+                     ("肝物上位", "肝物中位", "肝物下位")),
+                    ("新手", "新手武器",
+                     ("新手上位", "新手中位", "新手下位"))):
+                if suit.get(wkey):
+                    points.append(f"{label}武器：{suit[wkey]}")
+                stigma = [suit[k] for k in skeys if suit.get(k)]
+                if stigma:
+                    points.append(f"{label}圣痕（上/中/下）："
+                                  + " / ".join(stigma))
+            if suit.get("词缀推荐"):
+                points.append("词缀推荐：" + suit["词缀推荐"])
+            if suit.get("特色") and len(suit["特色"]) > 30:
+                points.insert(0, "特色：" + suit["特色"][:120])
+            if points:
+                record["guide_sections"] = {"培养要点": points}
+            # 崩坏三 Wiki 装甲页没有培养材料表，materials 如实留空，
+            # /材料 时回退到培养要点并明说（见 fetch）。
+        else:
+            basic = template_params(wikitext, "角色")
+            if not basic:
+                return None
+            record["basic"] = [basic[k] for k in ("所属", "出身地区")
+                               if basic.get(k)] or ["崩坏三角色"]
+            short = name.split("·")[0]
+            record["aliases"] = split_aliases(
+                basic.get("昵称"), basic.get("英文名"),
+                basic.get("中文名"),
+                short if short != name else "")
     else:
         basic = template_params(wikitext, "角色")
         if not basic:
@@ -163,7 +312,8 @@ def parse_character(game, name, wikitext):
         lines = [f"{k}：{v}" for k, v in talent.items() if v]
         if lines:
             record["materials"]["天赋材料"] = lines[:10]
-    if not record["materials"]:
+    if not (record["materials"] or record["basic"]
+            or record.get("guide_sections")):
         return None
     record["guide_text"] = render(record, materials_only=False)
     record["materials_text"] = render(record, materials_only=True)
@@ -282,69 +432,205 @@ def fetch(game, name, materials_only=False):
     text = record.get("materials_text" if materials_only else "guide_text")
     if not text:
         text = render(record, materials_only=materials_only)
+    if materials_only and not text:
+        # 如崩坏三 Wiki 没收录培养材料表：明说并给培养要点/基本信息，
+        # 不编材料。
+        text = record.get("guide_text") or render(record)
+        if text:
+            text += "\n（本地数据里没收录单独的培养材料表，先给你上面这些）"
     if not text:
         return {"ok": False, "error": f"「{name}」本地数据不完整"}
     return {"ok": True, "text": text, "url": record.get("url"),
             "source": "local-plugin-data"}
 
 
-def sync_aliases():
-    """Refresh local alias table from miao-plugin reference data (read-only)."""
-    out = {
-        "source": "yoimiya-kokomi/miao-plugin resources/meta-*/character/alias.js",
-        "updated_at": datetime.datetime.now(
-            datetime.timezone(datetime.timedelta(hours=8))).isoformat(),
-    }
-    for game, meta in (("genshin", "meta-gs"), ("starrail", "meta-sr")):
-        url = ("https://raw.githubusercontent.com/yoimiya-kokomi/"
-               f"miao-plugin/master/resources/{meta}/character/alias.js")
-        r = subprocess.run(["curl", "-fsSL", "--max-time", "30", url],
-                           capture_output=True, timeout=35, check=True)
-        text = r.stdout.decode("utf-8")
+GAME_LABELS = {"genshin": "原神", "starrail": "星铁",
+               "zzz": "绝区零", "bh3": "崩坏三"}
+
+
+def _cross_candidates(name):
+    """跨四款本地匹配: 先正名/别名精确命中, 没有再子串命中。
+    返回 [(game, canonical), ...] 去重保序。"""
+    exact, fuzzy = [], []
+    for game in SITES:
         chars = load_dataset(game)["characters"]
-        pairs = re.findall(r"^\s*'?([^':\n]+?)'?\s*:\s*'([^']*)',?\s*$",
-                           text, re.M)
-        amap, ambiguous = {}, set()
-        for target, aliases in pairs:
-            target = target.strip()
-            if target not in chars:
+        aliases = load_aliases(game)
+        hits = []
+        if name in chars:
+            hits.append(name)
+        if name in aliases and aliases[name] in chars:
+            hits.append(aliases[name])
+        for canonical, record in chars.items():
+            if name in (record.get("aliases") or []):
+                hits.append(canonical)
+        for canonical in dict.fromkeys(hits):
+            exact.append((game, canonical))
+        if not hits and len(name) >= 2:
+            for canonical, record in chars.items():
+                if name in canonical or any(
+                        name in a for a in record.get("aliases") or []):
+                    fuzzy.append((game, canonical))
+    return exact or fuzzy
+
+
+def fetch_any(name, materials_only=False):
+    """不带游戏名: 四款本地数据集+别名表唯一命中直接出;
+    多款同名/别名撞车追问选哪款; 本地全 miss 按缺失补齐
+    逐款查 Wiki, 唯一命中出、多命中追问、全无如实说查过。"""
+    candidates = _cross_candidates(name)
+    if not candidates:
+        for game in SITES:
+            record, _error = fetch_remote(game, name)
+            if record:
+                candidates.append((game, record["name"]))
+    if len(candidates) == 1:
+        game, canonical = candidates[0]
+        result = fetch(game, canonical, materials_only)
+        result["game"] = game
+        return result
+    cmd = "材料" if materials_only else "攻略"
+    if candidates:
+        lines = [f"「{name}」几款游戏都有，你要查哪款？"]
+        for game, canonical in candidates:
+            lines.append(f"· {GAME_LABELS[game]}「{canonical}」"
+                         f"发 /{cmd} {GAME_LABELS[game]} {canonical}")
+        return {"ok": True, "ambiguous": True,
+                "candidates": [{"game": g, "name": c}
+                               for g, c in candidates],
+                "text": "\n".join(lines)}
+    return {"ok": False,
+            "error": f"本地四款和 Wiki 都查过了，没找到「{name}」"}
+
+
+def derived_aliases(game):
+    """别名从本地数据集记录的 aliases 字段派生（Wiki 全名/昵称/简称）。
+
+    指向多个角色的别名（如崩坏三「爱莉」同时是两套装甲的简称）丢弃，
+    不猜。"""
+    chars = load_dataset(game)["characters"]
+    amap, ambiguous = {}, set()
+    for target, record in chars.items():
+        for a in record.get("aliases", []):
+            a = (a or "").strip()
+            if not a or a == target or a in chars:
                 continue
-            for a in aliases.split(","):
-                a = a.strip().strip("|")
-                if not a or a in chars:
-                    continue
-                if a in amap and amap[a] != target:
-                    ambiguous.add(a)
-                else:
-                    amap[a] = target
-        for a in ambiguous:
-            amap.pop(a, None)
-        if len(amap) < 100:
-            raise ValueError(f"{game} alias sync abnormal: {len(amap)}")
-        out[game] = amap
+            if a in amap and amap[a] != target:
+                ambiguous.add(a)
+            else:
+                amap[a] = target
+    for a in ambiguous:
+        amap.pop(a, None)
+    return amap
+
+
+def sync_aliases():
+    """Refresh local alias table.
+
+    原神/星铁别名来自 miao-plugin 参考数据（只读同步）；绝区零/崩坏三
+    没有对应的 miao 别名表，改从本地数据集里 Wiki 的全名/昵称/简称
+    字段派生。任一来源失败只保留该游戏旧表，不拖垮其他游戏。
+    """
     path = os.path.join(PLUGIN_DIR, "aliases.json")
     try:
         old = json.load(open(path, encoding="utf-8"))
-        if old.get("learned"):
-            out["learned"] = old["learned"]  # locally learned aliases survive sync
     except Exception:
-        pass
+        old = {}
+    out = {
+        "source": ("原神/星铁: yoimiya-kokomi/miao-plugin "
+                   "resources/meta-*/character/alias.js; "
+                   "绝区零/崩坏三: 哔哩哔哩游戏Wiki 全名/昵称/简称字段派生"),
+        "updated_at": datetime.datetime.now(
+            datetime.timezone(datetime.timedelta(hours=8))).isoformat(),
+    }
+    errors = {}
+    for game, meta in (("genshin", "meta-gs"), ("starrail", "meta-sr")):
+        try:
+            url = ("https://raw.githubusercontent.com/yoimiya-kokomi/"
+                   f"miao-plugin/master/resources/{meta}/character/alias.js")
+            r = subprocess.run(["curl", "-fsSL", "--max-time", "30", url],
+                               capture_output=True, timeout=35, check=True)
+            text = r.stdout.decode("utf-8")
+            chars = load_dataset(game)["characters"]
+            pairs = re.findall(r"^\s*'?([^':\n]+?)'?\s*:\s*'([^']*)',?\s*$",
+                               text, re.M)
+            amap, ambiguous = {}, set()
+            for target, aliases in pairs:
+                target = target.strip()
+                if target not in chars:
+                    continue
+                for a in aliases.split(","):
+                    a = a.strip().strip("|")
+                    if not a or a in chars:
+                        continue
+                    if a in amap and amap[a] != target:
+                        ambiguous.add(a)
+                    else:
+                        amap[a] = target
+            for a in ambiguous:
+                amap.pop(a, None)
+            if len(amap) < 100:
+                raise ValueError(f"{game} alias sync abnormal: {len(amap)}")
+            out[game] = amap
+        except Exception as e:
+            errors[game] = type(e).__name__
+            if old.get(game):
+                out[game] = old[game]  # 保留旧表，不清空
+    for game in ("zzz", "bh3"):
+        amap = derived_aliases(game)
+        if amap:
+            out[game] = amap
+        elif old.get(game):
+            out[game] = old[game]
+            errors[game] = "本地数据集为空，保留旧表"
+    if old.get("learned"):
+        out["learned"] = old["learned"]  # locally learned aliases survive sync
     tmp = f"{path}.tmp.{os.getpid()}"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
     os.chmod(tmp, 0o600)
     os.replace(tmp, path)
-    return {g: len(out[g]) for g in ("genshin", "starrail")}
+    counts = {g: len(out.get(g, {})) for g in SITES}
+    if errors:
+        counts["_errors"] = errors
+    return counts
+
+
+def list_titles(game):
+    site = SITES[game]
+    titles = []
+    if game in EMBEDDED_TEMPLATES:
+        for tpl in EMBEDDED_TEMPLATES[game]:
+            cont = None
+            while True:
+                params = {"action": "query", "list": "embeddedin",
+                          "eititle": tpl, "eilimit": "500",
+                          "einamespace": "0"}
+                if cont:
+                    params["eicontinue"] = cont
+                d = api(site, params)
+                titles += [m["title"]
+                           for m in d["query"]["embeddedin"]]
+                cont = d.get("continue", {}).get("eicontinue")
+                if not cont:
+                    break
+    else:
+        d = api(site, {"action": "query", "list": "categorymembers",
+                       "cmtitle": "Category:角色", "cmlimit": "500",
+                       "cmtype": "page"})
+        titles = [m["title"] for m in d["query"]["categorymembers"]]
+    seen, out = set(), []
+    for t in titles:
+        if t in seen or ":" in t or "/" in t or "需要内容" in t:
+            continue
+        seen.add(t)
+        out.append(t)
+    return out
 
 
 def sync(game):
     site = SITES[game]
-    d = api(site, {"action": "query", "list": "categorymembers",
-                   "cmtitle": "Category:角色", "cmlimit": "500",
-                   "cmtype": "page"})
-    titles = [m["title"] for m in d["query"]["categorymembers"]
-              if ":" not in m["title"] and "/" not in m["title"]]
+    titles = list_titles(game)
     characters = {}
     failed = []
     for i in range(0, len(titles), 40):
@@ -365,14 +651,17 @@ def sync(game):
             else:
                 failed.append(title)
     old_count = len(load_dataset(game).get("characters", {}))
-    if len(characters) < 50 or (old_count and len(characters) < old_count * 0.8):
+    if len(characters) < MIN_COUNT.get(game, 50) or \
+            (old_count and len(characters) < old_count * 0.8):
         return {"ok": False, "game": game,
                 "error": (f"同步结果异常：只解析到{len(characters)}个角色"
                           f"（旧数据{old_count}个），未覆盖旧数据"),
                 "failed": failed[:20]}
     dataset = {
         "game": game,
-        "source": "哔哩哔哩游戏Wiki Category:角色",
+        "source": ("哔哩哔哩游戏Wiki " + (
+            "模板嵌入页 " + "/".join(EMBEDDED_TEMPLATES[game])
+            if game in EMBEDDED_TEMPLATES else "Category:角色")),
         "updated_at": datetime.datetime.now(
             datetime.timezone(datetime.timedelta(hours=8))).isoformat(),
         "characters": characters,
@@ -425,11 +714,13 @@ if __name__ == "__main__":
         sys.exit(0)
     if args and args[0] == "sync":
         which = args[1] if len(args) > 1 else "all"
+        which = GAME_ALIASES.get(which, which)
         games = list(SITES) if which == "all" else [which]
         if any(g not in SITES for g in games):
-            print(json.dumps({"ok": False,
-                              "error": "usage: guide.py sync [genshin|starrail|all]"},
-                             ensure_ascii=False))
+            print(json.dumps(
+                {"ok": False,
+                 "error": "usage: guide.py sync [genshin|starrail|zzz|bh3|all]"},
+                ensure_ascii=False))
             sys.exit(0)
         results = []
         for g in games:
@@ -448,10 +739,17 @@ if __name__ == "__main__":
                           "results": results, "aliases": alias_counts},
                          ensure_ascii=False))
         sys.exit(0)
-    if len(args) < 2 or args[0] not in SITES:
-        print(json.dumps({"ok": False,
-                          "error": "usage: guide.py genshin|starrail <角色名> [--materials] | guide.py sync [all]"},
-                         ensure_ascii=False))
+    game = GAME_ALIASES.get(args[0], args[0]) if args else ""
+    if len(args) < 2 or (game not in SITES and game != "any"):
+        print(json.dumps(
+            {"ok": False,
+             "error": ("usage: guide.py genshin|starrail|zzz|bh3|any "
+                       "<角色名> [--materials] | guide.py sync [all]")},
+            ensure_ascii=False))
         sys.exit(0)
-    print(json.dumps(fetch(args[0], args[1], "--materials" in args),
-                     ensure_ascii=False))
+    if game == "any":
+        print(json.dumps(fetch_any(args[1], "--materials" in args),
+                         ensure_ascii=False))
+    else:
+        print(json.dumps(fetch(game, args[1], "--materials" in args),
+                         ensure_ascii=False))

@@ -1,0 +1,23 @@
+{
+ "groups": {},
+ "users": {
+  "test-public": {
+   "name": "测试",
+   "behaviors": {
+    "game": 1
+   },
+   "daily": {
+    "2026-12-24": {
+     "game": 1
+    }
+   },
+   "achievements": [],
+   "tasks_claimed": {
+    "2026-12-24": [
+     "game"
+    ]
+   }
+  }
+ },
+ "thanks": {}
+}

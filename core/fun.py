@@ -18,7 +18,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root; data/ lives there
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 
 
 def emit(obj):

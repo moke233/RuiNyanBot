@@ -1,0 +1,26 @@
+{
+  "_brain说明": "当前大脑：agent=智能体 / api:zhipu=官方API / cookie:deepseek=cookie站（备用 cookie:doubao:2）/ local=纯本地。/大脑 指令切换会自动写回这里。",
+  "_display说明": "大脑菜单/帮助显示：text=文本 / image=图片（跟随 /显示模式 菜单设置时以那边为准）。",
+  "_fallback说明": "兜底顺序：扫描到新 paste/api 文件自动追加同类末尾，文件删了自动清理残留，已排顺序不动，不用手动维护。",
+  "_upload说明": "私信上传Cookie默认关：cURL 含 cookie、经私信传文件凭证会过聊天服务器，确认风险再打开。打开后主人私信 /上传Cookie <平台> 发 txt 自动命名。",
+  "_说明": "复制为 providers/config.json（本地私有，不进仓）。config 只装状态不装凭证：凭证拆到同目录 paste.<site>.txt（cookie cURL一站一份，备用 paste.<site>.2.txt）与 api.<name>.txt（API 三项，见 api.example.txt）。旧 config 的 api_key 三项会被自动迁移成 api.zhipu.txt 并从 config 移除。",
+  "auto_switch": {
+    "_说明": "自动切换默认关：连续失败达阈值切兜底顺序下一家，冷却后切回 preferred；手动切换优先。/自动切换 开|关|顺序 ... 调整并写回。",
+    "cooldown_seconds": 600,
+    "enabled": false,
+    "fail_threshold": 2,
+    "min_dwell_seconds": 300,
+    "preferred": "agent"
+  },
+  "brain": "agent",
+  "display": "text",
+  "fallback_order": [
+    "agent",
+    "api",
+    "cookie:deepseek",
+    "cookie:kimi",
+    "cookie:doubao",
+    "local"
+  ],
+  "upload_enabled": false
+}

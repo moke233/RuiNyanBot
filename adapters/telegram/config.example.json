@@ -1,1 +1,12 @@
-{"bot_token":"YOUR_TELEGRAM_BOT_TOKEN","chat_whitelist":[],"core_path":"","keywords":["运势","签到","菜单","海龟汤","抽卡"]}
+{
+  "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+  "bot_username": "",
+  "core_path": "",
+  "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
+  "chat_whitelist": [-1000000000000],
+  "admin_ids": [0],
+  "bilibili_auto_parse": false,
+  "bilibili_switch_file": "bilibili_switches.json",
+  "delivery_log": "delivery_log.jsonl",
+  "offset_file": "offset.json"
+}

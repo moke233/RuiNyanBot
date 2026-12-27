@@ -1,0 +1,111 @@
+{
+ "users": {
+  "a665a45920422f9d": {
+   "name": "群友",
+   "created": "2026-12-22",
+   "affinity": "火",
+   "class": null,
+   "rank_idx": 0,
+   "level": 1,
+   "exp": 0,
+   "prestige": 0,
+   "materials": {},
+   "items": {
+    "药水": 0,
+    "料理": 0
+   },
+   "buffs": {
+    "药水": false,
+    "料理": false
+   },
+   "equip": {},
+   "familiars": [],
+   "familiar_active": null,
+   "dex": [],
+   "garden": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "idle": null,
+   "daily": {
+    "date": "2026-12-22",
+    "ap_used": 0,
+    "quests_done": [],
+    "harvested": false,
+    "signin": false,
+    "interacted": false,
+    "demon_hits": 0
+   },
+   "quests": {},
+   "weekly": {
+    "week": "2026-12-21",
+    "score": 0,
+    "coins": 0
+   },
+   "stats": {
+    "quests": 0,
+    "harvests": 0,
+    "demon_hits": 0,
+    "contracts": 0
+   }
+  },
+  "o1": {
+   "name": "owner",
+   "created": "2026-12-23",
+   "affinity": "暗",
+   "class": null,
+   "rank_idx": 0,
+   "level": 1,
+   "exp": 0,
+   "prestige": 0,
+   "materials": {},
+   "items": {
+    "药水": 0,
+    "料理": 0
+   },
+   "buffs": {
+    "药水": false,
+    "料理": false
+   },
+   "equip": {},
+   "familiars": [],
+   "familiar_active": null,
+   "dex": [],
+   "garden": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "idle": null,
+   "daily": {
+    "date": "2026-12-23",
+    "ap_used": 0,
+    "quests_done": [],
+    "harvested": false,
+    "signin": false,
+    "interacted": false,
+    "demon_hits": 0
+   },
+   "quests": {},
+   "weekly": {
+    "week": "2026-12-21",
+    "score": 0,
+    "coins": 0
+   },
+   "stats": {
+    "quests": 0,
+    "harvests": 0,
+    "demon_hits": 0,
+    "contracts": 0
+   }
+  }
+ },
+ "groups": {}
+}

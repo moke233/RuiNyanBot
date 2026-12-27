@@ -9,6 +9,7 @@
 收到群/私聊消息 -> 提取纯文本（剥 CQ 码与 @机器人）-> 只转发斜杠指令
 或配置关键词 -> 调核心 ruimiao_plugin.py -> send_group_msg/send_private_msg 发回。
 纯标准库。配置见 config.example.json，复制为 config.json 后改。
+共享口径见 ../../COMMON.md；离线自测：--selftest。
 """
 import argparse
 import json
@@ -32,7 +33,33 @@ DEFAULTS = {
     "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
     "trigger_prefix": "/",          # 斜杠指令前缀；空字符串=任意文本都转发
     "core_path": "",                # 留空=包内核心入口
+    "nickname_map": {},             # QQ号 -> 昵称（@ 改昵称显示）
 }
+
+# 异步指令：后台慢慢做，桥接层已处理，不触发「刚才没响应」误报。
+# B站链接自动解析默认关闭（见 ../../COMMON.md），显式 /B站解析 才解析。
+ASYNC_COMMANDS = ("说", "说话", "语音回", "唱歌", "编曲", "唱歌编曲",
+                  "生图", "生视频", "画图", "改图", "面板", "深渊",
+                  "speak", "sing", "arrange", "歌う", "編曲")
+
+
+def command_head(text):
+    t = (text or "").strip().replace("／", "/")
+    if t[:1] in ("/", "#"):
+        t = t[1:].strip()
+    return t.split()[0] if t.split() else ""
+
+
+def is_async_command(text):
+    head = command_head(text)
+    return any(head == c or head.startswith(c) for c in ASYNC_COMMANDS)
+
+
+def wait_hint_text(can_proactive=True):
+    base = "收到啦，这个要花一点时间，做好了马上发出来，稍等一下哦。"
+    if can_proactive:
+        return base
+    return base + "要是等太久还没发出来就是回复窗口过了，再 @ 我一下就行。"
 
 
 def load_config(path):
@@ -43,7 +70,7 @@ def load_config(path):
     return cfg
 
 
-def extract_text(event, self_id=""):
+def extract_text(event, self_id="", nickname_map=None):
     """从 OneBot 事件提取纯文本：支持消息段数组与 CQ 码字符串。"""
     msg = event.get("message", "")
     parts = []
@@ -56,7 +83,9 @@ def extract_text(event, self_id=""):
                 qq = str(seg.get("data", {}).get("qq", ""))
                 if self_id and qq == str(self_id):
                     continue  # @机器人 本身剥掉
-                parts.append(f"@{qq} ")
+                nick = seg.get("data", {}).get("name") or \
+                    (nickname_map or {}).get(qq)
+                parts.append(f"@{nick} " if nick else f"@{qq} ")
     else:
         text = str(msg)
         if self_id:
@@ -103,7 +132,7 @@ def handle_event(cfg, event):
     if event.get("post_type") != "message":
         return None
     self_id = cfg.get("self_id") or event.get("self_id", "")
-    text = extract_text(event, self_id)
+    text = extract_text(event, self_id, cfg.get("nickname_map"))
     if not should_forward(text, cfg):
         return None
     sender = event.get("sender", {}) or {}
@@ -115,6 +144,12 @@ def handle_event(cfg, event):
         if wl and str(group_id) not in wl:
             return None
     reply = call_core(cfg, text, name, user_id, group_id)
+    try:
+        sys.path.insert(0, os.path.dirname(CORE)); import reserved_qq
+        for a in reserved_qq.collect(reply, group_id):
+            api_call(cfg, a["action"], a["params"])
+    except Exception as e:
+        print("reserved action error:", e, file=sys.stderr)
     if not reply.get("ok") and not reply.get("text"):
         return None
     msg = reply.get("text", "")
@@ -167,10 +202,35 @@ def poll(cfg):
             time.sleep(5)
 
 
+def selftest():
+    cfg = dict(DEFAULTS, nickname_map={"20001": "阿明"})
+    ev = {"message": [{"type": "at", "data": {"qq": "10000"}},
+                      {"type": "text", "data": {"text": "/敲 "}},
+                      {"type": "at", "data": {"qq": "20001"}}]}
+    checks = [
+        ("@自己删掉+昵称", extract_text(ev, "10000", cfg["nickname_map"])
+         == "/敲 @阿明"),
+        ("指令识别", should_forward("/菜单", cfg)
+         and should_forward("运势", cfg)
+         and not should_forward("闲聊", cfg)),
+        ("异步指令名单", is_async_command("/唱歌 主题")
+         and not is_async_command("/菜单")),
+        ("等待提示口径", "再 @ 我一下" in wait_hint_text(False)
+         and "回复窗口" not in wait_hint_text(True)),
+    ]
+    for name, cond in checks:
+        print(("PASS " if cond else "FAIL ") + name)
+    print(f"selftest: {sum(c for _, c in checks)}/{len(checks)} passed")
+    return 0 if all(c for _, c in checks) else 1
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--poll", action="store_true", help="get_updates 长轮询模式")
+    ap.add_argument("--selftest", action="store_true", help="离线自测")
     args = ap.parse_args()
+    if args.selftest:
+        sys.exit(selftest())
     cfg = load_config(args.config)
     poll(cfg) if args.poll else serve(cfg)

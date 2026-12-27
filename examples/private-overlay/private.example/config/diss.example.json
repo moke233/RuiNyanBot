@@ -1,0 +1,6 @@
+{
+  "_说明": "怼人目标与口径，完整格式见公开仓 examples/diss_config.example.json 与 core/diss.md；真实目标只填私有目录。",
+  "enabled": false,
+  "targets": [{"nickname": "YOUR_TARGET_NICKNAME", "sender_uid_hashes": ["YOUR_TARGET_HASH"]}],
+  "cooldown_seconds": 45
+}

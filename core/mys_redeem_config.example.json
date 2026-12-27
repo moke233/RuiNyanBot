@@ -1,0 +1,11 @@
+{
+  "_说明": "复制到 data/mys_redeem_config.json（0600）再改，教程见 core/auto-redeem.md「纯本地邮箱登记」。enabled 默认关。register_email 留空=自动跟随实际扫信的 imap 账号（推荐，别手填另一个邮箱，填了与扫信账号不一致时不展示、check-mail 报错）。imap.config_file 指向含 email/auth_code 的私有配置（相对路径按 mys_redeem.py 所在目录解析），或用 imap.user + auth_code_env 指环境变量。真实邮箱/授权码绝不进仓。改完跑 python3 core/mys_redeem.py check-mail --online 自检。",
+  "enabled": false,
+  "register_email": "",
+  "subject_keyword": "自动兑换登记",
+  "smtp_reply": true,
+  "interval_secs": 5,
+  "dm_intake_enabled": false,
+  "imap": {"host": "imap.qq.com", "port": 993, "config_file": "data/mail_config.json"},
+  "smtp": {"host": "smtp.qq.com", "port": 465}
+}

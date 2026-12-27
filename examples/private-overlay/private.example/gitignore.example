@@ -1,0 +1,15 @@
+# 复制改名为 .gitignore 放进你的私有目录/私有仓根。
+# 凭证绝不进任何仓（私有仓也不行），只存部署机器本地文件（0600）或环境变量。
+.env
+*.token
+*secret*
+*credential*
+*cookie*
+**/config.local.json
+
+# 高频写入的运行时状态不进代码仓狂提交；state/ 只放定期备份，
+# 备份文件本身若含用户数据，确认私有仓权限后再决定是否提交。
+state/*.lock
+state/*.tmp.*
+__pycache__/
+*.pyc

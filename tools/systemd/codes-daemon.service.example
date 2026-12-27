@@ -1,0 +1,12 @@
+[Unit]
+Description=RuiNyanBot codes watch daemon (local, zero-token idle)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/path/to/RuiNyanBot
+ExecStart=/usr/bin/python3 tools/codes_daemon.py --live
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,108 @@
+{
+ "sources": {
+  "bangumi-calendar": {
+   "id": "bangumi-calendar",
+   "name": "番剧更新表",
+   "type": "bangumi_calendar",
+   "target": "",
+   "groups": [
+    "acg"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  },
+  "epic-free": {
+   "id": "epic-free",
+   "name": "Epic喜加一",
+   "type": "epic_free",
+   "target": "",
+   "groups": [
+    "all"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  },
+  "quake-p2p": {
+   "id": "quake-p2p",
+   "name": "地震速报",
+   "type": "quake_p2p",
+   "target": "4",
+   "groups": [
+    "all"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  },
+  "discord-follow": {
+   "id": "discord-follow",
+   "name": "Discord官方公告Follow",
+   "type": "discord_follow",
+   "target": "",
+   "groups": [
+    "wos",
+    "all"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  },
+  "x-official": {
+   "id": "x-official",
+   "name": "X官方号",
+   "type": "x_api",
+   "target": "",
+   "groups": [
+    "all"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  },
+  "ruinyanbot-repo": {
+   "id": "ruinyanbot-repo",
+   "name": "RuiNyanBot",
+   "type": "github_releases",
+   "target": "KudouShinnyan/RuiNyanBot",
+   "alias": "锐喵",
+   "gh_mode": "push",
+   "groups": [
+    "all"
+   ],
+   "added_by": "seed",
+   "created": 1798068372
+  }
+ },
+ "groups": {
+  "qq:u1": {
+   "subs": {},
+   "digest": [],
+   "daily": {},
+   "hourly": {},
+   "kind": "acg",
+   "platform": "qq",
+   "lang": "zh",
+   "tz": "Asia/Shanghai",
+   "quiet": [
+    23,
+    8
+   ]
+  },
+  "test": {
+   "subs": {},
+   "digest": [],
+   "daily": {},
+   "hourly": {},
+   "kind": "acg",
+   "platform": "qq",
+   "lang": "zh",
+   "tz": "Asia/Shanghai",
+   "quiet": [
+    23,
+    8
+   ]
+  }
+ },
+ "seen": {},
+ "health": {},
+ "steam_binds": {},
+ "tools": {},
+ "seeded": true
+}

@@ -16,7 +16,7 @@ from pathlib import Path
 
 BJ = timezone(timedelta(hours=8))
 UTC = timezone.utc
-DATA = Path(__file__).resolve().parent.parent / "data" / "wos_events.json"
+DATA = Path(__file__).resolve().parent / "data" / "wos_events.json"
 WD_ZH = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
 

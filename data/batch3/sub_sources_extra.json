@@ -1,0 +1,80 @@
+{
+ "source_types": {
+  "x_official_paid": {
+   "label": "X官方号(付费预留)",
+   "label_ja": "X公式(有料・予約)",
+   "kinds": [
+    "dynamic"
+   ],
+   "groups": [
+    "all"
+   ],
+   "fetch": null,
+   "env": [
+    "X_BEARER_TOKEN"
+   ],
+   "env_grey": "暂未开通：X 按量付费接口未充值，只订官方号；不付费不申请key、不用cookie桥，未开通不进订阅菜单",
+   "target_hint": "官方号handle（开通后）",
+   "menu_visible": false,
+   "paid": true,
+   "official_only": true,
+   "poll_interval_secs": 900,
+   "note": "与 batch2_sub 已有 x_api 同义，合并时二选一、勿重复进菜单；开通付费并配 X_BEARER_TOKEN 后由协调者把 menu_visible 打开"
+  },
+  "niconico_rss": {
+   "label": "niconico投稿RSS",
+   "label_ja": "ニコニコ投稿RSS",
+   "kinds": [
+    "video"
+   ],
+   "groups": [
+    "acg",
+    "all"
+   ],
+   "fetch": "fetch_niconico",
+   "fetch_module": "batch3_platform.py",
+   "target_hint": "用户ID（数字）或 tag:<标签> 或 mylist:<id>",
+   "poll_interval_secs": 1800,
+   "note": "投稿一覧/タグ RSS (?rss=2.0)；2026-12-18 本机实测用户/标签RSS 返回 HTML 非 feed、新着 RSS 403，抓取如实失败标灰，poll 定期重试，恢复后自动可用，不绕过"
+  },
+  "weibo_lowfreq": {
+   "label": "微博(低频)",
+   "label_ja": "Weibo(低頻度)",
+   "kinds": [
+    "dynamic"
+   ],
+   "groups": [
+    "all"
+   ],
+   "fetch": "fetch_weibo",
+   "fetch_module": "batch3_platform.py",
+   "target_hint": "微博UID（数字）",
+   "poll_interval_secs": 3600,
+   "low_freq": true,
+   "note": "低频轮询(≥1小时/源)公开接口，不带cookie；2026-12-18 实测撞 Sina Visitor System，失败标灰，不绕风控、不换UA硬闯"
+  }
+ },
+ "seed_sources": [
+  {
+   "id": "niconico-rss",
+   "name": "niconico投稿RSS",
+   "type": "niconico_rss",
+   "target": "",
+   "groups": [
+    "acg",
+    "all"
+   ]
+  },
+  {
+   "id": "weibo-lowfreq",
+   "name": "微博(低频)",
+   "type": "weibo_lowfreq",
+   "target": "",
+   "groups": [
+    "all"
+   ]
+  }
+ ],
+ "fetch_module": "batch3_platform.py",
+ "merge_note": "协调者把 source_types 合进 batch2_sub.SOURCE_TYPES、seed_sources 合进 SEED_SOURCES；x_official_paid 与已有 x_api 二选一，menu_visible=False 时订阅菜单不显示、搜索标灰注因；poll 按 poll_interval_secs 分源间隔，fetch 失败记 health 标灰不进群报错"
+}

@@ -26,8 +26,10 @@ MENU = (
     "🎮 游戏：/面板 UID [角色]、/面板 星铁 UID、/材料 [角色名]、/攻略 角色名、/兑换码 [游戏]\n"
     "🎲 娱乐：/运势 /吃什么 /塔罗 [问题] /算卦 [问题] /海龟汤 /抽卡 [角色名] /闷砖\n"
     "💰 经济：/签到 /余额 /打工 /排行 /轮盘 金额 /21点 金额\n"
+    "🎤 创作：/唱歌编曲 /生图 /生视频（无参看子菜单）\n"
+    "🔍 订阅：/兑换码巡检（兑换码状态公开查，巡检项在订阅类）\n"
     "🐻 寒霜/无尽：/熊坑 [单熊坑|双熊坑]、/熔炉 起 止、/活动\n"
-    "不加斜杠直接发指令词也可以，比如「运势」；# 前缀同样认，如 #签到。"
+    "完整菜单（250 条）发 /菜单 看分类；不加斜杠直接发指令词也可以，# 前缀同样认。"
 )
 
 GAME_ALIASES = {"原神": "genshin", "星铁": "starrail", "崩铁": "starrail",
@@ -65,9 +67,63 @@ def seed_id(user_id, name):
 BRICK_CMDS = ("闷砖", "抽闷砖", "敲闷砖", "送闷砖", "偷闷砖", "抢闷砖",
               "合成闷砖", "埋闷砖", "我的闷砖", "护砖符", "买护砖符")
 
+_KNOWN_CMDS = ("材料", "面板", "攻略", "兑换码", "运势", "吃什么", "塔罗",
+               "算卦", "海龟汤", "签到", "余额", "打工", "排行", "轮盘",
+               "21点", "抽卡", "熊坑", "熔炉", "活动", "菜单", "唱歌编曲",
+               "唱歌", "编曲", "生图", "生视频", "天气", "翻译", "闷砖",
+               "抽闷砖", "敲闷砖", "我的闷砖", "玩家查询", "联盟查询",
+               "自动兑换", "生成设置", "语音回", "说", "巡检", "巡檢", "巡回", "watch",
+               "兑换码巡检", "股票巡检", "邮箱巡检", "巡查", "兑换码巡查",
+               "股票巡查", "邮箱巡查", "显示模式", "图片模式")
+
+
+def dispatch_full(cmd, arg, name, user_id, group, mentions, prev_speakers,
+                  mute_supported, raw_id, platform="qq", menu_lang=None,
+                  is_owner=False, group_kind=None, quoted_text=None,
+                  image_path=None):
+    """全量指令调度：batch1_dispatch 统一入口（250 条菜单指令）。
+
+    纯本地/半智能体/智能体三套模式共用这条秒回受理路径；返回
+    needs_ai 时由上层（智能体或 provider 大脑）接手 ai_text。
+    dispatch 不认识或出错时返回 None，调用方退回内置子集。
+    """
+    ctx = {
+        "platform": platform or "qq",
+        "group_key": str(group or "dm"),
+        "group_kind": group_kind or "acg",
+        "uid": seed_id(user_id, name),
+        "raw_id": str(raw_id or user_id or ""),
+        "name": name,
+        "is_owner": bool(is_owner),
+        "mentions": mentions or [],
+        "prev_speakers": prev_speakers or [],
+        "menu_lang": menu_lang or "zh",
+        "quoted_text": quoted_text or "",
+        "image_path": image_path or "",
+        "caps": {"mute_supported": bool(mute_supported)},
+    }
+    try:
+        p = subprocess.run(
+            [sys.executable, os.path.join(BASE, "core", "batch1_dispatch.py"),
+             "--cmd", cmd, "--arg", arg or "",
+             "--ctx", json.dumps(ctx, ensure_ascii=False)],
+            capture_output=True, text=True, timeout=120, cwd=BASE)
+        out = (p.stdout or "").strip().splitlines()
+        if out:
+            r = json.loads(out[-1])
+            if isinstance(r, dict) and not r.get("unknown"):
+                if r.get("needs_ai") and not r.get("text"):
+                    r["text"] = "收到，正在处理，稍等一下。"
+                return r
+    except Exception:
+        return None
+    return None
+
 
 def handle(text, name="群友", user_id=None, group=None, mentions=None,
-           prev_speakers=None, mute_supported=False, raw_id=None):
+           prev_speakers=None, mute_supported=False, raw_id=None,
+           platform="qq", menu_lang=None, is_owner=False,
+           group_kind=None, quoted_text=None, image_path=None):
     text = (text or "").strip().replace("／", "/")
     if text[:1] in ("/", "#"):
         text = text[1:].strip()
@@ -75,7 +131,25 @@ def handle(text, name="群友", user_id=None, group=None, mentions=None,
         return {"ok": True, "text": MENU}
     parts = text.split()
     cmd, arg = parts[0], " ".join(parts[1:]).strip()
+    # 斜杠粘连参数（如 /材料芙宁娜、/面板100000001）：按已知指令名最长前缀拆
+    if cmd not in _KNOWN_CMDS:
+        _low = cmd.lower()
+        for _known in sorted(_KNOWN_CMDS, key=len, reverse=True):
+            if len(cmd) > len(_known) and (cmd.startswith(_known)
+                    or (_known.isascii()
+                        and _low.startswith(_known.lower()))):
+                _rest = cmd[len(_known):].strip()
+                cmd, arg = _known, (_rest + " " + arg).strip() if arg else _rest
+                break
     sid = seed_id(user_id, name)
+    if text != "__brick_step__":
+        _full = dispatch_full(cmd, arg, name, user_id, group, mentions,
+                              prev_speakers, mute_supported, raw_id,
+                              platform=platform, menu_lang=menu_lang,
+                              is_owner=is_owner, group_kind=group_kind,
+                              quoted_text=quoted_text, image_path=image_path)
+        if _full is not None:
+            return _full
     scope = group or user_id or name or "default"
 
     if cmd in ("菜单", "你会什么", "功能", "帮助", "help"):
@@ -131,7 +205,7 @@ def handle(text, name="群友", user_id=None, group=None, mentions=None,
         return run_script("guide.py", args)
     if cmd == "面板":
         if not arg:
-            return {"ok": True, "text": "发我 UID 查面板，比如 /面板 100000001 芙宁娜；星铁 /面板 星铁 UID"}
+            return {"ok": True, "text": "发我 UID 查面板，比如 /面板 123456789 芙宁娜；星铁 /面板 星铁 UID"}
         game, rest = "genshin", arg
         first, _, tail = arg.partition(" ")
         if first in ("星铁", "崩铁") and tail:
@@ -139,7 +213,7 @@ def handle(text, name="群友", user_id=None, group=None, mentions=None,
         bits = rest.split()
         uid = bits[0] if bits else ""
         if not uid.isdigit():
-            return {"ok": True, "text": "UID 要是数字，比如 /面板 100000001 芙宁娜"}
+            return {"ok": True, "text": "UID 要是数字，比如 /面板 123456789 芙宁娜"}
         if len(uid) == 8:
             return {"ok": True, "text": "这是 8 位数，UID 一般 9 位，是不是少打了一位？"}
         script = "starrail_panel.py" if game == "starrail" else "genshin_panel.py"
@@ -223,6 +297,7 @@ def serve():
                           mentions=req.get("mentions"),
                           prev_speakers=req.get("prev_speakers"),
                           mute_supported=bool(req.get("mute_supported")),
+                          is_owner=bool(req.get("is_owner")),
                           raw_id=req.get("raw_id"))
         except Exception as e:
             resp = {"ok": False, "error": str(e)}
@@ -243,6 +318,8 @@ def main():
     ap.add_argument("--prev-name", default="群友")
     ap.add_argument("--mute-supported", action="store_true",
                     help="桥接层能执行 mute action 时才传")
+    ap.add_argument("--is-owner", action="store_true",
+                    help="发言者是主人时传（桥接层按 owner 身份判定）")
     ap.add_argument("--serve", action="store_true",
                     help="stdin/stdout 逐行 JSON 常驻模式")
     a = ap.parse_args()
@@ -256,6 +333,7 @@ def main():
     print(json.dumps(handle(a.text, a.name, a.user_id, a.group,
                             mentions=mentions, prev_speakers=prev,
                             mute_supported=a.mute_supported,
+                            is_owner=a.is_owner,
                             raw_id=a.user_id),
                      ensure_ascii=False))
 

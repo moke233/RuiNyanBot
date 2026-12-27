@@ -1,0 +1,14 @@
+{
+  "_说明": "群管配置示例：复制为 data/group_admin_state.json 的初始结构参考；默认全关、按群开启，踢人需群管与踢人双开关都开。真实群标识不要提交。",
+  "groups": {
+    "YOUR_GROUP_KEY": {
+      "enabled": false,
+      "mute": false,
+      "kick": false,
+      "sensitive_words": [],
+      "flood_monitor": false,
+      "join_review": false,
+      "welcome": {"enabled": false, "template": "欢迎 {name} 来到 {group}！发 /菜单 看我会什么。"}
+    }
+  }
+}

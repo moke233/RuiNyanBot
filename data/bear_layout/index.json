@@ -1,1 +1,61 @@
-{"_comment":"熊坑布局素材索引：图片/Excel 二进制不进仓，按此文件名自备放入。","default":{"hanshuang":"dual","wujin":"modified"},"files":[{"label":"单熊坑修改版（中文）","path":"zh/modified_naigai_display.png"},{"label":"双熊坑版（中文）","path":"zh/dual_naigai_display.png"},{"label":"单熊坑修改版（日文）","path":"ja/modified_naigai_ja_display.png"},{"label":"双熊坑版（日文）","path":"ja/dual_naigai_ja_display.png"},{"label":"单熊坑修改版（英文）","path":"en/modified_naigai_en_display.png"},{"label":"双熊坑版（英文）","path":"en/dual_naigai_en_display.png"},{"label":"空一圈反例图","path":"counterexample_empty_ring.png"}]}
+{
+ "_comment": "熊坑布局素材索引：图片与 Excel 成品随仓分发，下载就能用；/熊坑 指令按此索引发图。",
+ "default": {
+  "hanshuang": "dual",
+  "wujin": "modified"
+ },
+ "files": [
+  {
+   "label": "单熊坑修改版（中文）",
+   "path": "zh/modified_naigai_display.png"
+  },
+  {
+   "label": "双熊坑版（中文）",
+   "path": "zh/dual_naigai_display.png"
+  },
+  {
+   "label": "单熊坑修改版（日文）",
+   "path": "ja/modified_naigai_ja_display.png"
+  },
+  {
+   "label": "双熊坑版（日文）",
+   "path": "ja/dual_naigai_ja_display.png"
+  },
+  {
+   "label": "单熊坑修改版（英文）",
+   "path": "en/modified_naigai_en_display.png"
+  },
+  {
+   "label": "双熊坑版（英文）",
+   "path": "en/dual_naigai_en_display.png"
+  },
+  {
+   "label": "空一圈反例图",
+   "path": "counterexample_empty_ring.png"
+  },
+  {
+   "label": "单熊坑修改版 Excel（中文）",
+   "path": "zh/modified_naigai_scale.xlsx"
+  },
+  {
+   "label": "双熊坑版 Excel（中文）",
+   "path": "zh/dual_naigai_scale.xlsx"
+  },
+  {
+   "label": "单熊坑修改版 Excel（日文）",
+   "path": "ja/modified_naigai_ja_scale.xlsx"
+  },
+  {
+   "label": "双熊坑版 Excel（日文）",
+   "path": "ja/dual_naigai_ja_scale.xlsx"
+  },
+  {
+   "label": "单熊坑修改版 Excel（英文）",
+   "path": "en/modified_naigai_en_scale.xlsx"
+  },
+  {
+   "label": "双熊坑版 Excel（英文）",
+   "path": "en/dual_naigai_en_scale.xlsx"
+  }
+ ]
+}

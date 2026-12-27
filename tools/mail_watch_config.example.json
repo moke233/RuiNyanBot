@@ -1,0 +1,31 @@
+{
+  "_说明": "复制为 mail_watch_config.json 后改成自己的；真实配置含个人关键词，不要提交进公开仓。相对路径按本配置文件所在目录解析。框架不存邮箱密码，查信命令由使用者自备（见 mail-watch.md）。",
+  "check_command_template": [
+    "{python}",
+    "/path/to/your_mail.py",
+    "--json",
+    "search",
+    "{keyword}",
+    "--limit",
+    "20"
+  ],
+  "command_timeout_seconds": 120,
+  "keywords": [
+    "example.com",
+    {
+      "query": "ticket-12345",
+      "subject_contains": [
+        "ticket"
+      ]
+    }
+  ],
+  "log_file": "../data/mail_watch_daemon.log",
+  "schedule": {
+    "daily_time": "10:05",
+    "mode": "daily",
+    "retry_delay_seconds": 1800,
+    "timezone": "Asia/Shanghai"
+  },
+  "state_file": "../data/mail_watch_status.json",
+  "wake_queue": "../data/mail_wake_queue.jsonl"
+}

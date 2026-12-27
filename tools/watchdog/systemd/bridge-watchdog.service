@@ -1,0 +1,9 @@
+[Unit]
+Description=Bridge watchdog (one pass)
+
+[Service]
+Type=oneshot
+Environment=WATCHDOG_CONFIG=/path/to/your/watchdog_config.json
+# 报警去向按需配：把说明从 stdin 读走发消息/喊 agent；不配只记日志
+# Environment=WATCHDOG_WAKE_CMD=cat >> /path/to/watchdog-alerts.log
+ExecStart=/usr/bin/bash /path/to/RuiNyanBot/tools/watchdog/bridge-watchdog.sh

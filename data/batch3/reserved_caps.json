@@ -1,0 +1,38 @@
+{
+ "poke": {
+  "enabled": false,
+  "label": "真戳一戳",
+  "cmd": "戳一戳",
+  "desc": "正常QQ号协议的原生戳一戳"
+ },
+ "music_card": {
+  "enabled": false,
+  "label": "原生音乐卡",
+  "cmd": "音乐卡",
+  "desc": "正常QQ号协议的音乐分享卡"
+ },
+ "merge_forward": {
+  "enabled": false,
+  "label": "合并转发",
+  "cmd": "合并转发",
+  "desc": "正常QQ号协议的合并转发消息"
+ },
+ "dm_deal": {
+  "enabled": false,
+  "label": "私聊发牌",
+  "cmd": "私聊发牌",
+  "desc": "正常QQ号私聊群友发身份/手牌"
+ },
+ "group_card": {
+  "enabled": false,
+  "label": "改群名片/头衔",
+  "cmd": "改名片",
+  "desc": "正常QQ号改群名片与专属头衔"
+ },
+ "voice_msg": {
+  "enabled": false,
+  "label": "语音条",
+  "cmd": "语音条",
+  "desc": "正常QQ号发原生语音条"
+ }
+}

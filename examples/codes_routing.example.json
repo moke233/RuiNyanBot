@@ -1,1 +1,63 @@
-{"_comment":"复制为 data/codes_routing.json；按群指定 /兑换码 默认回哪几款游戏。group_id 填你平台的群标识（QQ 官方是 group_openid，OneBot 是群号）。","groups":[{"games":["genshin","starrail"],"group_id":"YOUR_GROUP_ID"},{"games":["hanshuang","wujin"],"group_id":"YOUR_OTHER_GROUP_ID"}]}
+{
+ "_comment": "复制为 data/codes_routing.json；真实群名/ID 只填本地配置不入仓。微信未通默认关，wechat_enabled 改 true 前先确认自己接通。",
+ "wechat_enabled": false,
+ "bridge": {
+  "qq_script": "bridges/qq/qq.mjs",
+  "discord_script": "bridges/discord/discord.mjs",
+  "discord_data_dir": "data/discord",
+  "qq_chatlog": "data/chatlog.jsonl",
+  "discord_chatlog": "data/discord_chatlog.jsonl"
+ },
+ "discord_redeem_summary_channels": {
+  "dc:YOUR_CODES_CHANNEL_ID": "YOUR_ZATSUDAN_CHANNEL_ID"
+ },
+ "groups": [
+  {
+   "channel": "qq",
+   "name": "示例群A",
+   "group_openid": "YOUR_GROUP_OPENID",
+   "games": [
+    "genshin",
+    "starrail",
+    "zzz",
+    "bh3"
+   ]
+  },
+  {
+   "channel": "qq",
+   "name": "示例群B",
+   "group_openid": "YOUR_GROUP_OPENID",
+   "games": [
+    "hanshuang",
+    "wujin"
+   ]
+  },
+  {
+   "channel": "qq",
+   "name": "示例群C（不主动推）",
+   "group_openid": "YOUR_GROUP_OPENID",
+   "games": [
+    "genshin",
+    "starrail"
+   ],
+   "no_push": true
+  },
+  {
+   "channel": "discord",
+   "name": "示例频道",
+   "channel_id": "YOUR_CHANNEL_ID",
+   "games": [
+    "hanshuang"
+   ],
+   "lang": "ja",
+   "redeem_summary_channel_id": "YOUR_ZATSUDAN_CHANNEL_ID"
+  },
+  {
+   "channel": "wechat",
+   "name": "示例微信群（未通默认关）",
+   "games": [
+    "wujin"
+   ]
+  }
+ ]
+}

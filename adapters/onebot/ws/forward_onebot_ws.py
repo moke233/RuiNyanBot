@@ -5,6 +5,7 @@
 分片重组）。连上 OneBot 的 WS 地址后收事件、发动作，逻辑与 HTTP 版一致：
 提取纯文本 -> 只转发斜杠指令/关键词 -> 调核心 -> send_group_msg 发回。
 配置见 config.example.json，复制为 config.json 后改。
+共享口径见 ../../COMMON.md；离线自测：--selftest。
 """
 import argparse
 import base64
@@ -30,7 +31,33 @@ DEFAULTS = {
     "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
     "trigger_prefix": "/",
     "core_path": "",
+    "nickname_map": {},
 }
+
+# 异步指令：后台慢慢做，桥接层已处理，不触发「刚才没响应」误报。
+# B站链接自动解析默认关闭（见 ../../COMMON.md），显式 /B站解析 才解析。
+ASYNC_COMMANDS = ("说", "说话", "语音回", "唱歌", "编曲", "唱歌编曲",
+                  "生图", "生视频", "画图", "改图", "面板", "深渊",
+                  "speak", "sing", "arrange", "歌う", "編曲")
+
+
+def command_head(text):
+    t = (text or "").strip().replace("／", "/")
+    if t[:1] in ("/", "#"):
+        t = t[1:].strip()
+    return t.split()[0] if t.split() else ""
+
+
+def is_async_command(text):
+    head = command_head(text)
+    return any(head == c or head.startswith(c) for c in ASYNC_COMMANDS)
+
+
+def wait_hint_text(can_proactive=True):
+    base = "收到啦，这个要花一点时间，做好了马上发出来，稍等一下哦。"
+    if can_proactive:
+        return base
+    return base + "要是等太久还没发出来就是回复窗口过了，再 @ 我一下就行。"
 
 
 def load_config(path):
@@ -161,7 +188,7 @@ class WSClient:
 
 
 # ---------------------------------------------------------------- 业务
-def extract_text(event, self_id=""):
+def extract_text(event, self_id="", nickname_map=None):
     msg = event.get("message", "")
     parts = []
     if isinstance(msg, list):
@@ -171,7 +198,9 @@ def extract_text(event, self_id=""):
             elif seg.get("type") == "at":
                 qq = str(seg.get("data", {}).get("qq", ""))
                 if not (self_id and qq == str(self_id)):
-                    parts.append(f"@{qq} ")
+                    nick = seg.get("data", {}).get("name") or \
+                        (nickname_map or {}).get(qq)
+                    parts.append(f"@{nick} " if nick else f"@{qq} ")
     else:
         text = str(msg)
         if self_id:
@@ -204,7 +233,7 @@ def handle_event(cfg, ws, event):
     if event.get("post_type") != "message":
         return
     self_id = cfg.get("self_id") or event.get("self_id", "")
-    text = extract_text(event, self_id)
+    text = extract_text(event, self_id, cfg.get("nickname_map"))
     if not should_forward(text, cfg):
         return
     group_id = event.get("group_id")
@@ -215,6 +244,12 @@ def handle_event(cfg, ws, event):
     sender = event.get("sender", {}) or {}
     name = sender.get("card") or sender.get("nickname") or str(event.get("user_id"))
     reply = call_core(cfg, text, name, event.get("user_id"), group_id)
+    try:
+        sys.path.insert(0, os.path.dirname(CORE)); import reserved_qq
+        for a in reserved_qq.collect(reply, group_id):
+            ws.send_text(json.dumps(a, ensure_ascii=False))
+    except Exception:
+        pass
     if not reply.get("text"):
         return
     msg = reply["text"]
@@ -226,13 +261,39 @@ def handle_event(cfg, ws, event):
         action, params = "send_private_msg", {
             "user_id": event.get("user_id"), "message": msg}
     ws.send_text(json.dumps({"action": action, "params": params,
-                             "echo": "ruimiao"}, ensure_ascii=False))
+                             "echo": "ruinyanbot"}, ensure_ascii=False))
+
+
+def selftest():
+    cfg = dict(DEFAULTS, nickname_map={"20001": "阿明"})
+    ev = {"message": [{"type": "at", "data": {"qq": "10000"}},
+                      {"type": "text", "data": {"text": "/敲 "}},
+                      {"type": "at", "data": {"qq": "20001"}}]}
+    frame = encode_frame("hello", mask_key=b"\x01\x02\x03\x04")
+    fin, opcode, payload, rest = decode_frame(frame)
+    checks = [
+        ("@自己删掉+昵称", extract_text(ev, "10000", cfg["nickname_map"])
+         == "/敲 @阿明"),
+        ("WS 帧编解码", fin and opcode == 1 and payload == b"hello"
+         and rest == b""),
+        ("指令识别", should_forward("/菜单", cfg)
+         and not should_forward("闲聊", cfg)),
+        ("异步指令名单", is_async_command("/编曲")
+         and not is_async_command("/菜单")),
+    ]
+    for name, cond in checks:
+        print(("PASS " if cond else "FAIL ") + name)
+    print(f"selftest: {sum(c for _, c in checks)}/{len(checks)} passed")
+    return 0 if all(c for _, c in checks) else 1
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
+    ap.add_argument("--selftest", action="store_true", help="离线自测")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
     cfg = load_config(args.config)
     import time
     while True:  # 断线重连
@@ -254,4 +315,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -4,20 +4,74 @@
 *.token
 *secret*
 *credential*
+data/allow.json
+data/trusted_users.json
+data/uid_bindings.json
+data/mys_master.json
+data/whiteoutstats_key.txt
+data/onebot_token.txt
+
+# 私有配置覆盖层（真实配置与状态放这里，见 docs/private-overlay.md）
+private/
+providers/config.json
+providers/paste*.txt
+providers/paste*.txt.bak-*
+providers/api*.txt
+providers/api*.txt.bak-*
+providers/prompt.txt
+providers/kimi_session.local.json
+providers/kimi_token.local.json
+providers/deepseek_session.local.json
+providers/doubao_session.local.json
+providers/*.local.json
 
 # 运行时状态（首次运行自动创建，含用户数据，不要提交）
 data/*_state.json
+data/*_cache.json
 data/codes_state.json
 data/codes_routing.json
 data/diss_config.json
+core/data/diss_config.json
+core/data/chatlog.jsonl
+core/data/feilong_watch.json
 data/eat_state.json
+data/generation_settings.json
+data/generation_usage.json
+data/group_admin_state.json
+data/image_reuse_index.json
+data/link_auto_parse.json
+data/batch1_dispatch_state.json
+data/batch2/*_state.json
+data/batch3/*_state.json
+data/batch2/sub_push_queue.jsonl
+data/*.jsonl
 data/genshin/
 data/starrail/
 data/fun/
+data/gallery/index.json
+data/generated/
+data/media/
+data/sing_archive/
+data/sing_jobs/
+data/arrange_archive/
+data/arrange_jobs/
+data/sfx_archive/
+data/sfx_jobs/
+data/voice_jobs/
 *.lock
 *.tmp.*
+*.log
 
-# 图片/媒体二进制（图库与熊坑图自备，见 data/gallery/README.md）
+# 引擎与音源本体（按 core/music.md 的获取方式自备，不打包进仓）
+engines/
+vendor/
+*.onnx
+*.sf2
+*.nki
+soundfonts/
+*.ustx
+
+# 媒体二进制默认不进仓；成品素材例外（熊坑图/Excel、图库示例图）
 *.png
 *.jpg
 *.jpeg
@@ -27,6 +81,13 @@ data/fun/
 *.mp4
 *.xlsx
 *.zip
+!data/bear_layout/**/*.png
+!data/bear_layout/**/*.xlsx
+!data/gallery/example-001.png
 
 __pycache__/
 *.pyc
+
+data/midi_cache/
+data/midi_channels.json
+data/sing_pending_file.json

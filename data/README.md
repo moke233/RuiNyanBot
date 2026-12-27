@@ -12,8 +12,10 @@
 | `plugin/aliases.json` | 角色别名表（原神 905 条 / 星铁 633 条，含昵称叫法） | 参考喵喵插件别名数据整理 + 手工补充 |
 | `wos_events.json` | 寒霜启示录/无尽冬日活动周期（来源与置信度写在文件内） | 社区 Wiki 多源核实 |
 | `wos_furnace.json` | 熔炉升级材料表（估算口径写在文件内） | 社区工具站核实 |
-| `bear_layout/` | 熊坑布局图索引与排布说明（图片二进制不进仓） | 见该目录 README |
-| `gallery/` | 图库索引格式说明（图片二进制不进仓） | 见该目录 README |
+| `bear_layout/` | 熊坑布局成品图+Excel（中/日/英，下载就能用）与排布说明 | 见该目录 README |
+| `gallery/` | 图库索引格式说明与占位示例图（真图自备保留署名） | 见该目录 README |
+| `batch1/menu_catalog.json` | 菜单目录 250 条（四语别名、分类、示例） | 随插件维护 |
+| `batch1/enemy_index.json`、`batch3/catalog_*.json` | 玩法目录数据 | 随插件维护 |
 
 更新角色数据：`python3 tools/sync_data.py`（见 tools/README.md）。
 

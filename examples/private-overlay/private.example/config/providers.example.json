@@ -1,0 +1,10 @@
+{
+  "_说明": "provider 按能力分档选择，格式见 providers/config.example.json。官方 API 档填 api_key/base_url/model 就优先走 API，provider/site 保持模板默认不用改（下面写 openai_compat 只是显式示例）。key/cookie 真值只填部署机器本地文件（0600），私有仓里永远留占位符。",
+  "mode": "semi",
+  "capabilities": {
+    "chat":  {"provider": "openai_compat", "base_url": "https://api.deepseek.com", "api_key": "YOUR_API_KEY", "model": "deepseek-chat"},
+    "image": {"provider": "none"},
+    "video": {"provider": "none"},
+    "voice": {"provider": "local"}
+  }
+}

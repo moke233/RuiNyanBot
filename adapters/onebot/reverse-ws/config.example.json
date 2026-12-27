@@ -1,0 +1,18 @@
+{
+  "listen_host": "127.0.0.1",
+  "listen_port": 6700,
+  "path": "/onebot/v11/ws",
+  "access_token": "YOUR_ONEBOT_ACCESS_TOKEN",
+  "self_id": "YOUR_BOT_QQ",
+  "group_whitelist": [0],
+  "private_whitelist": [],
+  "keywords": ["运势", "签到", "菜单", "海龟汤", "抽卡"],
+  "trigger_prefix": "/",
+  "nickname_map": {},
+  "admin_ids": [0],
+  "bilibili_auto_parse": false,
+  "bilibili_switch_file": "bilibili_switches.json",
+  "delivery_log": "delivery_log.jsonl",
+  "core_path": "",
+  "api_timeout": 30
+}

@@ -1,0 +1,6 @@
+{
+  "sing_local": {"who": "all",        "cooldown_min": 3,  "daily_limit": 0, "daily_scope": "user"},
+  "sing_suno":  {"who": "designated", "cooldown_min": 0,  "daily_limit": 0, "daily_scope": "user"},
+  "video":      {"who": "all",        "cooldown_min": 30, "daily_limit": 5, "daily_scope": "group"},
+  "image":      {"who": "all",        "cooldown_min": 0,  "daily_limit": 0, "daily_scope": "user"}
+}

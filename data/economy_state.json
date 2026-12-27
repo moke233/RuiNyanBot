@@ -1,0 +1,13 @@
+{
+  "users": {
+    "id:test-public": {
+      "balance": 20,
+      "total_signin_days": 0,
+      "streak": 0,
+      "last_signin_date": null,
+      "work_date": null,
+      "work_count": 0,
+      "display_name": "测试"
+    }
+  }
+}
